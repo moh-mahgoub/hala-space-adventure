@@ -3,6 +3,7 @@ import { say, sfx } from '../audio'
 import { PlanetArt } from '../components/PlanetArt'
 import { useReducedMotion } from '../hooks'
 import { ProgressDots, Stage, TapHint, type ActivityProps } from './common'
+import { bodyName, pack } from '../i18n'
 import { REGION_LABEL, REGION_STEP, regionAt, type Region } from './earthRegions'
 
 /** Spin the Earth with a finger (or the arrow buttons) and discover ocean, land and desert. */
@@ -74,7 +75,7 @@ export function EarthActivity({ onDone }: ActivityProps) {
           data-testid="earth-spinner"
           role="slider"
           tabIndex={0}
-          aria-label="لفّي الأرض"
+          aria-label={pack().text.activities.spinEarth}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round((((rot % 1) + 1) % 1) * 100)}
@@ -109,7 +110,7 @@ export function EarthActivity({ onDone }: ActivityProps) {
           onPointerCancel={() => (drag.current = null)}
         >
           {travel < 0.05 && <TapHint />}
-          <PlanetArt id="earth" rotation={rot} title="الأرض" />
+          <PlanetArt id="earth" rotation={rot} title={bodyName('earth')} />
           <span
             key={region}
             className="anim-pop absolute -top-2 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white px-4 py-1 text-2xl font-extrabold text-night-900 shadow-xl"
@@ -120,15 +121,15 @@ export function EarthActivity({ onDone }: ActivityProps) {
           </span>
         </div>
         <div className="flex gap-6">
-          <button type="button" aria-label="لفّي يمين" onClick={() => nudge(-1)} className="btn-pop glass h-16 w-16 rounded-full text-3xl">
+          <button type="button" aria-label={pack().text.activities.spinRight} onClick={() => nudge(-1)} className="btn-pop glass h-16 w-16 rounded-full text-3xl">
             ↻
           </button>
-          <button type="button" aria-label="لفّي شمال" onClick={() => nudge(1)} className="btn-pop glass h-16 w-16 rounded-full text-3xl">
+          <button type="button" aria-label={pack().text.activities.spinLeft} onClick={() => nudge(1)} className="btn-pop glass h-16 w-16 rounded-full text-3xl">
             ↺
           </button>
         </div>
       </div>
-      <ProgressDots total={3} done={found.length} label="الاكتشافات" />
+      <ProgressDots total={3} done={found.length} label={pack().text.activities.finds} />
     </Stage>
   )
 }

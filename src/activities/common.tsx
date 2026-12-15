@@ -4,7 +4,8 @@ export interface ActivityProps {
   onDone: () => void
 }
 
-export const toArabicDigits = (n: number) => n.toLocaleString('ar-EG')
+/** Numbers as the active language writes them (Arabic: ١٢٣). */
+export { num as toArabicDigits } from '../i18n'
 
 /** Big centered stage that keeps a square-ish play area. */
 export function Stage({ children, className = '' }: { children: ReactNode; className?: string }) {

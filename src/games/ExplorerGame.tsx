@@ -7,8 +7,8 @@ import { line, narrator, say, sfx } from '../audio'
 import { Celebration } from '../components/Celebration'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
-import { script } from '../content/script'
-import { BODIES, PLANET_IDS, displayRadius, type BodyId, type PlanetId } from '../data/planets'
+import { bodyName, num, usePack } from '../i18n'
+import { PLANET_IDS, displayRadius, type BodyId, type PlanetId } from '../data/planets'
 import { useSize } from '../hooks'
 import { earn } from '../state/rewards'
 import { react } from '../profile/reactions'
@@ -33,6 +33,7 @@ function Ship() {
 }
 
 export function ExplorerGame() {
+  const { script, text } = usePack()
   const [ref, size] = useSize<HTMLDivElement>()
   const [game, setGame] = useState(0)
   const portrait = size.height > size.width
@@ -213,10 +214,10 @@ export function ExplorerGame() {
       <TopBar back={{ name: 'games' }} title={script.games.names.explorer} onReplay={() => void say('games.explorer.intro')}>
         <div className="glass flex h-16 items-center gap-3 rounded-full px-4 text-2xl font-extrabold" aria-live="polite">
           <span data-testid="explorer-stars">
-            ⭐ {collected.length.toLocaleString('ar-EG')}/{stars.length.toLocaleString('ar-EG')}
+            ⭐ {num(collected.length)}/{num(stars.length)}
           </span>
           <span className="hidden sm:inline" data-testid="explorer-planets">
-            🪐 {visited.length.toLocaleString('ar-EG')}/{(8).toLocaleString('ar-EG')}
+            🪐 {num(visited.length)}/{num(8)}
           </span>
         </div>
       </TopBar>
@@ -231,7 +232,7 @@ export function ExplorerGame() {
           if (e.buttons || e.pointerType === 'touch') setTargetFromEvent(e)
         }}
         data-testid="explorer-field"
-        aria-label="ساحة الفضاء: دوسي في أي حتة عشان السفينة تروح هناك، أو استعملي الأسهم"
+        aria-label={text.games.explorerArena}
         role="application"
       >
         {size.width > 0 && (
@@ -277,13 +278,13 @@ export function ExplorerGame() {
         {card && (
           <div className="anim-slide-up pointer-events-none absolute top-3 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full bg-night-900/90 px-4 py-2 shadow-xl" data-testid="explorer-card">
             <PlanetArt id={card} size={44} />
-            <span className="text-2xl font-extrabold">{BODIES[card].nameAr}</span>
+            <span className="text-2xl font-extrabold">{bodyName(card)}</span>
           </div>
         )}
       </div>
       {finished && (
-        <Celebration title="رائدة فضاء شاطرة!" icon="🚀" onClose={restart}>
-          <p className="text-2xl font-bold">جمعتي النجوم وزرتي الكواكب!</p>
+        <Celebration title={text.games.explorerTitle} icon="🚀" onClose={restart}>
+          <p className="text-2xl font-bold">{text.games.explorerBody}</p>
         </Celebration>
       )}
     </div>

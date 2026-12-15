@@ -22,15 +22,15 @@ export const HomeIcon = (p: P) => (
     <path d="M20 39V28h8v11" />
   </svg>
 )
-/** Points to the right (= "back" in RTL) */
+/** Points to the right (= "back" in RTL); mirrored automatically in left-to-right languages */
 export const BackIcon = (p: P) => (
-  <svg {...base(p)}>
+  <svg {...base(p)} className={`dir-flip ${p.className ?? ''}`}>
     <path d="M18 10l14 14-14 14" />
   </svg>
 )
-/** Points to the left (= "next" in RTL) */
+/** Points to the left (= "next" in RTL); mirrored automatically in left-to-right languages */
 export const NextIcon = (p: P) => (
-  <svg {...base(p)}>
+  <svg {...base(p)} className={`dir-flip ${p.className ?? ''}`}>
     <path d="M30 10 16 24l14 14" />
   </svg>
 )

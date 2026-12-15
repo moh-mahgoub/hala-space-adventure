@@ -257,6 +257,8 @@ export const script = {
       jacket: 'بلوتو؟! أنا سمعت إن الدنيا ساقعة أوي هناك! استني ألبس الجاكت بتاعي!',
       heartFound: 'برافو يا كابتن {name}! أنا كمان عندي قلب... بس معمول من مسامير!',
     },
+    /** Zizo's Space Translator: said once when this language is chosen */
+    translator: 'بيب بيب! زيزو بيتكلم مصري!',
   },
   home: {
     hello: 'يلا يا {name} نكتشف الفضاء! تحبي نعمل إيه؟',

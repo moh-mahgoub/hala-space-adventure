@@ -21,7 +21,7 @@ export interface AudioEntry {
   /** stable id, e.g. "planets.saturn.intro" */
   id: string
   speaker: Speaker
-  /** canonical Arabic text (what captions show) */
+  /** canonical text in the library's language (what captions show) */
   text: string
   /** optional pronunciation-only variant sent to the TTS provider */
   synthText?: string
@@ -40,12 +40,19 @@ export interface AudioEntry {
   hash?: string
 }
 
+/** Each language has its own library: audio/<locale>/<speaker>/<category>/<id>.mp3 */
 export const AUDIO_ROOT = 'audio/ar-EG'
+export const audioRoot = (locale: string = 'ar-EG') => `audio/${locale}`
+
+/** Where each language's manifest lives (the Arabic one keeps its original name). */
+export const manifestPath = (locale: string = 'ar-EG') =>
+  locale === 'ar-EG' ? 'src/audio/manifest.json' : `src/audio/manifest.${locale}.json`
 
 /** File path for a clip. Ids are used verbatim (safe characters only). */
-export function audioFile(speaker: Speaker, category: AudioCategory, id: string): string {
+export function audioFile(speaker: Speaker, category: AudioCategory, id: string, locale: string = 'ar-EG'): string {
   if (!/^[a-zA-Z0-9._-]+$/.test(id)) throw new Error(`invalid audio id: ${id}`)
-  return `${AUDIO_ROOT}/${speaker}/${category}/${id}.mp3`
+  if (!/^[a-z]{2}-[A-Z]{2}$/.test(locale)) throw new Error(`invalid locale: ${locale}`)
+  return `${audioRoot(locale)}/${speaker}/${category}/${id}.mp3`
 }
 
 /** Default speaker/category for an existing script id (Stage B may override per line). */

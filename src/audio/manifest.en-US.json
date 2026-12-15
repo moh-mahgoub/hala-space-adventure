@@ -1,0 +1,3386 @@
+[
+ {
+  "id": "common.numbers.0",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "One",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.0.mp3",
+  "hash": "bb5c4f44b5a9"
+ },
+ {
+  "id": "common.numbers.1",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Two",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.1.mp3",
+  "hash": "1f6673a59860"
+ },
+ {
+  "id": "common.numbers.2",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Three",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.2.mp3",
+  "hash": "216853be4060"
+ },
+ {
+  "id": "common.numbers.3",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Four",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.3.mp3",
+  "hash": "17763d168748"
+ },
+ {
+  "id": "common.numbers.4",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Five",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.4.mp3",
+  "hash": "0f3deb1a63f5"
+ },
+ {
+  "id": "common.numbers.5",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Six",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.5.mp3",
+  "hash": "5bcb35044ca5"
+ },
+ {
+  "id": "common.numbers.6",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Seven",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.6.mp3",
+  "hash": "6412e9c33bbc"
+ },
+ {
+  "id": "common.numbers.7",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Eight",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.7.mp3",
+  "hash": "26af86789e76"
+ },
+ {
+  "id": "common.numbers.8",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Nine",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.8.mp3",
+  "hash": "88ee72c8f9e3"
+ },
+ {
+  "id": "common.numbers.9",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Ten",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/common/common.numbers.9.mp3",
+  "hash": "6e959f55f0fe"
+ },
+ {
+  "id": "common.praise.0",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "Great job, Hala!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/rewards/common.praise.0.mp3",
+  "hash": "59d3621eca29"
+ },
+ {
+  "id": "common.praise.1",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "You did it!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/rewards/common.praise.1.mp3",
+  "hash": "fcbd253c4429"
+ },
+ {
+  "id": "common.praise.2",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "Awesome! You’re so smart!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/rewards/common.praise.2.mp3",
+  "hash": "6018262718a4"
+ },
+ {
+  "id": "common.praise.3",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "Wonderful, Hala!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/rewards/common.praise.3.mp3",
+  "hash": "a05ec45d56bd"
+ },
+ {
+  "id": "common.tryAgain",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s okay! Let’s try again together.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.tryAgain.mp3",
+  "hash": "0e37ce7ff1f4"
+ },
+ {
+  "id": "common.star",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "You got a star!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.star.mp3",
+  "hash": "0cc1c63acf39"
+ },
+ {
+  "id": "start.welcome",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Hi, Hala! I’m so happy you’re here today! Are you ready to hop in our spaceship and explore the planets?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/welcome/start.welcome.mp3",
+  "hash": "0e0165c87d1c"
+ },
+ {
+  "id": "zizo.intro",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Hello, Captain Hala! I’m Zizo the robot! Buckle up, we’re blasting off!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/reactions/zizo.intro.mp3",
+  "hash": "933cf458dee7"
+ },
+ {
+  "id": "zizo.planets.sun",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Whoa, that’s super bright! I need my robot sunglasses!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.sun.mp3",
+  "hash": "90dccbb41879"
+ },
+ {
+  "id": "zizo.planets.mercury",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Mercury is tiny and speedy… just like me!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.mercury.mp3",
+  "hash": "c4d1bb8ce60d"
+ },
+ {
+  "id": "zizo.planets.venus",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Phew! Venus is so hot, I’m afraid I’ll melt!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.venus.mp3",
+  "hash": "b6f70103c4a2"
+ },
+ {
+  "id": "zizo.planets.earth",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "That’s Earth! Wave hi to Mom and Dad, Hala!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.earth.mp3",
+  "hash": "3a73424763a2"
+ },
+ {
+  "id": "zizo.planets.moon",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "The Moon is Earth’s buddy? Who’s my buddy? Oh yeah, you are, Captain!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.moon.mp3",
+  "hash": "db7842b0c7ee"
+ },
+ {
+  "id": "zizo.planets.mars",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Mars is all red! Is it blushing?",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.mars.mp3",
+  "hash": "87e4c45376ed"
+ },
+ {
+  "id": "zizo.planets.jupiter",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Whoa, Hala! It’s ginormous! I need bigger glasses!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.jupiter.mp3",
+  "hash": "b80fd1e10ee4"
+ },
+ {
+  "id": "zizo.planets.saturn",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Whoa, Hala! Look at Saturn! Is that a planet or a giant hula hoop?",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.saturn.mp3",
+  "hash": "775c208e3acf"
+ },
+ {
+  "id": "zizo.planets.uranus",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Uranus is lying on its side? It must be tired from all that spinning!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.uranus.mp3",
+  "hash": "9e2be82fe12d"
+ },
+ {
+  "id": "zizo.planets.neptune",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Brrrr! Neptune is so cold! Somebody get me a blanket!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.neptune.mp3",
+  "hash": "a28825b3fc00"
+ },
+ {
+  "id": "zizo.planets.pluto",
+  "speaker": "zizo",
+  "category": "jokes",
+  "text": "Wow! It’s small and chilly! But wait… is that a heart on its face, or am I imagining things?",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/jokes/zizo.planets.pluto.mp3",
+  "hash": "6c6083a107c6"
+ },
+ {
+  "id": "zizo.celebrate.0",
+  "speaker": "zizo",
+  "category": "celebrations",
+  "text": "Way to go, Captain Hala!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/celebrations/zizo.celebrate.0.mp3",
+  "hash": "1bf23e594f02"
+ },
+ {
+  "id": "zizo.celebrate.1",
+  "speaker": "zizo",
+  "category": "celebrations",
+  "text": "Woo-hoo! Mission complete!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/celebrations/zizo.celebrate.1.mp3",
+  "hash": "0f14e63cd915"
+ },
+ {
+  "id": "zizo.celebrate.2",
+  "speaker": "zizo",
+  "category": "celebrations",
+  "text": "I’m doing my happy robot dance!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/celebrations/zizo.celebrate.2.mp3",
+  "hash": "d17509635d04"
+ },
+ {
+  "id": "zizo.neverMind",
+  "speaker": "zizo",
+  "category": "hints",
+  "text": "That’s okay, Captain! I mix things up sometimes too!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/hints/zizo.neverMind.mp3",
+  "hash": "7467e01a5da8"
+ },
+ {
+  "id": "zizo.pluto.jacket",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Pluto?! I heard it’s super cold out there! Wait, let me grab my jacket!",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/reactions/zizo.pluto.jacket.mp3",
+  "hash": "c3e70808aa12"
+ },
+ {
+  "id": "zizo.pluto.heartFound",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Way to go, Captain Hala! I have a heart too… but mine is made of bolts!",
+  "emotion": "laughing",
+  "file": "audio/en-US/zizo/reactions/zizo.pluto.heartFound.mp3",
+  "hash": "7edde031e9c3"
+ },
+ {
+  "id": "zizo.translator",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Beep boop! Zizo speaks English now!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/reactions/zizo.translator.mp3",
+  "hash": "7b571875ac24"
+ },
+ {
+  "id": "home.hello",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s explore space, Hala! What do you want to do?",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/home.hello.mp3",
+  "hash": "1cefa09552e1"
+ },
+ {
+  "id": "home.explore",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s explore the solar system!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/home.explore.mp3",
+  "hash": "84bb640baa07"
+ },
+ {
+  "id": "home.story",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s listen to a fun story about the planets!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/home.story.mp3",
+  "hash": "4140f86723cd"
+ },
+ {
+  "id": "home.games",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s play space games!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/home.games.mp3",
+  "hash": "8d318e1ba299"
+ },
+ {
+  "id": "home.map",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Come see your map, and all the stars you collected!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/home.map.mp3",
+  "hash": "a9eed19e06f9"
+ },
+ {
+  "id": "space.intro",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "This is the solar system, Hala! The Sun is in the middle, and eight planets go around it. Tap any planet to visit it!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.intro.mp3",
+  "hash": "d36122c2701f"
+ },
+ {
+  "id": "space.tour",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s take a tour! We’ll start at the Sun, then visit the planets one by one.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.tour.mp3",
+  "hash": "3f10642c077f"
+ },
+ {
+  "id": "space.suggest.sun",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit the Sun! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.sun.mp3",
+  "hash": "5d2a38671d7f"
+ },
+ {
+  "id": "space.suggest.mercury",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Mercury! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.mercury.mp3",
+  "hash": "6d4d80072ba9"
+ },
+ {
+  "id": "space.suggest.venus",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Venus! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.venus.mp3",
+  "hash": "4fcf26a18dbf"
+ },
+ {
+  "id": "space.suggest.earth",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Earth! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.earth.mp3",
+  "hash": "d8dce7ec6e64"
+ },
+ {
+  "id": "space.suggest.moon",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit the Moon! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.moon.mp3",
+  "hash": "b4d8dc2ea889"
+ },
+ {
+  "id": "space.suggest.mars",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Mars! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.mars.mp3",
+  "hash": "0bc3538868a3"
+ },
+ {
+  "id": "space.suggest.jupiter",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Jupiter! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.jupiter.mp3",
+  "hash": "68612092bac6"
+ },
+ {
+  "id": "space.suggest.saturn",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Saturn! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.saturn.mp3",
+  "hash": "e661c22eeb4e"
+ },
+ {
+  "id": "space.suggest.uranus",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Uranus! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.uranus.mp3",
+  "hash": "782a510d228a"
+ },
+ {
+  "id": "space.suggest.neptune",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Neptune! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.neptune.mp3",
+  "hash": "e09c58ee3591"
+ },
+ {
+  "id": "space.suggest.pluto",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "Let’s visit Pluto! Tap on it.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.suggest.pluto.mp3",
+  "hash": "2c0b47aed8c9"
+ },
+ {
+  "id": "space.tourNext",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "On to the next one! Tap the arrow.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/welcome/space.tourNext.mp3",
+  "hash": "0701975f5570"
+ },
+ {
+  "id": "space.tourEnd",
+  "speaker": "narrator",
+  "category": "welcome",
+  "text": "We finished the tour! We visited the Sun, all eight planets and the Moon, and Pluto the dwarf planet too. You’re a great explorer!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/welcome/space.tourEnd.mp3",
+  "hash": "10573d2de13a"
+ },
+ {
+  "id": "planets.sun.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Look, Hala! That’s the Sun. The Sun isn’t a planet. The Sun is a star! A great big star that gives us light and keeps us warm.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.sun.intro.mp3",
+  "hash": "9a9eff8bcc8e"
+ },
+ {
+  "id": "planets.sun.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "The Sun is really, really big! Way bigger than Earth.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.sun.facts.0.mp3",
+  "hash": "c4b94d74f66a"
+ },
+ {
+  "id": "planets.sun.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "All the stars we see at night are suns too. They’re just very far away, so they look tiny.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.sun.facts.1.mp3",
+  "hash": "89b6b828cab3"
+ },
+ {
+  "id": "planets.sun.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "We never look right at the Sun with our eyes, because its light is way too strong.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.sun.facts.2.mp3",
+  "hash": "132f06f51169"
+ },
+ {
+  "id": "planets.sun.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s the Sun! A big star that gives us light. We only look at it from far away.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.sun.short.mp3",
+  "hash": "3ac4b1518c57"
+ },
+ {
+  "id": "planets.sun.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Tap the Sun three times to see its beautiful light!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.sun.activity.prompt.mp3",
+  "hash": "e1e3cf342706"
+ },
+ {
+  "id": "planets.sun.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "One more time!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.sun.activity.steps.0.mp3",
+  "hash": "76f97058914d"
+ },
+ {
+  "id": "planets.sun.activity.steps.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "And again!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.sun.activity.steps.1.mp3",
+  "hash": "0c93e8bee2f2"
+ },
+ {
+  "id": "planets.sun.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Great job! The Sun sends light and warmth to all the planets around it.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.sun.activity.done.mp3",
+  "hash": "6818e5350bee"
+ },
+ {
+  "id": "planets.mercury.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Mercury! Mercury is the smallest planet, and it’s the closest planet to the Sun.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.mercury.intro.mp3",
+  "hash": "c6c2d9d29dce"
+ },
+ {
+  "id": "planets.mercury.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Mercury is the fastest planet! It zooms around the Sun really quickly.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.mercury.facts.0.mp3",
+  "hash": "f0350c2c9920"
+ },
+ {
+  "id": "planets.mercury.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Mercury is covered in lots of holes. They’re called craters.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.mercury.facts.1.mp3",
+  "hash": "e15dc3c7c110"
+ },
+ {
+  "id": "planets.mercury.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "On Mercury, the days are super hot and the nights are super cold!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.mercury.facts.2.mp3",
+  "hash": "80932ebcc8df"
+ },
+ {
+  "id": "planets.mercury.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Mercury, the smallest planet and the closest one to the Sun!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.mercury.short.mp3",
+  "hash": "0dd99343a6bb"
+ },
+ {
+  "id": "planets.mercury.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Let’s count the craters on Mercury! Tap the circles that light up.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.mercury.activity.prompt.mp3",
+  "hash": "7191d72403ea"
+ },
+ {
+  "id": "planets.mercury.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Great job! You counted five craters on Mercury!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.mercury.activity.done.mp3",
+  "hash": "c510fc4ee881"
+ },
+ {
+  "id": "planets.venus.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Venus! Venus is wrapped up in thick, thick clouds, and it’s pale yellow.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.venus.intro.mp3",
+  "hash": "b915a3e1566f"
+ },
+ {
+  "id": "planets.venus.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Venus is the hottest planet in the solar system! It’s much hotter than a kitchen oven.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.venus.facts.0.mp3",
+  "hash": "fb7b2e1c0927"
+ },
+ {
+  "id": "planets.venus.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Sometimes we see Venus shining bright in the sky, like a star. But it’s a planet, not a star!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.venus.facts.1.mp3",
+  "hash": "fc590d1b33e3"
+ },
+ {
+  "id": "planets.venus.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Venus spins backwards, the opposite way from most planets!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.venus.facts.2.mp3",
+  "hash": "17a0456de68b"
+ },
+ {
+  "id": "planets.venus.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Venus! The hottest planet, all wrapped up in clouds.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.venus.short.mp3",
+  "hash": "b2da0b521f15"
+ },
+ {
+  "id": "planets.venus.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Clouds are covering Venus! Tap the clouds to move them and see what’s underneath.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.venus.activity.prompt.mp3",
+  "hash": "54dd3346e7b7"
+ },
+ {
+  "id": "planets.venus.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "See? Under the clouds there’s rocky ground, and it’s super, super hot!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.venus.activity.done.mp3",
+  "hash": "c28a2b364fc8"
+ },
+ {
+  "id": "planets.earth.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Earth, Hala! It’s our great big home! It has oceans and land, trees and animals, and people!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.earth.intro.mp3",
+  "hash": "3e9cf3eb7992"
+ },
+ {
+  "id": "planets.earth.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Most of Earth is covered with water. That’s why it looks blue from space.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.earth.facts.0.mp3",
+  "hash": "bc9bd7099c1a"
+ },
+ {
+  "id": "planets.earth.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Earth spins around like a top, and that’s what makes day and night.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.earth.facts.1.mp3",
+  "hash": "0ed1c2eaaaaa"
+ },
+ {
+  "id": "planets.earth.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Earth is the only planet we know that has life: people, animals and plants.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.earth.facts.2.mp3",
+  "hash": "6b64ae59f6e4"
+ },
+ {
+  "id": "planets.earth.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Earth, our great big home! It has water, plants and people.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.earth.short.mp3",
+  "hash": "981054c22670"
+ },
+ {
+  "id": "planets.earth.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Spin Earth with your finger, this way and that way, and let’s see what’s on it!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.earth.activity.prompt.mp3",
+  "hash": "8803ca5c201f"
+ },
+ {
+  "id": "planets.earth.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s a big ocean! Fish and whales live there.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.earth.activity.steps.0.mp3",
+  "hash": "a79b4816c3a9"
+ },
+ {
+  "id": "planets.earth.activity.steps.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s green land! Trees, animals and people live there.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.earth.activity.steps.1.mp3",
+  "hash": "7d368985c58f"
+ },
+ {
+  "id": "planets.earth.activity.steps.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s a desert! It has lots of sand, and camels too.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.earth.activity.steps.2.mp3",
+  "hash": "bcf6643b07c6"
+ },
+ {
+  "id": "planets.earth.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Earth spun all the way around! Earth spins like that every day. That’s why we have day and night.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.earth.activity.done.mp3",
+  "hash": "5a23a763455a"
+ },
+ {
+  "id": "planets.moon.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s the Moon! The Moon isn’t a planet. The Moon goes around Earth, and it always stays close by.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.moon.intro.mp3",
+  "hash": "06a938d53f33"
+ },
+ {
+  "id": "planets.moon.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "The Moon doesn’t make its own light. It bounces back light from the Sun. That’s why it shines at night.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.moon.facts.0.mp3",
+  "hash": "ce4e55366c2a"
+ },
+ {
+  "id": "planets.moon.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Astronauts walked on the Moon, and they left their footprints there!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.moon.facts.1.mp3",
+  "hash": "aea17287a010"
+ },
+ {
+  "id": "planets.moon.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "It takes the Moon about a month to go all the way around Earth.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.moon.facts.2.mp3",
+  "hash": "fd609ae7bfc4"
+ },
+ {
+  "id": "planets.moon.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s the Moon! It goes around Earth.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.moon.short.mp3",
+  "hash": "db134d64f82b"
+ },
+ {
+  "id": "planets.moon.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Hold the Moon with your finger and move it around Earth!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.moon.activity.prompt.mp3",
+  "hash": "61b8221a3380"
+ },
+ {
+  "id": "planets.moon.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Keep going! The Moon is still going around.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.moon.activity.steps.0.mp3",
+  "hash": "2190163649b5"
+ },
+ {
+  "id": "planets.moon.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "All the way around! The Moon went around Earth, just like it does every month.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.moon.activity.done.mp3",
+  "hash": "582a18d75996"
+ },
+ {
+  "id": "planets.mars.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Mars! People call it the Red Planet, because it’s red, kind of like a brick!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.mars.intro.mp3",
+  "hash": "33429662babf"
+ },
+ {
+  "id": "planets.mars.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Mars is red because its dirt has rust in it, like an old rusty bike.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.mars.facts.0.mp3",
+  "hash": "f8882ce0c70b"
+ },
+ {
+  "id": "planets.mars.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Mars has the tallest mountain in the whole solar system, and it’s a giant volcano!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.mars.facts.1.mp3",
+  "hash": "6053602e5b86"
+ },
+ {
+  "id": "planets.mars.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Little robot cars drive around on Mars. They take pictures and study the rocks.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.mars.facts.2.mp3",
+  "hash": "1f7fc172774a"
+ },
+ {
+  "id": "planets.mars.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Mars, the Red Planet!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.mars.short.mp3",
+  "hash": "5d85b2356e5e"
+ },
+ {
+  "id": "planets.mars.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "This is the Mars rover! Tap the rocks, and the rover will drive over and check them out.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.mars.activity.prompt.mp3",
+  "hash": "7559820ba6fb"
+ },
+ {
+  "id": "planets.mars.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "A red rock, made of Mars dirt!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.mars.activity.steps.0.mp3",
+  "hash": "9e5361aaa7ee"
+ },
+ {
+  "id": "planets.mars.activity.steps.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Scientists look here for clues that there was water a long, long time ago.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.mars.activity.steps.1.mp3",
+  "hash": "46d15b2b3b1e"
+ },
+ {
+  "id": "planets.mars.activity.steps.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "And that’s a really big volcano, way over there!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.mars.activity.steps.2.mp3",
+  "hash": "8f0e163fcff4"
+ },
+ {
+  "id": "planets.mars.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Great job! The rover checked every rock. You’re an awesome explorer!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.mars.activity.done.mp3",
+  "hash": "63cf03f58f02"
+ },
+ {
+  "id": "planets.jupiter.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Jupiter! Jupiter is huge! It’s the biggest planet in our solar system!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.intro.mp3",
+  "hash": "f632cafe48d8"
+ },
+ {
+  "id": "planets.jupiter.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That big red spot on Jupiter is a giant storm, and it’s bigger than all of Earth!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.facts.0.mp3",
+  "hash": "c0204050c4b0"
+ },
+ {
+  "id": "planets.jupiter.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Jupiter is made of gas. There’s no ground to stand on.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.facts.1.mp3",
+  "hash": "03a7e8d79a95"
+ },
+ {
+  "id": "planets.jupiter.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Jupiter has lots and lots of moons!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.facts.2.mp3",
+  "hash": "655848521564"
+ },
+ {
+  "id": "planets.jupiter.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Jupiter, the biggest planet in the solar system!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.short.mp3",
+  "hash": "756fe8c9504f"
+ },
+ {
+  "id": "planets.jupiter.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Let’s see how much bigger Jupiter is than Earth! Tap the little Earth to put it inside Jupiter.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.activity.prompt.mp3",
+  "hash": "b6a771f6ce76"
+ },
+ {
+  "id": "planets.jupiter.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Another Earth!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.activity.steps.0.mp3",
+  "hash": "1c93ff2fb4fc"
+ },
+ {
+  "id": "planets.jupiter.activity.steps.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "There’s still lots of room!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.activity.steps.1.mp3",
+  "hash": "ff1ce31e2fdf"
+ },
+ {
+  "id": "planets.jupiter.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Jupiter is super, super big! More than a thousand Earths could fit inside it!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.jupiter.activity.done.mp3",
+  "hash": "612d66ff1663"
+ },
+ {
+  "id": "planets.saturn.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Look, Hala! That’s Saturn! Saturn has big, beautiful rings all around it!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.saturn.intro.mp3",
+  "hash": "98941f5e6a52"
+ },
+ {
+  "id": "planets.saturn.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Saturn’s rings are made of lots and lots of pieces of ice and rock, going around and around.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.saturn.facts.0.mp3",
+  "hash": "e4570b9c0995"
+ },
+ {
+  "id": "planets.saturn.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Saturn is really light! If there were a giant, giant bathtub, Saturn could float in it!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.saturn.facts.1.mp3",
+  "hash": "6bf7b2cd3abe"
+ },
+ {
+  "id": "planets.saturn.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Saturn is the second biggest planet, after Jupiter.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.saturn.facts.2.mp3",
+  "hash": "95ae159c7986"
+ },
+ {
+  "id": "planets.saturn.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Saturn, the planet with the beautiful rings!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.saturn.short.mp3",
+  "hash": "20ec6421b6c3"
+ },
+ {
+  "id": "planets.saturn.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Slide your finger up and down on Saturn to see the rings from every side!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.saturn.activity.prompt.mp3",
+  "hash": "4c31be8e4a42"
+ },
+ {
+  "id": "planets.saturn.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Now tap the rings, so we can zoom in and see what they’re made of!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.saturn.activity.steps.0.mp3",
+  "hash": "ce1ea1095cdd"
+ },
+ {
+  "id": "planets.saturn.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "See? The rings are pieces of ice and rock, little ones and big ones!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.saturn.activity.done.mp3",
+  "hash": "8afc37bcddb3"
+ },
+ {
+  "id": "planets.uranus.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Uranus! It’s a blue-green color, and it’s a very cold planet.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.uranus.intro.mp3",
+  "hash": "dff7c366777f"
+ },
+ {
+  "id": "planets.uranus.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Uranus lies on its side! As it goes around the Sun, it rolls along like a ball.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.uranus.facts.0.mp3",
+  "hash": "156cb3a6f352"
+ },
+ {
+  "id": "planets.uranus.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Uranus is one of the coldest planets. That’s why it’s called an ice giant.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.uranus.facts.1.mp3",
+  "hash": "fcd3045437d8"
+ },
+ {
+  "id": "planets.uranus.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Uranus has rings too! They’re very thin, so they’re hard to see.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.uranus.facts.2.mp3",
+  "hash": "21e2ab5fb279"
+ },
+ {
+  "id": "planets.uranus.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Uranus, the planet lying on its side!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.uranus.short.mp3",
+  "hash": "f01be7488264"
+ },
+ {
+  "id": "planets.uranus.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Tap Uranus to make it roll like a ball!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.uranus.activity.prompt.mp3",
+  "hash": "bc2e376f717a"
+ },
+ {
+  "id": "planets.uranus.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Whee! One more time!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.uranus.activity.steps.0.mp3",
+  "hash": "775a99cb9c2d"
+ },
+ {
+  "id": "planets.uranus.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Wheee! Uranus rolls on its side as it goes around the Sun.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.uranus.activity.done.mp3",
+  "hash": "e1a361149d59"
+ },
+ {
+  "id": "planets.neptune.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Neptune! It’s the farthest planet from the Sun, and it’s a pretty, dark blue.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.neptune.intro.mp3",
+  "hash": "96c38c48af9a"
+ },
+ {
+  "id": "planets.neptune.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Neptune has the strongest winds in the solar system. They’re way faster than an airplane!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.neptune.facts.0.mp3",
+  "hash": "09bc2bcc3369"
+ },
+ {
+  "id": "planets.neptune.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Neptune is really far from the Sun, so it’s cold and dark there.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.neptune.facts.1.mp3",
+  "hash": "b8bd2bb6931f"
+ },
+ {
+  "id": "planets.neptune.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "It takes Neptune more than one hundred and sixty years to go around the Sun just once!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.neptune.facts.2.mp3",
+  "hash": "b8db542c05f8"
+ },
+ {
+  "id": "planets.neptune.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Neptune, the farthest planet from the Sun!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.neptune.short.mp3",
+  "hash": "700667edb45a"
+ },
+ {
+  "id": "planets.neptune.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Tap Neptune to see the super strong winds!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.neptune.activity.prompt.mp3",
+  "hash": "a149d36803cc"
+ },
+ {
+  "id": "planets.neptune.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Whoosh!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.neptune.activity.steps.0.mp3",
+  "hash": "36f40726381f"
+ },
+ {
+  "id": "planets.neptune.activity.steps.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Another gust!",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.neptune.activity.steps.1.mp3",
+  "hash": "86a02cdb3b5c"
+ },
+ {
+  "id": "planets.neptune.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Neptune’s winds are so strong! And past Neptune, far, far away, there’s a little dwarf planet called Pluto.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.neptune.activity.done.mp3",
+  "hash": "097d02653a61"
+ },
+ {
+  "id": "planets.neptune.invite",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Neptune is the last of the eight planets! But past it, way out there, there’s a tiny world called Pluto. Do you want to go?",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.neptune.invite.mp3",
+  "hash": "333bad087cea"
+ },
+ {
+  "id": "planets.pluto.intro",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Pluto! Pluto isn’t one of the eight planets. It’s a dwarf planet, teeny-tiny and far, far away past Neptune.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.pluto.intro.mp3",
+  "hash": "148e8e3e3dca"
+ },
+ {
+  "id": "planets.pluto.facts.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Pluto is so small. It’s even smaller than our Moon!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.pluto.facts.0.mp3",
+  "hash": "49c3ab1563ce"
+ },
+ {
+  "id": "planets.pluto.facts.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Pluto has a big heart shape on it, made of ice!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.pluto.facts.1.mp3",
+  "hash": "30ae70ea46f6"
+ },
+ {
+  "id": "planets.pluto.facts.2",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Pluto is super-duper cold, colder than any ice on Earth!",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/planets/planets.pluto.facts.2.mp3",
+  "hash": "a3d7fa0b366f"
+ },
+ {
+  "id": "planets.pluto.short",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "That’s Pluto, a teeny dwarf planet very far away!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.pluto.short.mp3",
+  "hash": "fbabfa16d107"
+ },
+ {
+  "id": "planets.pluto.activity.prompt",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "There’s a heart hiding on Pluto! Tap the heart to find it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.pluto.activity.prompt.mp3",
+  "hash": "1726259f8a7d"
+ },
+ {
+  "id": "planets.pluto.activity.steps.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Great job, Hala! You found the shape that looks like a heart! It’s a big, flat plain of ice.",
+  "emotion": "excited",
+  "file": "audio/en-US/narrator/planets/planets.pluto.activity.steps.0.mp3",
+  "hash": "410642570163"
+ },
+ {
+  "id": "planets.pluto.activity.done",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Hooray! And look, here’s Pluto next to our Moon… it’s smaller! That’s why scientists call it a dwarf planet.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/planets/planets.pluto.activity.done.mp3",
+  "hash": "46f0fed73ec8"
+ },
+ {
+  "id": "planets.pluto.hints.0",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Look for the light part that’s shaped like a heart!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.pluto.hints.0.mp3",
+  "hash": "00bdd8fb100b"
+ },
+ {
+  "id": "planets.pluto.hints.1",
+  "speaker": "narrator",
+  "category": "planets",
+  "text": "Look, the heart is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/planets/planets.pluto.hints.1.mp3",
+  "hash": "c2fd285971d2"
+ },
+ {
+  "id": "games.hub",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Pick a game! They’re all fun, and you can play as much as you like.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.hub.mp3",
+  "hash": "3c5faebb80b7"
+ },
+ {
+  "id": "games.find.intro",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s play Find the Planet! I’ll name a planet, and you tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.intro.mp3",
+  "hash": "30a8368ef28e"
+ },
+ {
+  "id": "games.find.question.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.mercury.mp3",
+  "hash": "5e5056a369eb"
+ },
+ {
+  "id": "games.find.question.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.venus.mp3",
+  "hash": "73e752926dd4"
+ },
+ {
+  "id": "games.find.question.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.earth.mp3",
+  "hash": "d58948d4cd2e"
+ },
+ {
+  "id": "games.find.question.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.mars.mp3",
+  "hash": "a1a1ec05a008"
+ },
+ {
+  "id": "games.find.question.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.jupiter.mp3",
+  "hash": "7f2446664059"
+ },
+ {
+  "id": "games.find.question.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.saturn.mp3",
+  "hash": "a0a1f964043a"
+ },
+ {
+  "id": "games.find.question.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.uranus.mp3",
+  "hash": "a235c2da049a"
+ },
+ {
+  "id": "games.find.question.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hala, where is Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.question.neptune.mp3",
+  "hash": "2785b70ed933"
+ },
+ {
+  "id": "games.find.tryAgain.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Mercury again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.mercury.mp3",
+  "hash": "442aaddf4c89"
+ },
+ {
+  "id": "games.find.tryAgain.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Venus again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.venus.mp3",
+  "hash": "0dce5b955e3a"
+ },
+ {
+  "id": "games.find.tryAgain.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Earth again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.earth.mp3",
+  "hash": "44b1591ccc59"
+ },
+ {
+  "id": "games.find.tryAgain.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Mars again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.mars.mp3",
+  "hash": "4c7ad49eec2c"
+ },
+ {
+  "id": "games.find.tryAgain.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Jupiter again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.jupiter.mp3",
+  "hash": "60c29c8982e0"
+ },
+ {
+  "id": "games.find.tryAgain.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Saturn again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.saturn.mp3",
+  "hash": "78b5f7346b80"
+ },
+ {
+  "id": "games.find.tryAgain.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Uranus again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.uranus.mp3",
+  "hash": "4635f9ebf6ea"
+ },
+ {
+  "id": "games.find.tryAgain.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s look for Neptune again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.tryAgain.neptune.mp3",
+  "hash": "897d5bb8c95e"
+ },
+ {
+  "id": "games.find.hint.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Mercury is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.mercury.mp3",
+  "hash": "5a4d06ad9586"
+ },
+ {
+  "id": "games.find.hint.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Venus is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.venus.mp3",
+  "hash": "835c3b8d98f5"
+ },
+ {
+  "id": "games.find.hint.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Earth is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.earth.mp3",
+  "hash": "a3cab438f5ef"
+ },
+ {
+  "id": "games.find.hint.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Mars is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.mars.mp3",
+  "hash": "5bf1efeec062"
+ },
+ {
+  "id": "games.find.hint.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Jupiter is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.jupiter.mp3",
+  "hash": "f524d90609cf"
+ },
+ {
+  "id": "games.find.hint.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Saturn is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.saturn.mp3",
+  "hash": "e3db29d65ae1"
+ },
+ {
+  "id": "games.find.hint.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Uranus is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.uranus.mp3",
+  "hash": "8216da2c0d3f"
+ },
+ {
+  "id": "games.find.hint.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, Neptune is glowing! Tap on it.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.hint.neptune.mp3",
+  "hash": "d101c0600053"
+ },
+ {
+  "id": "games.find.correct.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Mercury!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.mercury.mp3",
+  "hash": "896819faea02"
+ },
+ {
+  "id": "games.find.correct.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Venus!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.venus.mp3",
+  "hash": "03e161a2cb37"
+ },
+ {
+  "id": "games.find.correct.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Earth!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.earth.mp3",
+  "hash": "17d142f2545d"
+ },
+ {
+  "id": "games.find.correct.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Mars!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.mars.mp3",
+  "hash": "5562b0a85b30"
+ },
+ {
+  "id": "games.find.correct.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Jupiter!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.jupiter.mp3",
+  "hash": "9ac7a47f94ee"
+ },
+ {
+  "id": "games.find.correct.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Saturn!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.saturn.mp3",
+  "hash": "4d4cb6375aa7"
+ },
+ {
+  "id": "games.find.correct.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Uranus!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.uranus.mp3",
+  "hash": "0f71d513f37c"
+ },
+ {
+  "id": "games.find.correct.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Yes, that’s Neptune!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.find.correct.neptune.mp3",
+  "hash": "a91bd8c4b8af"
+ },
+ {
+  "id": "games.find.end",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "You finished the game! You know all the planets. Great job!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.find.end.mp3",
+  "hash": "4b8f9c759562"
+ },
+ {
+  "id": "games.shadow.intro",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "It’s the shadow game! I’ll show you a planet’s shadow, and you guess whose shadow it is.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.shadow.intro.mp3",
+  "hash": "739ff897f502"
+ },
+ {
+  "id": "games.shadow.question",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which planet made this shadow? Tap the planet that matches.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.shadow.question.mp3",
+  "hash": "111de41055ad"
+ },
+ {
+  "id": "games.shadow.wrongTail",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look at the shadow’s shape again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.shadow.wrongTail.mp3",
+  "hash": "3db650aa6a18"
+ },
+ {
+  "id": "games.shadow.hint",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, the right planet is glowing!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.shadow.hint.mp3",
+  "hash": "4a550a4b757a"
+ },
+ {
+  "id": "games.shadow.correct.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Mercury!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.mercury.mp3",
+  "hash": "2e11597645e4"
+ },
+ {
+  "id": "games.shadow.correct.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Venus!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.venus.mp3",
+  "hash": "831e996015ba"
+ },
+ {
+  "id": "games.shadow.correct.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Earth!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.earth.mp3",
+  "hash": "3499095c4423"
+ },
+ {
+  "id": "games.shadow.correct.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Mars!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.mars.mp3",
+  "hash": "702b830ddaa6"
+ },
+ {
+  "id": "games.shadow.correct.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Jupiter!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.jupiter.mp3",
+  "hash": "6e2051f349f6"
+ },
+ {
+  "id": "games.shadow.correct.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Saturn!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.saturn.mp3",
+  "hash": "dd1e0507ad27"
+ },
+ {
+  "id": "games.shadow.correct.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Uranus!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.uranus.mp3",
+  "hash": "4d61acb7c08f"
+ },
+ {
+  "id": "games.shadow.correct.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! It was Neptune!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.shadow.correct.neptune.mp3",
+  "hash": "cbbf63b47831"
+ },
+ {
+  "id": "games.shadow.end",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Great job! You matched all the shadows!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.shadow.end.mp3",
+  "hash": "5efa4e1a4e26"
+ },
+ {
+  "id": "games.size.intro",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger? I’ll show you two planets, and you pick the one that’s really bigger!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.intro.mp3",
+  "hash": "74625f2a42c0"
+ },
+ {
+  "id": "games.size.wrongTail",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look how big they really are!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.wrongTail.mp3",
+  "hash": "b6753129348a"
+ },
+ {
+  "id": "games.size.hint",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look, the bigger planet is glowing!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.hint.mp3",
+  "hash": "79be586ec42c"
+ },
+ {
+  "id": "games.size.correct.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Mercury is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.mercury.mp3",
+  "hash": "1a3a2310c06a"
+ },
+ {
+  "id": "games.size.correct.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Venus is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.venus.mp3",
+  "hash": "5151790e3aa9"
+ },
+ {
+  "id": "games.size.correct.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Earth is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.earth.mp3",
+  "hash": "2e6f2c5b3911"
+ },
+ {
+  "id": "games.size.correct.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Mars is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.mars.mp3",
+  "hash": "2431295526bd"
+ },
+ {
+  "id": "games.size.correct.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Jupiter is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.jupiter.mp3",
+  "hash": "3c9788cc559a"
+ },
+ {
+  "id": "games.size.correct.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Saturn is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.saturn.mp3",
+  "hash": "5a64074e94d9"
+ },
+ {
+  "id": "games.size.correct.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Uranus is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.uranus.mp3",
+  "hash": "b1566a289ca2"
+ },
+ {
+  "id": "games.size.correct.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Right! Neptune is bigger! Look how big they really are.",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.size.correct.neptune.mp3",
+  "hash": "de85e1939f7c"
+ },
+ {
+  "id": "games.size.end",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hooray! Now you know the big planets and the little ones!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.end.mp3",
+  "hash": "a011fe53dfb6"
+ },
+ {
+  "id": "games.order.intro",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s line up the planets! The first planet next to the Sun is Mercury. Drag each planet to its spot.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.intro.mp3",
+  "hash": "2cb0ed633e93"
+ },
+ {
+  "id": "games.order.placed.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Mercury, the first planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.mercury.mp3",
+  "hash": "9b3328077fa0"
+ },
+ {
+  "id": "games.order.placed.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Venus, the second planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.venus.mp3",
+  "hash": "7929a91a207b"
+ },
+ {
+  "id": "games.order.placed.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Earth, the third planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.earth.mp3",
+  "hash": "3a58851fe692"
+ },
+ {
+  "id": "games.order.placed.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Mars, the fourth planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.mars.mp3",
+  "hash": "f3401446c81d"
+ },
+ {
+  "id": "games.order.placed.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Jupiter, the fifth planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.jupiter.mp3",
+  "hash": "26b4ab207a3e"
+ },
+ {
+  "id": "games.order.placed.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Saturn, the sixth planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.saturn.mp3",
+  "hash": "9d936366e5e1"
+ },
+ {
+  "id": "games.order.placed.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Uranus, the seventh planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.uranus.mp3",
+  "hash": "a9aa22d33517"
+ },
+ {
+  "id": "games.order.placed.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Neptune, the eighth planet from the Sun!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.placed.neptune.mp3",
+  "hash": "72d7509d6027"
+ },
+ {
+  "id": "games.order.wrong.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Mercury goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.mercury.mp3",
+  "hash": "a84aaa5b8ecb"
+ },
+ {
+  "id": "games.order.wrong.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Venus goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.venus.mp3",
+  "hash": "b456f0777071"
+ },
+ {
+  "id": "games.order.wrong.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Earth goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.earth.mp3",
+  "hash": "89817f6ee438"
+ },
+ {
+  "id": "games.order.wrong.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Mars goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.mars.mp3",
+  "hash": "4b88fdd1e675"
+ },
+ {
+  "id": "games.order.wrong.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Jupiter goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.jupiter.mp3",
+  "hash": "83330799293b"
+ },
+ {
+  "id": "games.order.wrong.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Saturn goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.saturn.mp3",
+  "hash": "4a36f9b7b367"
+ },
+ {
+  "id": "games.order.wrong.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Uranus goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.uranus.mp3",
+  "hash": "50ebafe34758"
+ },
+ {
+  "id": "games.order.wrong.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Not here. Neptune goes in a different spot. Try again!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.wrong.neptune.mp3",
+  "hash": "602b8b89a561"
+ },
+ {
+  "id": "games.order.hint",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Look at the spot that’s glowing!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.hint.mp3",
+  "hash": "073498559d72"
+ },
+ {
+  "id": "games.order.pick",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Tap a planet, then tap its spot.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.order.pick.mp3",
+  "hash": "aeff6f5b9428"
+ },
+ {
+  "id": "games.order.done",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Hooray! You lined up all eight planets!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.order.done.mp3",
+  "hash": "60ebf8ce33c1"
+ },
+ {
+  "id": "games.dayNight.intro",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Here are Earth and the Sun. Spin Earth with your finger, and watch the little house. Is it day or night?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.dayNight.intro.mp3",
+  "hash": "da67096e976e"
+ },
+ {
+  "id": "games.dayNight.day",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Now it’s daytime! The house is facing the Sun, and everything is bright.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.dayNight.day.mp3",
+  "hash": "a2994d94780a"
+ },
+ {
+  "id": "games.dayNight.night",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Now it’s nighttime! The house is facing away from the Sun, and it’s dark. Time for bed!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.dayNight.night.mp3",
+  "hash": "c049d0876c8b"
+ },
+ {
+  "id": "games.dayNight.explain",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Earth spins around every day. The side facing the Sun has day, and the other side has night.",
+  "emotion": "explaining",
+  "file": "audio/en-US/narrator/games/games.dayNight.explain.mp3",
+  "hash": "3550176a6aba"
+ },
+ {
+  "id": "games.explorer.intro",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Let’s fly the spaceship! Tap anywhere and the ship will fly there. Collect the stars and visit the planets!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.explorer.intro.mp3",
+  "hash": "7c329bbe4525"
+ },
+ {
+  "id": "games.explorer.sun",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "The Sun is super hot! We only look at it from far away.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.explorer.sun.mp3",
+  "hash": "9c9d2153f277"
+ },
+ {
+  "id": "games.explorer.allStars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "You got all the stars! You’re an awesome astronaut!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.explorer.allStars.mp3",
+  "hash": "79d25729c43e"
+ },
+ {
+  "id": "games.explorer.allPlanets",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "You visited every planet in your spaceship! What a great trip!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/games/games.explorer.allPlanets.mp3",
+  "hash": "d514db788478"
+ },
+ {
+  "id": "reactions.sun",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Wow, Hala! The Sun is so bright!",
+  "emotion": "surprised",
+  "file": "audio/en-US/zizo/reactions/reactions.sun.mp3",
+  "hash": "09f20a30f540"
+ },
+ {
+  "id": "reactions.saturn",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Whoa! Look at those rings!",
+  "emotion": "surprised",
+  "file": "audio/en-US/zizo/reactions/reactions.saturn.mp3",
+  "hash": "199b1703a6df"
+ },
+ {
+  "id": "reactions.correct",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Great job, Hala! You’re a super astronaut!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/reactions/reactions.correct.mp3",
+  "hash": "a1e470716944"
+ },
+ {
+  "id": "reactions.journey",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Congratulations, Captain Hala! You explored the whole solar system!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/reactions/reactions.journey.mp3",
+  "hash": "64bcc5787928"
+ },
+ {
+  "id": "reactions.moonFlag",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Woo-hoo! Captain Hala planted a flag on the Moon!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/reactions/reactions.moonFlag.mp3",
+  "hash": "42a7bfbbcfe7"
+ },
+ {
+  "id": "reactions.rover",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Come on, Hala, let’s drive the Mars rover!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/reactions/reactions.rover.mp3",
+  "hash": "1fbcb0cc6e64"
+ },
+ {
+  "id": "reactions.mission",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Mission accomplished, Captain Hala!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/reactions/reactions.mission.mp3",
+  "hash": "fd408da13b9c"
+ },
+ {
+  "id": "reactions.alien",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "A friendly alien is saying: Hi, Hala!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/reactions/reactions.alien.mp3",
+  "hash": "43556aeb05e7"
+ },
+ {
+  "id": "reactions.bigHelmet",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Ha ha! The helmet got super big!",
+  "emotion": "laughing",
+  "file": "audio/en-US/zizo/reactions/reactions.bigHelmet.mp3",
+  "hash": "92034ca6638e"
+ },
+ {
+  "id": "reactions.upsideDown",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "Look! Hala is floating upside down! In space, there’s no up or down.",
+  "emotion": "silly",
+  "file": "audio/en-US/zizo/reactions/reactions.upsideDown.mp3",
+  "hash": "f339f4a649da"
+ },
+ {
+  "id": "reactions.sticker",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "A new sticker for Captain Hala!",
+  "emotion": "celebrating",
+  "file": "audio/en-US/zizo/reactions/reactions.sticker.mp3",
+  "hash": "2a973a1bd784"
+ },
+ {
+  "id": "map.intro",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "This is your map, Hala! The colorful planets are the ones you visited, and the others are waiting for you.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/rewards/map.intro.mp3",
+  "hash": "d0eb24583cd4"
+ },
+ {
+  "id": "map.allVisited",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "Woo-hoo! You visited all eight planets! You’re a planet explorer!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/rewards/map.allVisited.mp3",
+  "hash": "46c7c37eaacf"
+ },
+ {
+  "id": "map.badge",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "You earned a new badge!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/rewards/map.badge.mp3",
+  "hash": "f2daac9d97a7"
+ },
+ {
+  "id": "map.badgePluto",
+  "speaker": "narrator",
+  "category": "rewards",
+  "text": "You earned the Pluto Explorer badge!",
+  "emotion": "proud",
+  "file": "audio/en-US/narrator/rewards/map.badgePluto.mp3",
+  "hash": "98f17874246e"
+ },
+ {
+  "id": "story.start.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Once upon a time, there was a clever little girl named Hala, who loved looking at the stars from her window.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.start.0.mp3",
+  "hash": "90c30bee4b4f"
+ },
+ {
+  "id": "story.start.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "One beautiful night, a little spaceship landed right outside her house, and out came a funny, friendly robot named Zizo!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.start.1.mp3",
+  "hash": "5a0c3cafab1f"
+ },
+ {
+  "id": "story.start.2",
+  "speaker": "zizo",
+  "category": "stories",
+  "text": "Hi, Hala! Want to come with me and visit the eight planets?",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/stories/story.start.2.mp3",
+  "hash": "d968b57cd085"
+ },
+ {
+  "id": "story.start.3",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Tap the spaceship to climb aboard!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.start.3.mp3",
+  "hash": "9d9eddfdac86"
+ },
+ {
+  "id": "story.start.3.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Here we go! Three, two, one... blast off!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.start.3.done.mp3",
+  "hash": "5f16da280211"
+ },
+ {
+  "id": "story.sun.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "The first thing Hala saw in space was the Sun! It was big and so bright.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.sun.0.mp3",
+  "hash": "0d4a1126ebff"
+ },
+ {
+  "id": "story.sun.1",
+  "speaker": "zizo",
+  "category": "stories",
+  "text": "The Sun is a star, and all the planets go around it.",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/stories/story.sun.1.mp3",
+  "hash": "f569d74acafa"
+ },
+ {
+  "id": "story.sun.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "The Sun keeps Earth warm, helps plants grow, and lights up our day.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.sun.2.mp3",
+  "hash": "d8b8994734cd"
+ },
+ {
+  "id": "story.sun.3",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "The Sun’s light is so strong! What should we do to protect our eyes?",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.sun.3.mp3",
+  "hash": "188fc805d971"
+ },
+ {
+  "id": "story.sun.3.reply0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Good idea! And we never look right at the Sun with our eyes.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.sun.3.reply0.mp3",
+  "hash": "6302c2556092"
+ },
+ {
+  "id": "story.sun.3.reply1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Smart thinking! We never look at the Sun, so our eyes stay safe.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.sun.3.reply1.mp3",
+  "hash": "c2c5c9548665"
+ },
+ {
+  "id": "story.mercury.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "The spaceship flew to the planet closest to the Sun: Mercury! It’s tiny and gray, and covered in craters.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mercury.0.mp3",
+  "hash": "44bc12255433"
+ },
+ {
+  "id": "story.mercury.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "And Mercury races around the Sun super fast, faster than all the other planets!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mercury.1.mp3",
+  "hash": "865c422d3783"
+ },
+ {
+  "id": "story.mercury.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Tap Mercury to say hi!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mercury.2.mp3",
+  "hash": "6c4e03c34c16"
+ },
+ {
+  "id": "story.mercury.2.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Mercury says: Hi, Hala! I’m the smallest planet, and the fastest one too!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.mercury.2.done.mp3",
+  "hash": "35f21966312f"
+ },
+ {
+  "id": "story.venus.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Next, they reached Venus. Venus is wrapped up in thick yellow clouds.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.venus.0.mp3",
+  "hash": "dcc27ad99ea1"
+ },
+ {
+  "id": "story.venus.1",
+  "speaker": "zizo",
+  "category": "stories",
+  "text": "Venus is the hottest planet. It’s even hotter than Mercury!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/stories/story.venus.1.mp3",
+  "hash": "b0d8e0062510"
+ },
+ {
+  "id": "story.venus.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Venus is super, super hot! Should we land on it, or look at it from the spaceship?",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.venus.2.mp3",
+  "hash": "ae64becb0270"
+ },
+ {
+  "id": "story.venus.2.reply0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Smart choice! Venus is the hottest planet, so we’ll watch it from far away.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.venus.2.reply0.mp3",
+  "hash": "11a283458a1f"
+ },
+ {
+  "id": "story.venus.2.reply1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Oh no, Hala, Venus is way too hot! Let’s watch it from the spaceship instead.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.venus.2.reply1.mp3",
+  "hash": "b5c2f7026388"
+ },
+ {
+  "id": "story.earth.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Then Hala saw a beautiful blue planet... It was Earth! Our home!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.earth.0.mp3",
+  "hash": "f64f31f3d2ab"
+ },
+ {
+  "id": "story.earth.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Tap Earth, and let’s say hi to Mom and Dad and everybody!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.earth.1.mp3",
+  "hash": "64a60fa2cbc6"
+ },
+ {
+  "id": "story.earth.1.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Hello, Earth! You have oceans and trees and animals, and everyone we love.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.earth.1.done.mp3",
+  "hash": "cd480d4b91e1"
+ },
+ {
+  "id": "story.earth.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "And right next to Earth was the Moon, its best buddy, going around it every month.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.earth.2.mp3",
+  "hash": "d5de464f6021"
+ },
+ {
+  "id": "story.mars.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "After Earth, they reached the Red Planet: Mars!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mars.0.mp3",
+  "hash": "77e17f7f853e"
+ },
+ {
+  "id": "story.mars.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Mars is red because its dirt has rust in it, like an old rusty bike.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mars.1.mp3",
+  "hash": "d715f1b758fa"
+ },
+ {
+  "id": "story.mars.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "And on Mars, there was a little robot car, exploring the rocks.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mars.2.mp3",
+  "hash": "9fe72c99b0c7"
+ },
+ {
+  "id": "story.mars.3",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Tap Mars, and let’s say hi to the robot car!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.mars.3.mp3",
+  "hash": "d3f8ddae589b"
+ },
+ {
+  "id": "story.mars.3.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "The robot car lifted its arm and said: Hi, Hala! I study the rocks on Mars.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.mars.3.done.mp3",
+  "hash": "9bcebdf5009a"
+ },
+ {
+  "id": "story.jupiter.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Wow! In front of them was a huge, huge planet... It was Jupiter, the biggest planet in the solar system!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.jupiter.0.mp3",
+  "hash": "84f734ba5fd5"
+ },
+ {
+  "id": "story.jupiter.1",
+  "speaker": "zizo",
+  "category": "stories",
+  "text": "Jupiter is so big, more than a thousand Earths could fit inside it!",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/stories/story.jupiter.1.mp3",
+  "hash": "0460996a3146"
+ },
+ {
+  "id": "story.jupiter.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "See the red spot? Tap Jupiter!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.jupiter.2.mp3",
+  "hash": "50a717aa1f67"
+ },
+ {
+  "id": "story.jupiter.2.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "That spot is a giant storm that spins and spins, and it’s bigger than all of Earth!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.jupiter.2.done.mp3",
+  "hash": "15654b170c18"
+ },
+ {
+  "id": "story.saturn.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Then they saw the prettiest planet with rings: Saturn!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.saturn.0.mp3",
+  "hash": "f3fdeb821b7b"
+ },
+ {
+  "id": "story.saturn.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "The rings are made of lots of pieces of ice and rock, going around and around Saturn.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.saturn.1.mp3",
+  "hash": "fae046f2c376"
+ },
+ {
+  "id": "story.saturn.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Should we fly the spaceship around the rings from the top, or from the bottom?",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.saturn.2.mp3",
+  "hash": "60d80c620f69"
+ },
+ {
+  "id": "story.saturn.2.reply0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Whoa! From the top, the rings look like a big, shiny plate!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.saturn.2.reply0.mp3",
+  "hash": "07ca57f9307f"
+ },
+ {
+  "id": "story.saturn.2.reply1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Whoa! From the bottom, we can see the ice and rocks sparkling!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.saturn.2.reply1.mp3",
+  "hash": "f2f4a4ff9110"
+ },
+ {
+  "id": "story.uranus.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "After Saturn, they met Uranus. It’s a blue-green planet, and it’s very cold.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.uranus.0.mp3",
+  "hash": "836b328bcec2"
+ },
+ {
+  "id": "story.uranus.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "And Uranus was a little bit funny... It was lying on its side!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.uranus.1.mp3",
+  "hash": "d7d3aae6995e"
+ },
+ {
+  "id": "story.uranus.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Uranus is lying on its side! Tap it, and let’s watch it roll.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.uranus.2.mp3",
+  "hash": "3c15336eb317"
+ },
+ {
+  "id": "story.uranus.2.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Wheee! Uranus rolls like a ball as it goes around the Sun!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.uranus.2.done.mp3",
+  "hash": "656b1c4db43d"
+ },
+ {
+  "id": "story.neptune.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "And at last, they reached the farthest planet: Neptune, the dark blue planet.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.neptune.0.mp3",
+  "hash": "40ab460ef951"
+ },
+ {
+  "id": "story.neptune.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Neptune is very, very far from the Sun, so it’s cold and dark there.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.neptune.1.mp3",
+  "hash": "29de3a2eafca"
+ },
+ {
+  "id": "story.neptune.2",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Tap Neptune, and let’s listen to the wind!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.neptune.2.mp3",
+  "hash": "3e8428e0ae8c"
+ },
+ {
+  "id": "story.neptune.2.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Whoosh! Neptune’s winds are the strongest in the solar system!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.neptune.2.done.mp3",
+  "hash": "9da6eb0697b3"
+ },
+ {
+  "id": "story.home.0",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "After that wonderful trip, the spaceship flew back to Hala’s house.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.home.0.mp3",
+  "hash": "97ed1f39219b"
+ },
+ {
+  "id": "story.home.1",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Let’s count the planets we visited! Tap each planet.",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.home.1.mp3",
+  "hash": "007d39e3d9be"
+ },
+ {
+  "id": "story.home.1.done",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "Eight! We visited eight planets, and they all go around the Sun!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/stories/story.home.1.done.mp3",
+  "hash": "b112b628c137"
+ },
+ {
+  "id": "story.home.2",
+  "speaker": "zizo",
+  "category": "stories",
+  "text": "Thank you, Hala! That was the best trip ever! See you again soon.",
+  "emotion": "playful",
+  "file": "audio/en-US/zizo/stories/story.home.2.mp3",
+  "hash": "d2cbb452ae34"
+ },
+ {
+  "id": "story.home.3",
+  "speaker": "narrator",
+  "category": "stories",
+  "text": "And Hala fell asleep, dreaming of stars and planets. Good night, Hala!",
+  "emotion": "storytelling",
+  "file": "audio/en-US/narrator/stories/story.home.3.mp3",
+  "hash": "1f30ead76411"
+ },
+ {
+  "id": "common.thisIs.sun",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s the Sun.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.sun.mp3",
+  "hash": "48e8139a9153"
+ },
+ {
+  "id": "common.thisIs.mercury",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Mercury.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.mercury.mp3",
+  "hash": "8e3674ccceb8"
+ },
+ {
+  "id": "common.thisIs.venus",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Venus.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.venus.mp3",
+  "hash": "453ff56c21fb"
+ },
+ {
+  "id": "common.thisIs.earth",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Earth.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.earth.mp3",
+  "hash": "f3908013f007"
+ },
+ {
+  "id": "common.thisIs.moon",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s the Moon.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.moon.mp3",
+  "hash": "60c7feab5f14"
+ },
+ {
+  "id": "common.thisIs.mars",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Mars.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.mars.mp3",
+  "hash": "354ae76f54d1"
+ },
+ {
+  "id": "common.thisIs.jupiter",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Jupiter.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.jupiter.mp3",
+  "hash": "7791f60150a9"
+ },
+ {
+  "id": "common.thisIs.saturn",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Saturn.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.saturn.mp3",
+  "hash": "4cd2f86424f6"
+ },
+ {
+  "id": "common.thisIs.uranus",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Uranus.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.uranus.mp3",
+  "hash": "dffce655c5f0"
+ },
+ {
+  "id": "common.thisIs.neptune",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Neptune.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.neptune.mp3",
+  "hash": "99d98928485e"
+ },
+ {
+  "id": "common.thisIs.pluto",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "That’s Pluto.",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.thisIs.pluto.mp3",
+  "hash": "ac194876a982"
+ },
+ {
+  "id": "common.names.sun",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "The Sun!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.sun.mp3",
+  "hash": "80607e9b3404"
+ },
+ {
+  "id": "common.names.mercury",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Mercury!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.mercury.mp3",
+  "hash": "60ad2899683e"
+ },
+ {
+  "id": "common.names.venus",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Venus!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.venus.mp3",
+  "hash": "08b2a6668eec"
+ },
+ {
+  "id": "common.names.earth",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Earth!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.earth.mp3",
+  "hash": "35e7227895d6"
+ },
+ {
+  "id": "common.names.moon",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "The Moon!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.moon.mp3",
+  "hash": "cbe9a40a140c"
+ },
+ {
+  "id": "common.names.mars",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Mars!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.mars.mp3",
+  "hash": "0e287ea6ba61"
+ },
+ {
+  "id": "common.names.jupiter",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Jupiter!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.jupiter.mp3",
+  "hash": "cfc47335afb5"
+ },
+ {
+  "id": "common.names.saturn",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Saturn!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.saturn.mp3",
+  "hash": "b3031192b86e"
+ },
+ {
+  "id": "common.names.uranus",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Uranus!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.uranus.mp3",
+  "hash": "8cd1c1475f9b"
+ },
+ {
+  "id": "common.names.neptune",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Neptune!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.neptune.mp3",
+  "hash": "6d50488034ce"
+ },
+ {
+  "id": "common.names.pluto",
+  "speaker": "narrator",
+  "category": "common",
+  "text": "Pluto!",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/common/common.names.pluto.mp3",
+  "hash": "371430c7dfce"
+ },
+ {
+  "id": "games.size.question.mercury.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mercury or Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mercury.venus.mp3",
+  "hash": "7af6aefebfb1"
+ },
+ {
+  "id": "games.size.question.mercury.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mercury or Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mercury.earth.mp3",
+  "hash": "76ac5bb6e4fa"
+ },
+ {
+  "id": "games.size.question.mercury.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mercury or Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mercury.jupiter.mp3",
+  "hash": "a3405588a343"
+ },
+ {
+  "id": "games.size.question.mercury.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mercury or Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mercury.saturn.mp3",
+  "hash": "ce6790853e03"
+ },
+ {
+  "id": "games.size.question.mercury.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mercury or Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mercury.uranus.mp3",
+  "hash": "c8af64fef94f"
+ },
+ {
+  "id": "games.size.question.mercury.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mercury or Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mercury.neptune.mp3",
+  "hash": "1ab172f29c35"
+ },
+ {
+  "id": "games.size.question.venus.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Venus or Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.venus.mercury.mp3",
+  "hash": "e215207b6a54"
+ },
+ {
+  "id": "games.size.question.venus.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Venus or Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.venus.mars.mp3",
+  "hash": "87e2d485b1d3"
+ },
+ {
+  "id": "games.size.question.venus.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Venus or Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.venus.jupiter.mp3",
+  "hash": "84bfb9cd634f"
+ },
+ {
+  "id": "games.size.question.venus.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Venus or Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.venus.saturn.mp3",
+  "hash": "7f7b894de549"
+ },
+ {
+  "id": "games.size.question.venus.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Venus or Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.venus.uranus.mp3",
+  "hash": "e1425a753ce1"
+ },
+ {
+  "id": "games.size.question.venus.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Venus or Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.venus.neptune.mp3",
+  "hash": "d3071a3062ee"
+ },
+ {
+  "id": "games.size.question.earth.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Earth or Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.earth.mercury.mp3",
+  "hash": "c73d86245892"
+ },
+ {
+  "id": "games.size.question.earth.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Earth or Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.earth.mars.mp3",
+  "hash": "2ba37c2e9413"
+ },
+ {
+  "id": "games.size.question.earth.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Earth or Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.earth.jupiter.mp3",
+  "hash": "072b18c3c90e"
+ },
+ {
+  "id": "games.size.question.earth.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Earth or Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.earth.saturn.mp3",
+  "hash": "32b510f425bb"
+ },
+ {
+  "id": "games.size.question.earth.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Earth or Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.earth.uranus.mp3",
+  "hash": "36110ff837a4"
+ },
+ {
+  "id": "games.size.question.earth.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Earth or Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.earth.neptune.mp3",
+  "hash": "5337a6e80c09"
+ },
+ {
+  "id": "games.size.question.mars.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mars or Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mars.venus.mp3",
+  "hash": "ef2c9ea4d43c"
+ },
+ {
+  "id": "games.size.question.mars.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mars or Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mars.earth.mp3",
+  "hash": "e85c927feaa7"
+ },
+ {
+  "id": "games.size.question.mars.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mars or Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mars.jupiter.mp3",
+  "hash": "62346fd4a6a4"
+ },
+ {
+  "id": "games.size.question.mars.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mars or Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mars.saturn.mp3",
+  "hash": "8ebf9ffb6bdb"
+ },
+ {
+  "id": "games.size.question.mars.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mars or Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mars.uranus.mp3",
+  "hash": "d88518f8fdce"
+ },
+ {
+  "id": "games.size.question.mars.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Mars or Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.mars.neptune.mp3",
+  "hash": "972ea021c2b2"
+ },
+ {
+  "id": "games.size.question.jupiter.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Jupiter or Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.jupiter.mercury.mp3",
+  "hash": "41a3c1c30a73"
+ },
+ {
+  "id": "games.size.question.jupiter.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Jupiter or Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.jupiter.venus.mp3",
+  "hash": "7abcea3920d9"
+ },
+ {
+  "id": "games.size.question.jupiter.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Jupiter or Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.jupiter.earth.mp3",
+  "hash": "79c51cbe448d"
+ },
+ {
+  "id": "games.size.question.jupiter.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Jupiter or Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.jupiter.mars.mp3",
+  "hash": "54f6512c8adc"
+ },
+ {
+  "id": "games.size.question.jupiter.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Jupiter or Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.jupiter.uranus.mp3",
+  "hash": "6ceaa08ef109"
+ },
+ {
+  "id": "games.size.question.jupiter.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Jupiter or Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.jupiter.neptune.mp3",
+  "hash": "dbf745a86e51"
+ },
+ {
+  "id": "games.size.question.saturn.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Saturn or Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.saturn.mercury.mp3",
+  "hash": "ec04bbf00152"
+ },
+ {
+  "id": "games.size.question.saturn.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Saturn or Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.saturn.venus.mp3",
+  "hash": "db64a934eee2"
+ },
+ {
+  "id": "games.size.question.saturn.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Saturn or Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.saturn.earth.mp3",
+  "hash": "30b467fea365"
+ },
+ {
+  "id": "games.size.question.saturn.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Saturn or Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.saturn.mars.mp3",
+  "hash": "c18898cf1df6"
+ },
+ {
+  "id": "games.size.question.saturn.uranus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Saturn or Uranus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.saturn.uranus.mp3",
+  "hash": "e2618437c856"
+ },
+ {
+  "id": "games.size.question.saturn.neptune",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Saturn or Neptune?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.saturn.neptune.mp3",
+  "hash": "e541a64f3f1a"
+ },
+ {
+  "id": "games.size.question.uranus.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Uranus or Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.uranus.mercury.mp3",
+  "hash": "45992630a1b9"
+ },
+ {
+  "id": "games.size.question.uranus.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Uranus or Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.uranus.venus.mp3",
+  "hash": "555f76d012b9"
+ },
+ {
+  "id": "games.size.question.uranus.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Uranus or Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.uranus.earth.mp3",
+  "hash": "cb60f26b2c76"
+ },
+ {
+  "id": "games.size.question.uranus.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Uranus or Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.uranus.mars.mp3",
+  "hash": "46b373b660a5"
+ },
+ {
+  "id": "games.size.question.uranus.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Uranus or Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.uranus.jupiter.mp3",
+  "hash": "d941b2bb8a81"
+ },
+ {
+  "id": "games.size.question.uranus.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Uranus or Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.uranus.saturn.mp3",
+  "hash": "0ef8c955ca4a"
+ },
+ {
+  "id": "games.size.question.neptune.mercury",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Neptune or Mercury?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.neptune.mercury.mp3",
+  "hash": "ac649ceba7f8"
+ },
+ {
+  "id": "games.size.question.neptune.venus",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Neptune or Venus?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.neptune.venus.mp3",
+  "hash": "cbcd2327930c"
+ },
+ {
+  "id": "games.size.question.neptune.earth",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Neptune or Earth?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.neptune.earth.mp3",
+  "hash": "115abe886c82"
+ },
+ {
+  "id": "games.size.question.neptune.mars",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Neptune or Mars?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.neptune.mars.mp3",
+  "hash": "58e5b697b277"
+ },
+ {
+  "id": "games.size.question.neptune.jupiter",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Neptune or Jupiter?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.neptune.jupiter.mp3",
+  "hash": "4264a4e925b8"
+ },
+ {
+  "id": "games.size.question.neptune.saturn",
+  "speaker": "narrator",
+  "category": "games",
+  "text": "Which is bigger: Neptune or Saturn?",
+  "emotion": "warm",
+  "file": "audio/en-US/narrator/games/games.size.question.neptune.saturn.mp3",
+  "hash": "59ae6166cee1"
+ }
+]

@@ -7,8 +7,7 @@ import { TopBar } from '../components/TopBar'
 import { PlutoInvite } from '../components/PlutoInvite'
 import { Celebration } from '../components/Celebration'
 import { MissionBadge } from '../components/character/MissionBadge'
-import { script } from '../content/script'
-import { ui } from '../content/ui'
+import { bodyName, num, pack, tf, usePack } from '../i18n'
 import { BODIES, neighbours, type BodyId } from '../data/planets'
 import { navigate } from '../router'
 import { BADGES, markVisited, useProgress } from '../state/progress'
@@ -22,14 +21,9 @@ let celebrateIdx = 0
 
 function KindBadge({ id }: { id: BodyId }) {
   const b = BODIES[id]
+  const t = usePack().text.planet
   const text =
-    b.kind === 'star'
-      ? 'نجمة'
-      : b.kind === 'moon'
-        ? 'قمر الأرض'
-        : b.kind === 'dwarf'
-          ? 'كوكب قزم'
-          : `كوكب رقم ${(b.order ?? 0).toLocaleString('ar-EG')}`
+    b.kind === 'star' ? t.star : b.kind === 'moon' ? t.moon : b.kind === 'dwarf' ? t.dwarf : tf(t.planetN, { n: num(b.order ?? 0) })
   const icon = b.kind === 'star' ? '⭐' : b.kind === 'moon' ? '🌙' : b.kind === 'dwarf' ? '✨' : '🪐'
   return (
     <span
@@ -44,12 +38,13 @@ function KindBadge({ id }: { id: BodyId }) {
 
 /** The last stop (Pluto): a clear way out of the journey, back to the solar system. */
 function EndButton({ pulse }: { pulse?: boolean }) {
+  const t = usePack().text.planet
   return (
     <button
       type="button"
       data-testid="nav-end"
       data-pulse={pulse ? 'yes' : 'no'}
-      aria-label="المجموعة الشمسية"
+      aria-label={t.solarSystem}
       onClick={() => {
         sfx('whoosh')
         navigate({ name: 'space' })
@@ -60,19 +55,20 @@ function EndButton({ pulse }: { pulse?: boolean }) {
       <span className="text-3xl" aria-hidden>
         🌌
       </span>
-      <span>المجموعة الشمسية</span>
+      <span>{t.solarSystem}</span>
     </button>
   )
 }
 
 function NavButton({ id, dir, pulse, tour }: { id?: BodyId; dir: 'prev' | 'next'; pulse?: boolean; tour: boolean }) {
   if (!id) return <span className="w-28" />
+  const { ui } = pack()
   return (
     <button
       type="button"
       data-testid={`nav-${dir}`}
       data-pulse={pulse ? 'yes' : 'no'}
-      aria-label={`${dir === 'next' ? ui.next : ui.prev}: ${BODIES[id].nameAr}`}
+      aria-label={`${dir === 'next' ? ui.next : ui.prev}: ${bodyName(id)}`}
       onClick={() => {
         sfx('whoosh')
         navigate({ name: 'planet', id, tour }, { replace: true })
@@ -82,14 +78,14 @@ function NavButton({ id, dir, pulse, tour }: { id?: BodyId; dir: 'prev' | 'next'
       {pulse && <span className="anim-pulse-glow absolute inset-[-6px] rounded-full border-4 border-yellow-300" aria-hidden />}
       {dir === 'prev' && <BackIcon className="text-3xl" />}
       <PlanetArt id={id} size={40} />
-      <span className="hidden text-xl font-bold sm:inline">{BODIES[id].nameAr}</span>
+      <span className="hidden text-xl font-bold sm:inline">{bodyName(id)}</span>
       {dir === 'next' && <NextIcon className="text-3xl" />}
     </button>
   )
 }
 
 export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
-  const body = BODIES[id]
+  const { script, ui, text, locale } = usePack()
   const content = script.planets[id]
   const Activity = ACTIVITIES[id]
   const { prev, next } = neighbours(id)
@@ -188,8 +184,8 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
   }
 
   const goNextBySwipe = (dx: number) => {
-    // RTL: "next" lives on the left, so dragging content to the right reveals it
-    const target = dx > 0 ? next : prev
+    // RTL: "next" lives on the left, so dragging content to the right reveals it (mirrored in LTR)
+    const target = (locale === 'ar-EG' ? dx > 0 : dx < 0) ? next : prev
     if (target) {
       sfx('whoosh')
       navigate({ name: 'planet', id: target, tour }, { replace: true })
@@ -200,21 +196,21 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
     <div className="screen" data-testid={`planet-screen-${id}`}>
       <TopBar
         back={{ name: 'space' }}
-        title={<span data-testid="planet-name">{body.nameAr}</span>}
+        title={<span data-testid="planet-name">{bodyName(id)}</span>}
         onReplay={() => void intro(false, !done)}
       />
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 pt-2 pb-[4.5rem] landscape:flex-row">
         {/* Activity / big planet */}
         <section
-          aria-label={`نشاط ${body.nameAr}`}
+          aria-label={tf(text.planet.activityOf, { planet: bodyName(id) })}
           className="relative min-h-0 flex-[3] overflow-hidden rounded-[2rem]"
           key={round}
         >
           <Activity onDone={onDone} />
           {invite && <PlutoInvite tour={tour} onClose={() => setInvite(false)} />}
           {done && (
-            <div className="anim-pop absolute top-3 right-3 flex items-center gap-2">
+            <div className="anim-pop absolute top-3 start-3 flex items-center gap-2">
               {/* a status label, deliberately NOT shaped like a button: plain text with a small ✓ */}
               <span
                 data-testid="activity-done-label"
@@ -258,7 +254,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
           <div className="flex flex-wrap items-center gap-2">
             <KindBadge id={id} />
             {activityDoneBefore && (
-              <span className="rounded-full bg-yellow-300/20 px-3 py-1 text-lg" aria-label="خلصتي النشاط قبل كده">
+              <span className="rounded-full bg-yellow-300/20 px-3 py-1 text-lg" aria-label={text.planet.doneBefore}>
                 ⭐
               </span>
             )}
@@ -276,7 +272,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
                     setHeard((h) => (h.includes(i) ? h : [...h, i]))
                     void say(`planets.${id}.facts.${i}`)
                   }}
-                  className={`btn-pop relative flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-right transition-colors ${
+                  className={`btn-pop relative flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-start transition-colors ${
                     heard.includes(i) ? 'border-emerald-300/60 bg-emerald-400/15' : 'border-white/15 bg-white/10'
                   }`}
                 >
@@ -302,9 +298,9 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
         </aside>
       </div>
       {plutoBadge && (
-        <Celebration title={PLUTO_BADGE.title} icon="✨" onClose={() => setPlutoBadge(false)}>
+        <Celebration title={text.badges.pluto} icon="✨" onClose={() => setPlutoBadge(false)}>
           <div data-testid="pluto-badge-celebration">
-            <MissionBadge icon={PLUTO_BADGE.icon} title={PLUTO_BADGE.title} earned size={130} />
+            <MissionBadge icon={PLUTO_BADGE.icon} title={text.badges.pluto} earned size={130} />
           </div>
         </Celebration>
       )}

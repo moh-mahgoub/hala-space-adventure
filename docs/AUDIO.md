@@ -1,4 +1,6 @@
-# Egyptian Arabic narration — architecture and workflow
+# Narration (Egyptian Arabic, English, German) — architecture and workflow
+
+> Since the multilingual release every command takes `--locale ar-EG|en-US|de-DE` (default `ar-EG`). See §9.
 
 ## 1. Overview
 
@@ -20,7 +22,7 @@ Every device (iPad, iPhone, Mac, Windows) hears exactly the same approved record
 
 Both use the model `gemini-3.1-flash-tts-preview`. The single source of truth is `audio-pipeline/voices.config.mjs`.
 
-Zizo is deliberately occasional: 31 of the 357 clips. He says his planet joke only on the first visit in a session.
+Zizo is deliberately occasional: 35 of the 376 clips per language. He says his planet joke only on the first visit in a session.
 
 ## 3. Runtime
 
@@ -84,6 +86,31 @@ npm run audio:generate -- --budget 2       # hard stop at $2 (from the usage Goo
 - The full library is about 13,000 characters. At Gemini list prices one complete pass is about **$0.55**, and only changed lines are re-recorded afterwards.
 - Gemini API output generated on a **paid** project may be used in your own app; Google's API terms apply. The recordings are generated speech, not anyone's real voice.
 - The ElevenLabs and Azure adapters remain available. ElevenLabs' free plan is non-commercial; its paid plans grant commercial use while subscribed.
+
+## 9. Languages
+
+| | Arabic `ar-EG` | English `en-US` | German `de-DE` |
+|---|---|---|---|
+| Manifest | `src/audio/manifest.json` | `src/audio/manifest.en-US.json` | `src/audio/manifest.de-DE.json` |
+| Clips | `public/audio/ar-EG/…` | `public/audio/en-US/…` | `public/audio/de-DE/…` |
+| Voices | Sulafat / Puck (+ zizo-light) | same | same |
+| Direction | `CHARACTERS_BY_LOCALE['ar-EG']` (unchanged) | General American | Hochdeutsch |
+| Text size (one full pass) | ≈ 14k chars | ≈ 18k chars, ≈ $0.76 list | ≈ 20k chars, ≈ $0.85 list |
+
+- **Same clip ids in every language** (a test enforces parity), so the player logic is shared; only the library changes.
+- **Runtime:** the Arabic manifest is bundled; the English and German manifests are separate chunks loaded only when that language is chosen (or was remembered). Switching language stops narration and cancels its queue. Clip URLs differ per language, so caches never mix; nothing is bulk-downloaded. If a language's manifest can't be loaded (offline, never opened), the app shows captions and a short note.
+- **Generation is resumable:** the manifest is written after every take, so re-running the same command continues where it stopped. A daily-quota refusal stops the run immediately (no retry storm). `--budget` caps spend from reported usage; `--limit N` records at most N clips (useful for a sample).
+- **Release gate:** `src/audio/library.test.ts` runs for each language: every clip recorded, plausible size/length, manifest in sync with the script.
+
+```bash
+npm run audio:status                                       # recorded / missing per language
+npm run audio:manifest                                     # rebuild all three manifests (no API calls)
+npm run audio:generate -- --locale en-US --dry-run         # estimate
+npm run audio:generate -- --locale en-US --limit 8 --single   # small sample to listen to first
+npm run audio:generate -- --locale en-US                   # the rest (resumable)
+npm run audio:generate -- --locale de-DE
+npm run audio:generate -- --only zizo.translator           # the one new Arabic clip
+```
 
 ## 8. Troubleshooting
 

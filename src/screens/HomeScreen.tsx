@@ -7,8 +7,8 @@ import { Zizo } from '../components/Zizo'
 import { ParentGate } from '../components/ParentGate'
 import { PlanetArt } from '../components/PlanetArt'
 import { SettingsPanel } from '../components/SettingsPanel'
-import { ui } from '../content/ui'
-import { STORY } from '../content/story'
+import { SpaceTranslator } from '../components/SpaceTranslator'
+import { localName, tf, usePack } from '../i18n'
 import { useOnce } from '../hooks'
 import { navigate, type Route } from '../router'
 import { allStarKeys, useProgress } from '../state/progress'
@@ -61,10 +61,12 @@ function HomeCard({
 }
 
 export function HomeScreen() {
-  const { childName, muted } = useSettings()
+  const { childName: rawName, muted } = useSettings()
+  const { ui, text, story } = usePack()
+  const childName = localName(rawName)
   const progress = useProgress()
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const totalStars = allStarKeys(STORY.map((c) => c.id)).length
+  const totalStars = allStarKeys(story.map((c) => c.id)).length
 
   useOnce(() => {
     if (!narrator.getState().speaking) void say('home.hello')
@@ -73,14 +75,17 @@ export function HomeScreen() {
   return (
     <div className="screen" data-testid="home-screen">
       <header className="relative z-20 flex shrink-0 items-center justify-between gap-2">
-        <div
-          className="glass flex items-center gap-2 rounded-full px-4 py-2 text-2xl font-extrabold"
-          aria-label={`${progress.stars.length} ${ui.stars}`}
-          data-testid="star-count"
-        >
-          <span aria-hidden>⭐</span>
-          <span>{progress.stars.length}</span>
-          <span className="text-base text-white/60">/ {totalStars}</span>
+        <div className="flex items-center gap-2">
+          <div
+            className="glass flex items-center gap-2 rounded-full px-4 py-2 text-2xl font-extrabold"
+            aria-label={`${progress.stars.length} ${ui.stars}`}
+            data-testid="star-count"
+          >
+            <span aria-hidden>⭐</span>
+            <span>{progress.stars.length}</span>
+            <span className="text-base text-white/60">/ {totalStars}</span>
+          </div>
+          <SpaceTranslator />
         </div>
         <div className="flex items-center gap-2">
           {fullscreenSupported() && <RoundButton label={ui.fullscreen} icon={<FullscreenIcon />} onClick={toggleFullscreen} />}
@@ -97,18 +102,18 @@ export function HomeScreen() {
       <div className="flex shrink-0 flex-col items-center gap-1 py-2 text-center sm:py-4">
         <button
           type="button"
-          aria-label="زيزو بيتكلم"
+          aria-label={text.app.zizoTalking}
           onClick={() => void say('home.hello')}
           className="btn-pop flex items-end gap-1"
         >
           <HalaAvatar size={74} pose="float" />
           <Zizo size={74} className="anim-float" />
         </button>
-        <h1 className="text-4xl font-extrabold text-yellow-200 text-shadow sm:text-6xl">رحلة {childName} في الفضاء</h1>
+        <h1 className="text-4xl font-extrabold text-yellow-200 text-shadow sm:text-6xl">{tf(text.app.title, { name: childName })}</h1>
       </div>
 
       <nav
-        aria-label="القائمة"
+        aria-label={text.app.menu}
         className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-2 gap-3 pb-20 sm:gap-5 md:grid-cols-4 md:pb-24"
         style={{ maxHeight: 520 }}
       >

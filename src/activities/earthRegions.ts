@@ -1,3 +1,4 @@
+import { pack } from '../i18n'
 /**
  * What is under the centre of the Earth disk for a given rotation (0..1).
  * Matches the continent shapes in PlanetArt's Earth texture.
@@ -26,8 +27,9 @@ export function regionAt(rotation: number): Region {
 }
 
 export const REGION_STEP: Record<Region, number> = { ocean: 0, land: 1, desert: 2 }
-export const REGION_LABEL: Record<Region, { icon: string; text: string }> = {
-  ocean: { icon: '🐳', text: 'بحر' },
-  land: { icon: '🌳', text: 'أرض خضرا' },
-  desert: { icon: '🐪', text: 'صحرا' },
+/** icon + word in the active language (the region ids never change) */
+export const REGION_LABEL: Record<Region, { icon: string; readonly text: string }> = {
+  ocean: { icon: '🐳', get text() { return pack().text.activities.ocean } },
+  land: { icon: '🌳', get text() { return pack().text.activities.land } },
+  desert: { icon: '🐪', get text() { return pack().text.activities.desert } },
 }

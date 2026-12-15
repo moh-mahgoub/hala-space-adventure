@@ -2,7 +2,7 @@
 
 > **يلا يا حلا نكتشف الفضاء!**
 
-An interactive, Arabic-language (friendly Egyptian dialect) solar-system adventure for children aged 3–6, built for **Hala (حلا)**. It works without reading: everything is spoken, shown with pictures, and controlled with big touch targets. It runs entirely in the browser as a static site, with no accounts, ads, analytics, API keys or backend.
+An interactive solar-system adventure in **Egyptian Arabic** (default), **American English** and **German** for children aged 3–6, built for **Hala (حلا)**. It works without reading: everything is spoken, shown with pictures, and controlled with big touch targets. It runs entirely in the browser as a static site, with no accounts, ads, analytics, API keys or backend.
 
 **Live:** https://moh-mahgoub.github.io/hala-space-adventure/
 
@@ -53,6 +53,9 @@ Eleven short narrated chapters (about 6–8 minutes). Hala and Zizo fly from her
 - **خريطتي (My map)** shows visited planets in colour and unvisited ones as dim "؟".
 - A one-time celebration after discovering all 8 planets.
 - No streaks, timers, rankings or loss of progress.
+
+### Three languages: Zizo’s Space Translator
+The app opens in **Egyptian Arabic** (right-to-left) on every first visit; it never guesses from the browser language. A small 🛸 control in the corner of the start and home screens opens **Zizo’s Space Translator**: three language planets (العربية · English · Deutsch). Choosing one stops any narration, switches the whole app (text, captions, voices, direction), and Zizo greets her in the new language. The choice is remembered on this device; progress, stars, badges and photos are shared across languages. Parents can also switch or reset to Arabic in *Parent settings → Language*. Details: [docs/MULTILINGUAL.md](docs/MULTILINGUAL.md).
 
 ### Two voices: the storyteller (الحكّاءة) and Zizo (زيزو)
 All narration is **prerecorded Egyptian Arabic**, so every device hears the same voices: a warm storyteller explains, and Zizo, a funny robot sidekick (original SVG character), reacts, jokes and celebrates. He bounces and his mouth moves only while he is the one talking. Captions show every line and who says it, so the app still works with sound off or when there is no Arabic voice.
@@ -177,7 +180,11 @@ public/             icons, manifest, service worker, audio/narration/
 e2e/                Playwright tests
 ```
 
-## Editing the Arabic content
+## Editing the content (all languages)
+
+Arabic lives in `src/content/script.ts`, `story.ts`, `ui.ts` and `src/content/ar-EG/text.ts`. English and German mirror them in `src/content/en-US/` and `src/content/de-DE/`; the type `Localized<T>` and `src/test/i18n.test.tsx` make sure every key, tuple, story step, choice and `{placeholder}` exists in every language. In English and German the default name is **Hala**.
+
+### Arabic specifics
 
 All narration is in **`src/content/script.ts`** and **`src/content/story.ts`**. Edit the strings directly:
 - `{name}` is replaced with the child's name (default حلا). Please keep the spelling **حلا**.
@@ -187,7 +194,7 @@ All narration is in **`src/content/script.ts`** and **`src/content/story.ts`**. 
 
 ## Narration audio
 
-Every spoken line is a prerecorded clip in `public/audio/ar-EG/<speaker>/<category>/<id>.mp3`, listed in `src/audio/manifest.json`. To change what is said:
+Every spoken line is a prerecorded clip in `public/audio/<locale>/<speaker>/<category>/<id>.mp3`, listed in `src/audio/manifest.json` (Arabic) or `src/audio/manifest.<locale>.json` (`en-US`, `de-DE`). `npm run audio:status` shows what is recorded per language; `npm run audio:generate -- --locale en-US` records English. To change what is said:
 
 1. Edit the text in `src/content/script.ts` or `src/content/story.ts`.
 2. Run `npm run audio:generate`. Only changed lines are re-recorded, with the approved voices.

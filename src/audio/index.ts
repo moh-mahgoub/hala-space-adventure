@@ -7,6 +7,8 @@ import { SoundEngine, type Sfx } from './sfx'
 import { enablePlaybackAudio } from './iosAudioSession'
 import manifest from './manifest.json'
 import { onRouteChange } from '../router'
+import { getLocale, localeStore } from '../i18n/localeStore'
+import type { Locale } from '../i18n/locales'
 
 type Entry = { id: string; file: string; duration?: number; audioSha?: string }
 /**
@@ -18,9 +20,47 @@ type Entry = { id: string; file: string; duration?: number; audioSha?: string }
 export function clipAddress(e: Entry, base = import.meta.env.BASE_URL): string {
   return e.audioSha ? `${base}${e.file}?v=${e.audioSha}` : `${base}${e.file}`
 }
-const recorded = new Map((manifest as Entry[]).filter((e) => e.duration).map((e) => [e.id, clipAddress(e)]))
-export const recordedClipCount = () => recorded.size
-export const totalClipCount = () => (manifest as unknown[]).length
+type Library = Map<string, string>
+const toLibrary = (m: Entry[]): Library => new Map(m.filter((e) => e.duration).map((e) => [e.id, clipAddress(e)]))
+
+/**
+ * One narration library per language. Arabic (the default) ships inside the app bundle;
+ * English and German manifests are separate chunks fetched only when that language is
+ * chosen, so an Arabic-only family never downloads them. Clip files themselves live under
+ * public/audio/<locale>/…, so cache entries can never collide across languages.
+ */
+const libraries: Partial<Record<Locale, Library>> = { 'ar-EG': toLibrary(manifest as Entry[]) }
+const totals: Partial<Record<Locale, number>> = { 'ar-EG': (manifest as unknown[]).length }
+const loaders: Record<Exclude<Locale, 'ar-EG'>, () => Promise<{ default: unknown }>> = {
+  'en-US': () => import('./manifest.en-US.json'),
+  'de-DE': () => import('./manifest.de-DE.json'),
+}
+const pending = new Map<Locale, Promise<boolean>>()
+
+/** Load a language's clip library (idempotent). Resolves false when it can't be fetched (offline, not cached). */
+export function loadLibrary(locale: Locale): Promise<boolean> {
+  if (libraries[locale]) return Promise.resolve(true)
+  let p = pending.get(locale)
+  if (!p) {
+    p = loaders[locale as Exclude<Locale, 'ar-EG'>]()
+      .then((mod) => {
+        const entries = mod.default as Entry[]
+        libraries[locale] = toLibrary(entries)
+        totals[locale] = entries.length
+        return true
+      })
+      .catch(() => {
+        pending.delete(locale) // allow a retry once back online
+        return false
+      })
+    pending.set(locale, p)
+  }
+  return p
+}
+export const isLibraryLoaded = (locale: Locale = getLocale()) => Boolean(libraries[locale])
+
+export const recordedClipCount = (locale: Locale = getLocale()) => libraries[locale]?.size ?? 0
+export const totalClipCount = (locale: Locale = getLocale()) => totals[locale] ?? 0
 
 export const narrator = new Narrator({
   getConfig: () => {
@@ -28,9 +68,8 @@ export const narrator = new Narrator({
     return { enabled: s.narration && !s.muted, volume: s.volume, rate: s.rate, childName: s.childName }
   },
   clips: {
-    url: (id) => {
-      return recorded.get(id) ?? null
-    },
+    // the active language's library; a clip not (yet) available falls back to the caption
+    url: (id) => libraries[getLocale()]?.get(id) ?? null,
   },
 })
 
@@ -44,6 +83,18 @@ narrator.subscribe(() => sound.duck(narrator.getState().speaking))
 
 // A new screen never inherits the previous screen's narration
 onRouteChange(() => narrator.stop())
+
+// A language switch never lets the old language keep talking: stop and cancel the queue,
+// then make sure the new language's library is on its way.
+let lastLocale = getLocale()
+localeStore.subscribe(() => {
+  const l = getLocale()
+  if (l === lastLocale) return
+  lastLocale = l
+  narrator.stop()
+  void loadLibrary(l)
+})
+if (lastLocale !== 'ar-EG') void loadLibrary(lastLocale)
 
 let wasAudible = true
 settingsStore.subscribe(() => {

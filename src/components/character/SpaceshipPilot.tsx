@@ -4,6 +4,7 @@
  * `launching` flies it up and away straight away (LAUNCH_MS).
  */
 import { ChildFace } from './ChildAvatar'
+import { pack } from '../../i18n'
 
 /** How long the fly-away takes once `launching` is set. */
 export const LAUNCH_MS = 2200
@@ -45,7 +46,7 @@ export function SpaceshipPilot({
   const style = launching ? { animation: `launch ${LAUNCH_MS}ms ease-in forwards` } : undefined
   if (onTap) {
     return (
-      <button type="button" onClick={onTap} aria-label="سفينة الفضاء" data-testid="story-target" className={`relative h-full ${className}`} style={style}>
+      <button type="button" onClick={onTap} aria-label={pack().text.app.spaceship} data-testid="story-target" className={`relative h-full ${className}`} style={style}>
         {glow && <span className="anim-pulse-glow absolute inset-[-8%] rounded-full border-4 border-yellow-300" aria-hidden />}
         {art}
       </button>

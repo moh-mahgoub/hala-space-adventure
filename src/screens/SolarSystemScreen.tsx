@@ -3,7 +3,7 @@ import { say, sfx } from '../audio'
 import { CheckIcon } from '../components/Icons'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
-import { ui } from '../content/ui'
+import { bodyName, bodyRef, tf, usePack } from '../i18n'
 import { BODIES, PLANET_IDS, TOUR_ORDER, displayRadius, type BodyId, type PlanetId } from '../data/planets'
 
 /** Everything that circles the Sun on screen: the 8 planets, then the dwarf planet Pluto. */
@@ -122,6 +122,7 @@ export function SolarSystemScreen() {
   const [ref, size] = useSize<HTMLDivElement>()
   const reduced = useReducedMotion()
   const { mode } = useSettings()
+  const { ui, text } = usePack()
   const progress = useProgress()
   const groups = useRef<Partial<Record<BodyId, SVGGElement | null>>>({})
   const labels = useRef<Partial<Record<BodyId, SVGTextElement | null>>>({})
@@ -145,7 +146,7 @@ export function SolarSystemScreen() {
 
   useOnce(() => {
     void say('space.intro').then((completed) => {
-      if (completed && suggestion) void say('space.suggest', { planet: BODIES[suggestion].nameAr, planetId: suggestion })
+      if (completed && suggestion) void say('space.suggest', { planet: bodyRef(suggestion), planetId: suggestion })
     })
   })
 
@@ -234,7 +235,7 @@ export function SolarSystemScreen() {
               opacity: zoom ? 0.9 : 1,
             }}
             role="group"
-            aria-label="المجموعة الشمسية: الشمس والكواكب التمانية"
+            aria-label={text.space.systemLabel}
           >
             {ORBITERS.map((id) => (
               <ellipse
@@ -257,7 +258,7 @@ export function SolarSystemScreen() {
               <BodyHit
                 id="sun"
                 r={layout.sunR}
-                label={BODIES.sun.nameAr}
+                label={bodyName('sun')}
                 highlight={suggestion === 'sun'}
                 onActivate={open}
                 onPress={() => (paused.current = true)}
@@ -268,7 +269,7 @@ export function SolarSystemScreen() {
                 <BodyHit
                   id={id}
                   r={layout.orbits[id].r}
-                  label={BODIES[id].nameAr}
+                  label={bodyName(id)}
                   highlight={suggestion === id}
                   onActivate={open}
                   onPress={() => (paused.current = true)}
@@ -279,7 +280,7 @@ export function SolarSystemScreen() {
               <BodyHit
                 id="moon"
                 r={layout.moonR}
-                label={BODIES.moon.nameAr}
+                label={bodyName('moon')}
                 highlight={suggestion === 'moon'}
                 onActivate={open}
                 onPress={() => (paused.current = true)}
@@ -300,7 +301,7 @@ export function SolarSystemScreen() {
                   pointerEvents="none"
                   aria-hidden
                 >
-                  {BODIES[id].nameAr}
+                  {bodyName(id)}
                 </text>
               ))}
           </svg>
@@ -309,7 +310,7 @@ export function SolarSystemScreen() {
           <button
             type="button"
             data-testid="friendly-alien"
-            aria-label="كائن فضائي لطيف"
+            aria-label={text.space.alien}
             onClick={() => {
               sfx('pop')
               setAlien('waved')
@@ -325,12 +326,12 @@ export function SolarSystemScreen() {
           </button>
         )}
         <p className="pointer-events-none absolute bottom-1 left-2 text-xs text-white/45" dir="ltr">
-          Illustration — sizes & distances not to scale
+          {text.space.notToScale}
         </p>
       </div>
 
-      {/* Quick-pick strip, in order from the Sun (right → left) */}
-      <nav aria-label="الكواكب بالترتيب" className="shrink-0 pb-16 sm:pb-20">
+      {/* Quick-pick strip, in order from the Sun (reading direction: right → left in Arabic) */}
+      <nav aria-label={text.space.order} className="shrink-0 pb-16 sm:pb-20">
         <ol className="mx-auto flex max-w-5xl justify-between gap-1 overflow-x-auto px-1 py-1">
           {TOUR_ORDER.map((id) => {
             const visited = progress.visited.includes(id)
@@ -345,12 +346,12 @@ export function SolarSystemScreen() {
                     className="flex w-6 flex-col items-center justify-center border-r-2 border-dashed border-white/30 text-[0.65rem] leading-tight font-bold text-sky-200/80 sm:w-8 sm:text-xs"
                     style={{ writingMode: 'vertical-rl' }}
                   >
-                    كوكب قزم
+                    {text.space.dwarf}
                   </span>
                 )}
                 <button
                   type="button"
-                  aria-label={dwarf ? `${BODIES[id].nameAr}، كوكب قزم` : BODIES[id].nameAr}
+                  aria-label={dwarf ? tf(text.space.dwarfLabel, { planet: bodyName(id) }) : bodyName(id)}
                   data-testid={`strip-${id}`}
                   onClick={() => open(id)}
                   className={`btn-pop relative flex w-16 flex-col items-center rounded-2xl p-1 sm:w-20 ${
@@ -359,12 +360,12 @@ export function SolarSystemScreen() {
                 >
                   <PlanetArt id={id} size={44} />
                   <span className="mt-0.5 text-sm leading-none font-bold whitespace-nowrap sm:text-base">
-                    {BODIES[id].nameAr}
+                    {bodyName(id)}
                   </span>
                   {visited && (
                     <span
                       className="absolute top-0 left-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-xs text-night-900"
-                      aria-label="زرتيه"
+                      aria-label={text.space.visited}
                     >
                       <CheckIcon />
                     </span>

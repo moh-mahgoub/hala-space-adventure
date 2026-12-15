@@ -10,8 +10,8 @@ import { Zizo } from '../components/Zizo'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
 import { fill } from '../content/lines'
-import { STORY, STORY_TITLE, type StoryChapter, type StoryStep } from '../content/story'
-import { ui } from '../content/ui'
+import type { StoryChapter, StoryStep } from '../content/story'
+import { fwd, localName, num, tf, usePack } from '../i18n'
 import { PLANET_IDS } from '../data/planets'
 import { navigate } from '../router'
 import { useProgress } from '../state/progress'
@@ -58,8 +58,9 @@ function lineId(chapter: StoryChapter, step: number, sub?: string) {
 }
 
 function StoryPlayer({ index }: { index: number }) {
+  const { story: STORY, ui, text } = usePack()
   const chapter = STORY[index]
-  const { childName } = useSettings()
+  const childName = localName(useSettings().childName)
   const [step, setStep] = useState(0)
   const [phase, setPhase] = useState<Phase>('talk')
   const [effect, setEffect] = useState<string | null>(null)
@@ -193,7 +194,7 @@ function StoryPlayer({ index }: { index: number }) {
         }}
       />
       {/* chapter dots */}
-      <div className="flex justify-center gap-1.5 py-1" aria-label={`الفصل ${index + 1} من ${STORY.length}`}>
+      <div className="flex justify-center gap-1.5 py-1" aria-label={tf(text.story.chapterOf, { n: num(index + 1), total: num(STORY.length) })}>
         {STORY.map((c, i) => (
           <span key={c.id} className={`h-3 rounded-full ${i === index ? 'w-8 bg-yellow-300' : i < index ? 'w-3 bg-yellow-300/60' : 'w-3 bg-white/25'}`} />
         ))}
@@ -207,7 +208,7 @@ function StoryPlayer({ index }: { index: number }) {
           <div className="absolute inset-0 flex items-center justify-end pe-[8%]">
             <div className="relative aspect-square h-[78%] max-w-[55%]">
               {waitingTap ? (
-                <button type="button" data-testid="story-target" aria-label="دوسي هنا" onClick={onTarget} className="relative h-full w-full">
+                <button type="button" data-testid="story-target" aria-label={text.story.tapHere} onClick={onTarget} className="relative h-full w-full">
                   <span className="anim-pulse-glow absolute inset-[-4%] rounded-full border-4 border-yellow-300" aria-hidden />
                   <PlanetArt id={body} spin rays={body === 'sun'} />
                 </button>
@@ -281,14 +282,14 @@ function StoryPlayer({ index }: { index: number }) {
                 key={id}
                 type="button"
                 data-testid={`count-${id}`}
-                aria-label={`${(i + 1).toLocaleString('ar-EG')}`}
+                aria-label={num(i + 1)}
                 onClick={() => onCount(i)}
                 className={`btn-pop relative flex w-[11%] max-w-24 flex-col items-center ${i < counted ? '' : i === counted ? '' : 'opacity-60'}`}
               >
                 {i === counted && phase === 'wait' && <span className="anim-pulse-glow absolute inset-[-4px] rounded-full border-4 border-yellow-300" aria-hidden />}
                 <PlanetArt id={id} />
                 <span className={`text-2xl font-extrabold ${i < counted ? 'text-yellow-200' : 'text-transparent'}`}>
-                  {(i + 1).toLocaleString('ar-EG')}
+                  {num(i + 1)}
                 </span>
               </button>
             ))}
@@ -320,9 +321,9 @@ function StoryPlayer({ index }: { index: number }) {
             type="button"
             onClick={skip}
             data-testid="story-next"
-            className="btn-pop glass absolute top-3 left-3 flex h-16 items-center gap-2 rounded-full px-5 text-xl font-bold"
+            className="btn-pop glass absolute top-3 end-3 flex h-16 items-center gap-2 rounded-full px-5 text-xl font-bold"
           >
-            {ui.continue} ←
+            {ui.continue} {fwd()}
           </button>
         )}
         {chapterDone && !theEnd && (
@@ -339,15 +340,15 @@ function StoryPlayer({ index }: { index: number }) {
                 data-testid="next-chapter-pulse"
                 className="anim-pulse-glow pointer-events-none absolute inset-[-8px] rounded-full border-4 border-yellow-200"
               />
-              {STORY[index + 1].title} ←
+              {STORY[index + 1].title} {fwd()}
             </button>
           </div>
         )}
       </div>
       <div className="h-16 shrink-0" />
       {theEnd && (
-        <Celebration title="النهاية" icon="🌙" onClose={() => navigate({ name: 'story', chapter: null })}>
-          <p className="text-2xl font-bold">{fill('تصبحي على خير يا {name}!', childName)}</p>
+        <Celebration title={text.story.theEnd} icon="🌙" onClose={() => navigate({ name: 'story', chapter: null })}>
+          <p className="text-2xl font-bold">{fill(text.story.goodNight, childName)}</p>
         </Celebration>
       )}
     </div>
@@ -358,6 +359,7 @@ function StoryPlayer({ index }: { index: number }) {
 
 function StoryMenu() {
   const { childName } = useSettings()
+  const { story: STORY, storyTitle: STORY_TITLE, ui, text } = usePack()
   const progress = useProgress()
   useEffect(() => {
     void narrator.say(line('home.story'))
@@ -373,7 +375,7 @@ function StoryMenu() {
           className="btn-pop relative flex items-center gap-3 rounded-full bg-gradient-to-b from-amber-300 to-orange-500 px-10 py-4 text-3xl font-extrabold text-night-900 shadow-2xl"
         >
           <span className="anim-pulse-glow absolute inset-[-6px] rounded-full border-4 border-yellow-200" aria-hidden />
-          <PlayIcon /> يلا نبدأ الحكاية
+          <PlayIcon /> {text.story.begin}
         </button>
         <h2 className="text-xl font-bold text-white/70">{ui.chapters}</h2>
         <ol className="grid w-full max-w-5xl grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
@@ -389,9 +391,9 @@ function StoryMenu() {
                   {c.body ? <PlanetArt id={c.body} /> : <span className="text-5xl">{c.id === 'start' ? '🚀' : '🛏️'}</span>}
                 </div>
                 <span className="text-lg font-bold">{c.title}</span>
-                <span className="absolute top-1 right-2 text-sm text-white/60">{(i + 1).toLocaleString('ar-EG')}</span>
+                <span className="absolute top-1 start-2 text-sm text-white/60">{num(i + 1)}</span>
                 {progress.stars.includes(`story:${c.id}`) && (
-                  <span className="absolute top-1 left-2" aria-label="خلصتيه">
+                  <span className="absolute top-1 end-2" aria-label={text.story.finished}>
                     ⭐
                   </span>
                 )}
@@ -431,6 +433,7 @@ function StoryRover() {
 }
 
 export function StoryScreen({ chapter }: { chapter: number | null }) {
+  const { story: STORY } = usePack()
   if (chapter == null || !STORY[chapter]) return <StoryMenu />
   return <StoryPlayer key={chapter} index={chapter} />
 }

@@ -2,14 +2,19 @@
 /**
  * Generate the narration LIBRARY with the approved voices (DEVELOPMENT TIME ONLY).
  *
- *   npm run audio:generate -- --dry-run            # what would be made + cost estimate
- *   npm run audio:generate                         # make every missing/changed clip
- *   npm run audio:generate -- --only planets.saturn.intro,zizo.planets.saturn --force
- *   npm run audio:generate -- --budget 5           # hard stop (USD, from reported usage)
+ *   npm run audio:generate -- --locale en-US --dry-run   # what would be made + cost estimate
+ *   npm run audio:generate -- --locale en-US             # make every missing/changed English clip
+ *   npm run audio:generate -- --locale de-DE --speaker zizo
+ *   npm run audio:generate -- --locale en-US --only planets.saturn.intro --force   # redo one clip
+ *   npm run audio:generate -- --budget 5                 # hard stop (USD, from reported usage)
+ *   npm run audio:status                                 # what is still missing, per language
  *
- * Writes public/audio/ar-EG/<speaker>/<category>/<id>.mp3 and records each clip's
- * duration in src/audio/manifest.json. A clip is regenerated only when its text,
- * emotion or voice changed (content hash) — or with --only/--force.
+ * --locale defaults to ar-EG. Writes public/audio/<locale>/<speaker>/<category>/<id>.mp3 and
+ * records each clip's duration in that language's manifest (src/audio/manifest[.<locale>].json).
+ * The manifest IS the checkpoint: it is saved after every take, so a run that stops (daily
+ * quota, budget, network) resumes where it left off — valid clips are never re-recorded.
+ * A clip is regenerated only when its text, emotion or voice changed (content hash) — or
+ * with --only/--force. A daily-quota refusal stops the run at once (no retry loop).
  */
 import { existsSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -19,15 +24,15 @@ import { estimate, PRICING } from './lib/cost.mjs'
 import { loadEnv } from './lib/env.mjs'
 import { plausibleDuration, splitTake } from './lib/split.mjs'
 import { PROVIDERS, batchDirectionFor, directionFor, suspiciousDuration, withRetries } from './audition.mjs'
-import { audioDigest, buildManifest, MANIFEST } from './build-manifest.mjs'
-import { VOICES } from './voices.config.mjs'
+import { audioDigest, buildManifest, LOCALES, writeManifest } from './build-manifest.mjs'
+import { voicesFor } from './voices.config.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MAX_BATCH_LINES = 8
 const MAX_BATCH_CHARS = 520
 
 function parseArgs(argv) {
-  const a = { dryRun: false, force: false, only: null, budget: 5, limit: Infinity, speaker: null, single: false, repair: false }
+  const a = { dryRun: false, force: false, only: null, budget: 5, limit: Infinity, speaker: null, single: false, repair: false, locale: 'ar-EG' }
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i]
     if (k === '--dry-run') a.dryRun = true
@@ -38,6 +43,7 @@ function parseArgs(argv) {
     else if (k === '--speaker') a.speaker = argv[++i]
     else if (k === '--single') a.single = true // one request per line (no batching)
     else if (k === '--repair') a.repair = true // re-record implausible clips and their take-neighbours
+    else if (k === '--locale') a.locale = argv[++i]
   }
   return a
 }
@@ -76,10 +82,16 @@ export function makeBatches(entries) {
   return batches
 }
 
+/** A refusal that won't clear until the daily quota resets: stop the whole run. */
+export const isDailyQuota = (msg) => /per day|PerDay|daily/i.test(String(msg))
+
 async function main() {
   loadEnv(ROOT)
   const args = parseArgs(process.argv.slice(2))
-  const manifest = buildManifest()
+  if (!LOCALES.includes(args.locale)) throw new Error(`--locale must be one of ${LOCALES.join(', ')}`)
+  const VOICES = voicesFor(args.locale)
+  const locale = args.locale
+  const manifest = buildManifest(locale)
   if (args.repair) {
     // a bad cut damages BOTH sides of it: redo each implausible clip and its neighbours (same speaker)
     const bad = new Set()
@@ -99,15 +111,16 @@ async function main() {
   todo.sort((a, b) => (a.speaker === b.speaker ? 0 : a.speaker === 'narrator' ? -1 : 1))
 
   const chars = todo.reduce((s, e) => s + e.text.length, 0)
-  console.log(`Library: ${manifest.length} clips; to generate now: ${todo.length} (${chars} characters, est. ≈ $${estimate('gemini', chars).usd} list price, budget $${args.budget})`)
+  console.log(`[${locale}] Library: ${manifest.length} clips; to generate now: ${todo.length} (${chars} characters, est. ≈ $${estimate('gemini', chars).usd} list price, budget $${args.budget})`)
   if (args.dryRun || !todo.length) {
-    if (!args.dryRun) writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n')
+    if (!args.dryRun) writeManifest(locale, manifest)
     return
   }
   if (!hasFfmpeg()) throw new Error('ffmpeg is required (macOS: brew install ffmpeg)')
 
   const byId = Object.fromEntries(manifest.map((e) => [e.id, e]))
-  const save = () => writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n')
+  const save = () => writeManifest(locale, manifest)
+  let quotaHit = false
   let spent = 0
   let made = 0
   let failed = 0
@@ -120,6 +133,7 @@ async function main() {
   }
 
   for (const batch of makeBatches(todo)) {
+    if (quotaHit) break
     if (spent >= args.budget) {
       console.log(`■ Budget of $${args.budget} reached (spent ≈ $${spent.toFixed(3)}). Stopping; re-run to continue.`)
       break
@@ -132,7 +146,7 @@ async function main() {
     if (batch.length > 1 && mod.batchTakes && !args.single) {
       try {
         const r = await withRetries(
-          () => paced(mod, () => mod.synthesize({ text: mod.batchText(lines.map((l) => l.text)), voice: v.voice, model: v.model, style: batchDirectionFor(v.provider, lines) })),
+          () => paced(mod, () => mod.synthesize({ text: mod.batchText(lines.map((l) => l.text)), voice: v.voice, model: v.model, style: batchDirectionFor(v.provider, lines, locale) })),
           `take ${batch[0].id}…`,
         )
         spent += usageCost(r.usage)
@@ -145,7 +159,10 @@ async function main() {
         } else console.log(`  ! take ${batch[0].id}…: pauses unclear → one request per line`)
       } catch (e) {
         console.log(`  ! take ${batch[0].id}… failed: ${String(e.message).slice(0, 140)}`)
-        if (/per day/i.test(e.message)) break
+        if (isDailyQuota(e.message)) {
+          quotaHit = true
+          break
+        }
       }
     }
     for (const l of lines) {
@@ -166,7 +183,7 @@ async function main() {
         } catch {
           // single-line retake (also catches a bad cut from the batch)
           duration = await withRetries(async () => {
-            const r = await paced(mod, () => mod.synthesize({ text: l.text, voice: v.voice, model: v.model, style: directionFor(v.provider, l) }))
+            const r = await paced(mod, () => mod.synthesize({ text: l.text, voice: v.voice, model: v.model, style: directionFor(v.provider, l, locale) }))
             spent += usageCost(r.usage)
             return checkAndFinish(r.audio)
           }, l.id)
@@ -180,13 +197,18 @@ async function main() {
         failed++
         delete entry.duration
         console.log(`✖ ${l.id}: ${String(e.message).slice(0, 160)}`)
+        if (isDailyQuota(e.message)) {
+          quotaHit = true
+          break
+        }
       }
     }
     save()
   }
   save()
   const missing = manifest.filter((e) => !e.duration).length
-  console.log(`\nDone: ${made} made, ${failed} failed, ≈ $${spent.toFixed(3)} spent (from reported usage). Clips still missing: ${missing}.`)
+  console.log(`\n[${locale}] Done: ${made} made, ${failed} failed, ≈ $${spent.toFixed(3)} spent (from reported usage). Clips still missing: ${missing}.`)
+  if (quotaHit) console.log(`■ Daily quota reached. Progress is saved; re-run the same command after the quota resets to continue.`)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

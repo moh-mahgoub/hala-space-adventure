@@ -1,8 +1,7 @@
 /**
  * Helpers that turn a script id (e.g. `planets.earth.intro`) into spoken text.
  */
-import { script } from './script'
-import { STORY } from './story'
+import { localName, pack } from '../i18n'
 
 export const DEFAULT_CHILD_NAME = 'حلا'
 
@@ -25,12 +24,13 @@ function resolvePath(root: unknown, path: string[]): unknown {
   return cur
 }
 
-/** Look up raw template text by dotted id. Throws in dev for typos. */
+/** Look up raw template text by dotted id, in the active language. Warns in dev for typos. */
 export function templateFor(id: string): string {
+  const { script, story } = pack()
   const parts = id.split('.')
   let value: unknown
   if (parts[0] === 'story') {
-    const chapter = STORY.find((c) => c.id === parts[1])
+    const chapter = story.find((c) => c.id === parts[1])
     const step = chapter?.steps[Number(parts[2])]
     if (step) {
       const sub = parts[3]
@@ -52,10 +52,19 @@ export function line(id: string, params?: Params): Line {
   return { id, template: templateFor(id), params }
 }
 
-/** Fill `{name}` and other placeholders. */
+/**
+ * Fill `{name}` and other placeholders. The default name is written the way the
+ * active language writes it (حلا / Hala); a filled-in word that starts a
+ * sentence gets a capital letter (“the Sun …” → “The Sun …”).
+ */
 export function fill(template: string, childName: string, params: Params = {}): string {
-  const all: Params = { name: childName || DEFAULT_CHILD_NAME, ...params }
-  return template.replace(/\{(\w+)\}/g, (m, key: string) => (key in all ? String(all[key]) : m))
+  const all: Params = { name: localName(childName || DEFAULT_CHILD_NAME), ...params }
+  return template.replace(/\{(\w+)\}/g, (m, key: string, offset: number) => {
+    if (!(key in all)) return m
+    const v = String(all[key])
+    const startsSentence = offset === 0 || /[.!?…]\s+$/.test(template.slice(0, offset))
+    return startsSentence ? v.charAt(0).toUpperCase() + v.slice(1) : v
+  })
 }
 
 /** True if the template only uses {name} (or nothing) — safe for a single recording. */

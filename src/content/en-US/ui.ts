@@ -1,0 +1,33 @@
+import type { UiPack } from '../../i18n/types'
+
+/** Short on-screen labels (always paired with icons + narration). */
+export const ui: UiPack = {
+  appName: 'Hala’s Space Adventure',
+  tagline: 'Let’s explore space, {name}!',
+  start: 'Let’s go!',
+  home: 'Home',
+  back: 'Back',
+  replay: 'Listen again',
+  next: 'Next',
+  prev: 'Back',
+  soundOn: 'Sound is on',
+  soundOff: 'Sound is off',
+  fullscreen: 'Full screen',
+  explore: 'Space',
+  story: 'Story',
+  games: 'Games',
+  map: 'My Map',
+  tour: 'Tour with Zizo',
+  playAgain: 'Play again',
+  stars: 'stars',
+  chapters: 'Chapters',
+  continue: 'Next',
+  easy: 'Easy',
+  harder: 'A bit harder',
+  day: 'Day',
+  night: 'Night',
+  spinLeft: 'Spin',
+  facts: 'Fun facts',
+  activityDone: 'All done!',
+  parentHold: 'Grown-ups: press and hold',
+}

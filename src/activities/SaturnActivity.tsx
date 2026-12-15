@@ -5,6 +5,7 @@ import { react } from '../profile/reactions'
 import { surprises } from '../profile/surprises'
 import { PlanetArt } from '../components/PlanetArt'
 import { Stage, TapHint, type ActivityProps } from './common'
+import { bodyName, pack } from '../i18n'
 import { useTimeouts } from '../hooks'
 
 /** How long the magnifier stays after the explanation has been said. */
@@ -59,7 +60,7 @@ export function SaturnActivity({ onDone }: ActivityProps) {
         data-testid="saturn-view"
         role="slider"
         tabIndex={0}
-        aria-label="شوفي حلقات زحل من فوق ومن تحت"
+        aria-label={pack().text.activities.saturnView}
         aria-valuemin={-100}
         aria-valuemax={100}
         aria-valuenow={Math.round(tilt * 100)}
@@ -88,7 +89,7 @@ export function SaturnActivity({ onDone }: ActivityProps) {
             ↕️
           </span>
         )}
-        <PlanetArt id="saturn" ringTilt={tilt} spin title="زحل" />
+        <PlanetArt id="saturn" ringTilt={tilt} spin title={bodyName('saturn')} />
         {/* she floats beside the rings, peeking around Saturn */}
         <div className="pointer-events-none absolute -top-[2%] left-[2%] w-[22%]" data-testid="saturn-astronaut">
           <AstronautCharacter size="100%" pose={stage === 'look' ? 'peek' : 'float'} upsideDown={upside} />
@@ -97,7 +98,7 @@ export function SaturnActivity({ onDone }: ActivityProps) {
           <button
             type="button"
             data-testid="saturn-rings"
-            aria-label="دوسي على الحلقات"
+            aria-label={pack().text.activities.saturnTapRings}
             onClick={() => {
               if (stage === 'zoom') {
                 // look again: re-open the magnifier and hear what the rings are made of
@@ -128,27 +129,27 @@ export function SaturnActivity({ onDone }: ActivityProps) {
       </div>
       {stage === 'look' && (
         <div className="absolute bottom-3 left-3 flex flex-col gap-2">
-          <button type="button" aria-label="من فوق" className="btn-pop glass h-14 w-14 rounded-full text-2xl" onClick={() => update(tilt + 0.35)}>
+          <button type="button" aria-label={pack().text.activities.above} className="btn-pop glass h-14 w-14 rounded-full text-2xl" onClick={() => update(tilt + 0.35)}>
             ⬆️
           </button>
-          <button type="button" aria-label="من تحت" className="btn-pop glass h-14 w-14 rounded-full text-2xl" onClick={() => update(tilt - 0.35)}>
+          <button type="button" aria-label={pack().text.activities.below} className="btn-pop glass h-14 w-14 rounded-full text-2xl" onClick={() => update(tilt - 0.35)}>
             ⬇️
           </button>
         </div>
       )}
-      <div className="absolute bottom-3 right-3 flex gap-2 text-lg font-bold" aria-label="شوفتي الحلقات">
+      <div className="absolute bottom-3 right-3 flex gap-2 text-lg font-bold" aria-label={pack().text.activities.saturnSeen}>
         <span className={`rounded-full px-3 py-1 ${seen.above ? 'bg-emerald-400 text-night-900' : 'bg-white/10'}`}>
-          {seen.above ? '✓' : '○'} من فوق
+          {seen.above ? '✓' : '○'} {pack().text.activities.above}
         </span>
         <span className={`rounded-full px-3 py-1 ${seen.below ? 'bg-emerald-400 text-night-900' : 'bg-white/10'}`}>
-          {seen.below ? '✓' : '○'} من تحت
+          {seen.below ? '✓' : '○'} {pack().text.activities.below}
         </span>
       </div>
       {stage === 'zoom' && magnify && (
         <div
           className="anim-zoom absolute top-[6%] left-[6%] aspect-square w-[44%] overflow-hidden rounded-full border-8 border-white/80 bg-night-950 shadow-2xl"
           data-testid="ring-zoom"
-          aria-label="الحلقات من قريب: حتت تلج وصخور"
+          aria-label={pack().text.activities.saturnCloseUp}
           role="img"
         >
           {particles.map((p, i) => (
@@ -168,7 +169,7 @@ export function SaturnActivity({ onDone }: ActivityProps) {
             />
           ))}
           <span className="absolute bottom-[8%] left-1/2 -translate-x-1/2 rounded-full bg-night-900/80 px-3 text-lg font-bold">
-            🧊 تلج + 🪨 صخور
+            {pack().text.activities.saturnIceRock}
           </span>
         </div>
       )}

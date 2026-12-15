@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { say, sfx } from '../audio'
 import { useAlive } from '../hooks'
 import { PlanetArt } from '../components/PlanetArt'
+import { bodyName, pack } from '../i18n'
 import { ProgressDots, Stage, toArabicDigits, type ActivityProps } from './common'
 
 const SPOTS = [
@@ -26,7 +27,7 @@ export function MercuryActivity({ onDone }: ActivityProps) {
   return (
     <Stage>
       <div className="relative aspect-square" style={{ width: 'min(78%, 74vh)' }}>
-        <PlanetArt id="mercury" title="عطارد" />
+        <PlanetArt id="mercury" title={bodyName('mercury')} />
         {SPOTS.map((s, i) => {
           const isFound = found.includes(i)
           return (
@@ -34,7 +35,7 @@ export function MercuryActivity({ onDone }: ActivityProps) {
               key={i}
               type="button"
               data-testid={`crater-${i}`}
-              aria-label={isFound ? `حفرة رقم ${toArabicDigits(found.indexOf(i) + 1)}` : 'حفرة مستخبية'}
+              aria-label={isFound ? pack().text.activities.crater.replace('{n}', toArabicDigits(found.indexOf(i) + 1)) : pack().text.activities.hiddenCrater}
               onClick={() => tap(i)}
               className="btn-pop absolute flex aspect-square w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
               style={{ left: `${s.x}%`, top: `${s.y}%` }}
@@ -50,7 +51,7 @@ export function MercuryActivity({ onDone }: ActivityProps) {
           )
         })}
       </div>
-      <ProgressDots total={SPOTS.length} done={found.length} label="الحفر" />
+      <ProgressDots total={SPOTS.length} done={found.length} label={pack().text.activities.craters} />
     </Stage>
   )
 }

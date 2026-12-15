@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { navigate, type Route } from '../router'
 import { updateSettings, useSettings } from '../state/settings'
-import { ui } from '../content/ui'
+import { usePack } from '../i18n'
 import { RoundButton } from './Button'
 import { BackIcon, HomeIcon, MuteIcon, ReplayIcon, SpeakerIcon } from './Icons'
 
@@ -23,6 +23,7 @@ export function TopBar({
   hideHome?: boolean
 }) {
   const { muted } = useSettings()
+  const { ui } = usePack()
   return (
     <header className="relative z-20 flex shrink-0 items-center justify-between gap-2">
       <div className="flex items-center gap-2">
