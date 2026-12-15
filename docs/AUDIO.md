@@ -112,6 +112,9 @@ npm run audio:generate -- --locale de-DE
 npm run audio:generate -- --only zizo.translator           # the one new Arabic clip
 ```
 
+- **Automatic listening check:** `npm run audio:verify -- --locale en-US` has an audio-capable Gemini model transcribe every recorded clip and flags clips whose words, language or accent don't match the script (results in git-ignored `audition/out/verify-<locale>.json`). It helps, but a person should still listen to a sample.
+- **Behind an HTTPS proxy** (e.g. a cloud sandbox): Node's `fetch` ignores `HTTPS_PROXY` unless started with `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21), plus `NODE_EXTRA_CA_CERTS=<proxy CA>` if the proxy re-signs TLS.
+
 ## 8. Troubleshooting
 
 | Symptom | Fix |
