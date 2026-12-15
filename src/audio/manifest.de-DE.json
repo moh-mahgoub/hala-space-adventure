@@ -7,8 +7,8 @@
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.0.mp3",
   "hash": "45b91e00c473",
-  "duration": 1.18,
   "take": 1,
+  "duration": 1.18,
   "audioSha": "231be8b81359"
  },
  {
@@ -18,7 +18,10 @@
   "text": "Zwei",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.1.mp3",
-  "hash": "e8226d533004"
+  "hash": "e8226d533004",
+  "duration": 0.94,
+  "take": 1,
+  "audioSha": "2c8d49f1c251"
  },
  {
   "id": "common.numbers.2",
@@ -27,7 +30,10 @@
   "text": "Drei",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.2.mp3",
-  "hash": "673755f4db99"
+  "hash": "673755f4db99",
+  "duration": 0.89,
+  "take": 1,
+  "audioSha": "9745a329c738"
  },
  {
   "id": "common.numbers.3",
@@ -36,7 +42,10 @@
   "text": "Vier",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.3.mp3",
-  "hash": "4909a4adf29f"
+  "hash": "4909a4adf29f",
+  "duration": 0.89,
+  "take": 1,
+  "audioSha": "ba688ab128a5"
  },
  {
   "id": "common.numbers.4",
@@ -45,7 +54,10 @@
   "text": "Fünf",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.4.mp3",
-  "hash": "ed0c07d021ea"
+  "hash": "ed0c07d021ea",
+  "duration": 1.15,
+  "take": 1,
+  "audioSha": "3fbebe8dc561"
  },
  {
   "id": "common.numbers.5",
