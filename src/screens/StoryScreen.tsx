@@ -3,7 +3,8 @@ import { line, narrator, sfx } from '../audio'
 import { Celebration } from '../components/Celebration'
 import { HalaAvatar } from '../components/HalaAvatar'
 import { AstronautCharacter } from '../components/character/AstronautCharacter'
-import { SpaceshipPilot } from '../components/character/SpaceshipPilot'
+import { LAUNCH_MS, SpaceshipPilot } from '../components/character/SpaceshipPilot'
+import { MarsRover } from '../components/MarsRover'
 import { PlayIcon } from '../components/Icons'
 import { Zizo } from '../components/Zizo'
 import { PlanetArt } from '../components/PlanetArt'
@@ -97,12 +98,9 @@ function StoryPlayer({ index }: { index: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, step])
 
-  // auto-continue to next chapter
-  useEffect(() => {
-    if (!chapterDone || theEnd) return
-    const t = window.setTimeout(() => navigate({ name: 'story', chapter: index + 1 }, { replace: true }), 1800)
-    return () => clearTimeout(t)
-  }, [chapterDone, theEnd, index])
+  // At the end of a chapter the story WAITS for her to press the next-chapter
+  // button (it used to move on by itself after 1.8 s). No spoken prompt: the
+  // chapter already ends on a spoken line, and the pulsing button is the cue.
 
   const replyThen = (sub: string) => {
     const my = ++token.current
@@ -112,11 +110,36 @@ function StoryPlayer({ index }: { index: number }) {
     })
   }
 
+  /**
+   * The rocket: she boards and it shakes on the ground while the storyteller
+   * counts down; it lifts off (with its roar) only when «...انطلاق!» has been
+   * said, so picture and words stay together at any narration speed (and with
+   * captions only). The chapter ends once it has flown away.
+   */
+  const launch = () => {
+    const my = ++token.current
+    setPhase('reply')
+    setEffect('countdown')
+    sfx('tap')
+    void narrator.say(line(lineId(chapter, step, 'done'))).then(() => {
+      if (my !== token.current) return
+      setEffect('launch')
+      sfx('launch')
+      window.setTimeout(() => my === token.current && advance(), LAUNCH_MS + 200)
+    })
+  }
+
   const onTarget = () => {
     if (!current || current.type !== 'tap' || phase !== 'wait') return
-    sfx(current.effect === 'launch' ? 'launch' : current.effect === 'wind' ? 'whoosh' : 'success')
+    if (current.effect === 'launch') return launch()
+    sfx(current.effect === 'wind' ? 'whoosh' : 'success')
     setEffect(current.effect ?? 'glow')
     replyThen('done')
+    // the Mars rover drives in, then waves with a little "beep-boop"
+    if (current.effect === 'rover') {
+      const my = token.current
+      window.setTimeout(() => my === token.current && sfx('beep'), ROVER_ARRIVES_MS)
+    }
   }
 
   const onChoice = (i: number) => {
@@ -131,7 +154,12 @@ function StoryPlayer({ index }: { index: number }) {
     const n = counted + 1
     setCounted(n)
     if (n < PLANET_IDS.length) void narrator.say(line(`common.numbers.${n - 1}`))
-    else replyThen('done')
+    else {
+      // say «تمانية» too, then the ending
+      setPhase('reply')
+      const my = ++token.current
+      void narrator.say(line(`common.numbers.${n - 1}`)).then(() => my === token.current && replyThen('done'))
+    }
   }
 
   const skip = () => {
@@ -188,6 +216,7 @@ function StoryPlayer({ index }: { index: number }) {
                   <PlanetArt id={body} spin rays={body === 'sun'} />
                 </div>
               )}
+              {effect === 'rover' && <StoryRover />}
               {body === 'earth' && (
                 <div className="absolute -bottom-2 left-[-14%] w-[22%]" aria-hidden>
                   <PlanetArt id="moon" />
@@ -209,7 +238,7 @@ function StoryPlayer({ index }: { index: number }) {
           <div className="anim-float absolute top-[14%] right-[4%] h-[46%]" aria-hidden>
             {/* she flies the ship — except at Saturn, where she floats outside by the rings */}
             <SpaceshipPilot pilot={chapter.id !== 'saturn'} />
-            {effect === 'wave' && chapter.id !== 'saturn' && (
+            {(effect === 'wave' || effect === 'rover') && chapter.id !== 'saturn' && (
               <div className="anim-pop absolute top-[30%] -left-[70%] w-[90%]" data-testid="story-astronaut-wave">
                 <AstronautCharacter size="100%" pose="wave" />
               </div>
@@ -225,8 +254,8 @@ function StoryPlayer({ index }: { index: number }) {
           <div className="absolute right-[44%] bottom-[8%] h-[52%]">
             {/* a gentle wobble at takeoff, then whoosh */}
             <SpaceshipPilot
-              pilot={effect === 'launch'}
-              wobble={effect === 'launch'}
+              pilot={effect === 'countdown' || effect === 'launch'}
+              wobble={effect === 'countdown' || effect === 'launch'}
               launching={effect === 'launch'}
               glow={waitingTap}
               onTap={waitingTap ? onTarget : undefined}
@@ -234,14 +263,14 @@ function StoryPlayer({ index }: { index: number }) {
           </div>
         )}
         <div className="absolute right-[4%] bottom-[6%] flex items-end gap-1" aria-hidden>
-          {chapter.backdrop === 'room' && effect !== 'launch' && (
+          {chapter.backdrop === 'room' && effect !== 'launch' && effect !== 'countdown' && (
             <HalaAvatar
               size={86}
               helmet={chapter.id !== 'home'}
               pose={chapter.id === 'home' && (phase === 'reply' || step >= chapter.steps.length - 2) ? 'dance' : 'wave'}
             />
           )}
-          <Zizo size={chapter.backdrop === 'room' ? 86 : 70} wave={effect === 'wave'} mood={chapter.id === 'home' && step === chapter.steps.length - 1 ? 'sleepy' : 'happy'} />
+          <Zizo size={chapter.backdrop === 'room' ? 86 : 70} wave={effect === 'wave' || effect === 'rover'} mood={chapter.id === 'home' && step === chapter.steps.length - 1 ? 'sleepy' : 'happy'} />
         </div>
 
         {/* counting row */}
@@ -301,9 +330,15 @@ function StoryPlayer({ index }: { index: number }) {
             <button
               type="button"
               onClick={() => navigate({ name: 'story', chapter: index + 1 }, { replace: true })}
-              className="btn-pop anim-pop rounded-full bg-gradient-to-b from-amber-300 to-orange-500 px-8 py-4 text-3xl font-extrabold text-night-900"
+              className="btn-pop anim-pop relative rounded-full bg-gradient-to-b from-amber-300 to-orange-500 px-8 py-4 text-3xl font-extrabold text-night-900"
               data-testid="next-chapter"
             >
+              {/* a gentle pulsing ring (the ring pulses, not the button, so it stays easy to hit) */}
+              <span
+                aria-hidden
+                data-testid="next-chapter-pulse"
+                className="anim-pulse-glow pointer-events-none absolute inset-[-8px] rounded-full border-4 border-yellow-200"
+              />
               {STORY[index + 1].title} ←
             </button>
           </div>
@@ -365,6 +400,32 @@ function StoryMenu() {
           ))}
         </ol>
       </div>
+    </div>
+  )
+}
+
+/** How long the rover takes to drive in before it waves. */
+const ROVER_ARRIVES_MS = 900
+
+/** The robot car on Mars: drives onto the surface, then waves back with a 👋 bubble. */
+function StoryRover() {
+  return (
+    <div
+      className="pointer-events-none absolute bottom-[-2%] left-[4%] w-[40%]"
+      style={{ animation: `rover-drive-in ${ROVER_ARRIVES_MS}ms ease-out both` }}
+      data-testid="story-rover"
+      aria-hidden
+    >
+      <div className="aspect-[120/92]">
+        <MarsRover driver={false} waving />
+      </div>
+      <span
+        className="anim-pop absolute -top-[40%] -right-[6%] rounded-full bg-white px-2 py-1 text-2xl shadow-lg"
+        style={{ animationDelay: `${ROVER_ARRIVES_MS}ms` }}
+        data-testid="story-rover-hello"
+      >
+        👋
+      </span>
     </div>
   )
 }

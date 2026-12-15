@@ -18,7 +18,9 @@ async function instrument(page: Page) {
   })
   const audio: { url: string; status: number }[] = []
   page.on('response', (r) => {
-    if (r.url().endsWith('.mp3')) audio.push({ url: r.url(), status: r.status() })
+    // clips are content-addressed (…/clip.mp3?v=<fingerprint>); compare by path
+    const u = new URL(r.url())
+    if (u.pathname.endsWith('.mp3')) audio.push({ url: u.origin + u.pathname, status: r.status() })
   })
   return audio
 }
@@ -97,7 +99,11 @@ test('secret mission: Neptune invites her to Pluto, she finds the heart and earn
   await page.evaluate(() => (location.hash = '#/planet/neptune'))
   for (let i = 0; i < 3; i++) await page.getByTestId('activity-target').click()
   const invite = page.getByTestId('pluto-invite')
-  await expect(invite).toBeVisible()
+  // the invitation waits until Neptune's facts have been heard
+  await expect(page.getByTestId('fact-0')).toHaveAttribute('data-suggested', 'yes')
+  await expect(invite).toHaveCount(0)
+  for (let i = 0; i < 3; i++) await page.getByTestId(`fact-${i}`).click()
+  await expect(invite).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('caption')).toContainText('آخر كوكب من الكواكب التمانية', { timeout: 20_000 })
   // Zizo puts his winter gear on when he says he's getting his jacket
   await expect(invite.getByTestId('zizo-winter')).toBeAttached({ timeout: 20_000 })
@@ -152,4 +158,54 @@ test('leaving the app stops the narration; coming back, the old lines do not res
   // and the screen's replay button still works
   await page.getByRole('button', { name: 'اسمعي تاني' }).click()
   await expect(page.getByTestId('caption')).toContainText('زحل')
+})
+
+test('an old cached take is replaced by the re-recording at the same path, online and offline (A002-03)', async ({ page, context, browserName }, info) => {
+  test.skip(info.project.name !== 'desktop' || browserName !== 'chromium', 'service worker check on desktop Chromium')
+  test.setTimeout(60_000)
+  const PATH = 'audio/ar-EG/narrator/planets/planets.saturn.intro.mp3'
+  const real = await (await page.request.get(PATH)).body()
+
+  await page.goto('./')
+  await page.evaluate(async () => void (await navigator.serviceWorker.ready))
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+
+  // seed an "old installation": the previous release cached a different take at the plain path
+  const plain = new URL(PATH, page.url()).href
+  await page.evaluate(async (url) => {
+    const c = await caches.open('hala-space-v2')
+    await c.put(url, new Response(new TextEncoder().encode('OLD-TAKE-'.repeat(50)), { headers: { 'Content-Type': 'audio/mpeg' } }))
+  }, plain)
+
+  // the app asks for the clip by its fingerprinted address
+  const asked: string[] = []
+  page.on('request', (r) => r.url().includes('planets.saturn.intro.mp3') && asked.push(r.url()))
+  await page.getByRole('button', { name: 'يلا نبدأ!' }).click()
+  await page.evaluate(() => (location.hash = '#/planet/saturn'))
+  await expect.poll(() => asked.length, { timeout: 10_000 }).toBeGreaterThan(0)
+  const address = asked[0]
+  expect(address).toMatch(/planets\.saturn\.intro\.mp3\?v=[0-9a-f]{12}$/)
+
+  const read = (url: string) =>
+    page.evaluate(async (u) => {
+      const r = await fetch(u)
+      return { status: r.status, bytes: Array.from(new Uint8Array(await r.arrayBuffer())) }
+    }, url)
+  const cachedPaths = () =>
+    page.evaluate(async (path) => (await (await caches.open('hala-space-v2')).keys()).map((k) => k.url).filter((u) => u.includes(path)), PATH)
+
+  const online = await read(address)
+  expect(online.status).toBe(200)
+  expect(online.bytes).toEqual([...real]) // the real recording, not the seeded old take
+  await expect.poll(cachedPaths).toEqual([address]) // the old take was removed
+
+  await context.setOffline(true)
+  expect((await read(address)).bytes).toEqual([...real])
+  // narration still replays offline, and a new screen still cancels it
+  await page.getByRole('button', { name: 'اسمعي تاني' }).click()
+  await expect(page.getByTestId('caption')).toContainText('زحل')
+  await page.evaluate(() => (location.hash = '#/games'))
+  await expect(page.getByTestId('caption')).not.toContainText('زحل')
+  await context.setOffline(false)
 })

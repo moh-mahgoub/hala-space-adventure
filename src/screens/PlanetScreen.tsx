@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { line, narrator, say, sfx } from '../audio'
+import { line, narrator, say, sfx, useNarrator } from '../audio'
 import { ACTIVITIES } from '../activities'
 import { CheckIcon, NextIcon, BackIcon } from '../components/Icons'
 import { PlanetArt } from '../components/PlanetArt'
@@ -42,12 +42,36 @@ function KindBadge({ id }: { id: BodyId }) {
   )
 }
 
+/** The last stop (Pluto): a clear way out of the journey, back to the solar system. */
+function EndButton({ pulse }: { pulse?: boolean }) {
+  return (
+    <button
+      type="button"
+      data-testid="nav-end"
+      data-pulse={pulse ? 'yes' : 'no'}
+      aria-label="المجموعة الشمسية"
+      onClick={() => {
+        sfx('whoosh')
+        navigate({ name: 'space' })
+      }}
+      className={`btn-pop glass relative flex h-16 items-center gap-2 rounded-full px-4 text-xl font-bold ${pulse ? 'ring-4 ring-yellow-300' : ''}`}
+    >
+      {pulse && <span className="anim-pulse-glow absolute inset-[-6px] rounded-full border-4 border-yellow-300" aria-hidden />}
+      <span className="text-3xl" aria-hidden>
+        🌌
+      </span>
+      <span>المجموعة الشمسية</span>
+    </button>
+  )
+}
+
 function NavButton({ id, dir, pulse, tour }: { id?: BodyId; dir: 'prev' | 'next'; pulse?: boolean; tour: boolean }) {
   if (!id) return <span className="w-28" />
   return (
     <button
       type="button"
       data-testid={`nav-${dir}`}
+      data-pulse={pulse ? 'yes' : 'no'}
       aria-label={`${dir === 'next' ? ui.next : ui.prev}: ${BODIES[id].nameAr}`}
       onClick={() => {
         sfx('whoosh')
@@ -85,12 +109,36 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
     return () => void (mounted.current = false)
   }, [])
   const activityDoneBefore = progress.stars.includes(`activity:${id}`)
+  /**
+   * What gently glows (guided mode / tour): after the activity, the first fact she
+   * hasn't heard yet — one at a time — and only once every fact has been heard,
+   * the next-planet button. Nothing is ever blocked; the glow only suggests.
+   */
+  const guiding = tour || mode === 'guided'
+  const allFactsHeard = content.facts.every((_, i) => heard.includes(i))
+  const suggestedFact = guiding && done ? content.facts.findIndex((_, i) => !heard.includes(i)) : -1
+
+  /**
+   * Neptune → the secret mission to Pluto: the card and the invitation come only
+   * once the activity is done AND all of Neptune's facts have been heard (and
+   * nothing is being said), so the facts are never skipped. Pluto stays
+   * reachable from the next-planet button at any time.
+   */
+  const { speaking } = useNarrator()
+  const invited = useRef(false)
+  useEffect(() => {
+    if (id !== 'neptune' || !done || !allFactsHeard || speaking || invited.current) return
+    invited.current = true
+    setInvite(true)
+    void narrator.say([line('planets.neptune.invite'), line('zizo.pluto.jacket')])
+  }, [id, done, allFactsHeard, speaking])
 
   /** Storyteller introduces the planet; on the first visit Zizo chips in with a joke. */
-  const intro = (withZizo = false) => {
+  const intro = (withZizo = false, withPrompt = true) => {
     const lines = [line(`planets.${id}.intro`)]
     if (withZizo) lines.push(line(`zizo.planets.${id}`))
-    lines.push(line(`planets.${id}.activity.prompt`))
+    // once the activity is finished, don't ask her to do it again («نلعب تاني» restarts it)
+    if (withPrompt) lines.push(line(`planets.${id}.activity.prompt`))
     if (tour && id === 'sun') lines.unshift(line('space.tour'))
     return narrator.say(lines)
   }
@@ -115,9 +163,8 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
     const zizoCheer = line(`zizo.celebrate.${celebrateIdx++ % script.zizo.celebrate.length}`)
 
     if (id === 'neptune') {
-      // the last planet: storyteller invites her onward, Zizo grabs his jacket
-      setInvite(true)
-      void narrator.say([doneLine, line('planets.neptune.invite'), line('zizo.pluto.jacket')])
+      // the last planet: the invitation to Pluto waits until her facts are heard (see below)
+      void narrator.say(doneLine)
       return
     }
     if (id === 'pluto') {
@@ -154,7 +201,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
       <TopBar
         back={{ name: 'space' }}
         title={<span data-testid="planet-name">{body.nameAr}</span>}
-        onReplay={() => void intro()}
+        onReplay={() => void intro(false, !done)}
       />
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 pt-2 pb-[4.5rem] landscape:flex-row">
@@ -168,8 +215,15 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
           {invite && <PlutoInvite tour={tour} onClose={() => setInvite(false)} />}
           {done && (
             <div className="anim-pop absolute top-3 right-3 flex items-center gap-2">
-              <span className="flex items-center gap-1 rounded-full bg-emerald-400 px-4 py-2 text-xl font-extrabold text-night-900 shadow-lg">
-                <CheckIcon /> {ui.activityDone}
+              {/* a status label, deliberately NOT shaped like a button: plain text with a small ✓ */}
+              <span
+                data-testid="activity-done-label"
+                className="pointer-events-none flex items-center gap-1.5 text-xl font-extrabold text-emerald-300 text-shadow select-none"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-base text-night-900" aria-hidden>
+                  <CheckIcon />
+                </span>
+                {ui.activityDone}
               </span>
               <button
                 type="button"
@@ -177,6 +231,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
                 onClick={() => {
                   setDone(false)
                   setInvite(false)
+                  invited.current = false
                   setRound((r) => r + 1)
                   void say(`planets.${id}.activity.prompt`)
                 }}
@@ -215,15 +270,19 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
                 <button
                   type="button"
                   data-testid={`fact-${i}`}
+                  data-suggested={suggestedFact === i ? 'yes' : 'no'}
                   onClick={() => {
                     sfx('pop')
                     setHeard((h) => (h.includes(i) ? h : [...h, i]))
                     void say(`planets.${id}.facts.${i}`)
                   }}
-                  className={`btn-pop flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-right transition-colors ${
+                  className={`btn-pop relative flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-right transition-colors ${
                     heard.includes(i) ? 'border-emerald-300/60 bg-emerald-400/15' : 'border-white/15 bg-white/10'
                   }`}
                 >
+                  {suggestedFact === i && (
+                    <span className="anim-pulse-glow pointer-events-none absolute inset-[-5px] rounded-3xl border-4 border-yellow-300" aria-hidden />
+                  )}
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 text-3xl" aria-hidden>
                     {content.factIcons[i]}
                   </span>
@@ -234,7 +293,11 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
           </ul>
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
             <NavButton id={prev} dir="prev" tour={tour} />
-            <NavButton id={next} dir="next" tour={tour} pulse={(tour || mode === 'guided') && done} />
+            {next ? (
+              <NavButton id={next} dir="next" tour={tour} pulse={guiding && done && allFactsHeard} />
+            ) : (
+              <EndButton pulse={guiding && done && allFactsHeard} />
+            )}
           </div>
         </aside>
       </div>

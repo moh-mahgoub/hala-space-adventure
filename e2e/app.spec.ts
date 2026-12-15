@@ -164,6 +164,8 @@ test('story: start, continue, make a choice', async ({ page }) => {
   await expect(page.getByTestId('story-chapter-start')).toBeVisible()
   for (let i = 0; i < 3; i++) await press(page, page.getByTestId('story-next'))
   await press(page, page.getByTestId('story-target'))
+  // the chapter ends and waits for her: she presses the next-chapter button
+  await press(page, page.getByTestId('next-chapter'))
   await expect(page.getByTestId('story-chapter-sun')).toBeVisible({ timeout: 15_000 })
   // tap "continue" through the narrated lines until the choice appears
   for (let i = 0; i < 6 && !(await page.getByTestId('choices').isVisible()); i++) {
@@ -291,4 +293,142 @@ test('parent gate on a touch screen: a quick tap shows the hint; a wobbly 2-seco
   await expect(page.getByRole('dialog')).toBeVisible({ timeout: 1500 })
   await gate.dispatchEvent('pointerup', at(3, 2)).catch(() => {})
   await expect(page.getByTestId('parent-gate-hint')).toHaveCount(0)
+})
+
+test('service worker answers audio Range requests correctly, online and offline (A002-02)', async ({ page, context, browserName }, info) => {
+  test.skip(info.project.name !== 'desktop' || browserName !== 'chromium', 'service worker check on desktop Chromium')
+  const clip = 'audio/ar-EG/narrator/planets/planets.saturn.intro.mp3'
+  await page.goto('./')
+  await page.evaluate(async () => void (await navigator.serviceWorker.ready))
+  await page.reload() // the worker now controls the page
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+
+  // the real recording, straight from the server, for comparison
+  const whole = await (await page.request.get(clip)).body()
+  const N = whole.length
+  expect(N).toBeGreaterThan(1000)
+
+  const ask = (range: string | null) =>
+    page.evaluate(
+      async ({ url, range }) => {
+        const r = await fetch(url, range ? { headers: { Range: range } } : {})
+        const b = new Uint8Array(await r.arrayBuffer())
+        return { status: r.status, contentRange: r.headers.get('Content-Range'), length: b.length, first: Array.from(b.slice(0, 4)), last: Array.from(b.slice(-4)) }
+      },
+      { url: clip, range },
+    )
+  const edges = (start: number, end: number) => ({ first: [...whole.subarray(start, Math.min(start + 4, end + 1))], last: [...whole.subarray(Math.max(start, end - 3), end + 1)] })
+
+  const check = async () => {
+    expect(await ask('bytes=0-99')).toEqual({ status: 206, contentRange: `bytes 0-99/${N}`, length: 100, ...edges(0, 99) })
+    expect(await ask('bytes=-500')).toEqual({ status: 206, contentRange: `bytes ${N - 500}-${N - 1}/${N}`, length: 500, ...edges(N - 500, N - 1) })
+    expect(await ask(`bytes=-${N * 2}`)).toMatchObject({ status: 206, contentRange: `bytes 0-${N - 1}/${N}`, length: N })
+    expect(await ask(`bytes=${N - 10}-`)).toEqual({ status: 206, contentRange: `bytes ${N - 10}-${N - 1}/${N}`, length: 10, ...edges(N - 10, N - 1) })
+    expect(await ask('bytes=500-100')).toMatchObject({ status: 416, contentRange: `bytes */${N}`, length: 0 })
+    expect(await ask(`bytes=${N}-`)).toMatchObject({ status: 416, contentRange: `bytes */${N}`, length: 0 })
+    expect(await ask('bytes=abc')).toMatchObject({ status: 200, contentRange: null, length: N })
+    expect(await ask('bytes=0-1,5-6')).toMatchObject({ status: 200, contentRange: null, length: N })
+  }
+  await check()
+
+  // offline: the same answers from the cached copy, and the clip still plays
+  await context.setOffline(true)
+  await check()
+  const played = await page.evaluate(async (url) => {
+    const a = new Audio(url)
+    a.muted = true
+    try {
+      await a.play()
+      await new Promise((r) => setTimeout(r, 400))
+      return a.currentTime > 0 && !a.error
+    } catch {
+      return false
+    }
+  }, clip)
+  expect(played).toBe(true)
+  await context.setOffline(false)
+})
+
+test('story: at the end of a chapter it waits for her — no automatic move, no spoken prompt', async ({ page }) => {
+  test.setTimeout(60_000)
+  await start(page, '#/story')
+  await press(page, page.getByTestId('story-start'))
+  await expect(page.getByTestId('story-chapter-start')).toBeVisible()
+  for (let i = 0; i < 3; i++) await press(page, page.getByTestId('story-next'))
+  await press(page, page.getByTestId('story-target'))
+
+  const next = page.getByTestId('next-chapter')
+  await expect(next).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('next-chapter-pulse')).toBeAttached() // the silent visual cue
+  // let the chapter's last line finish, then note what (if anything) is being said
+  await expect(page.getByTestId('caption')).toHaveCount(0, { timeout: 15_000 })
+
+  await page.waitForTimeout(6_000) // the old code moved on after 1.8 s
+  await expect(page.getByTestId('story-chapter-start')).toBeVisible()
+  await expect(next).toBeVisible()
+  await expect(page.getByTestId('caption')).toHaveCount(0) // nothing was said while waiting
+
+  await press(page, next)
+  await expect(page.getByTestId('story-chapter-sun')).toBeVisible()
+})
+
+test('story: the rocket is still on the ground until the countdown «...انطلاق!» has been said', async ({ page }) => {
+  test.setTimeout(60_000)
+  await start(page, '#/story')
+  await press(page, page.getByTestId('story-start'))
+  await expect(page.getByTestId('story-chapter-start')).toBeVisible()
+  for (let i = 0; i < 3; i++) await press(page, page.getByTestId('story-next'))
+  const vh = page.viewportSize()!.height
+  const rocketTop = async () => (await page.getByTestId('spaceship-pilot').boundingBox())?.y ?? -9999
+  const before = await rocketTop()
+
+  await press(page, page.getByTestId('story-target'))
+  await expect(page.getByTestId('caption')).toContainText('انطلاق')
+  // the old animation had the rocket off-screen 3.4 s after the tap, while the line was still at «واحد»
+  await page.waitForTimeout(3_600)
+  await expect(page.getByTestId('caption')).toContainText('انطلاق') // the countdown is still being said
+  expect(Math.abs((await rocketTop()) - before)).toBeLessThan(vh * 0.1) // …and the rocket is still on the ground
+
+  // when the line ends it lifts off and leaves; then the chapter ends
+  await expect(page.getByTestId('caption')).toHaveCount(0, { timeout: 10_000 })
+  await expect.poll(rocketTop, { timeout: 5_000 }).toBeLessThan(0)
+  await expect(page.getByTestId('next-chapter')).toBeVisible({ timeout: 5_000 })
+})
+
+test('story: on Mars the robot car drives in and waves back', async ({ page }) => {
+  await start(page, '#/story/5')
+  await expect(page.getByTestId('story-chapter-mars')).toBeVisible()
+  for (let i = 0; i < 6 && !(await page.getByTestId('story-target').isVisible()); i++) {
+    await press(page, page.getByTestId('story-next'))
+    await page.waitForTimeout(150)
+  }
+  await expect(page.getByTestId('story-rover')).toHaveCount(0)
+  await press(page, page.getByTestId('story-target'))
+  await expect(page.getByTestId('story-rover')).toBeVisible()
+  await expect(page.getByTestId('mars-rover')).toHaveAttribute('data-waving', 'yes')
+  await expect(page.getByTestId('story-rover-hello')).toBeVisible()
+  await expect(page.getByTestId('caption')).toContainText('العربية رفعت دراعها')
+})
+
+test('planet page: «خمسة» is said, the glow goes to the facts first, and «اسمعي تاني» skips the finished instruction', async ({ page }) => {
+  test.setTimeout(60_000)
+  await start(page, '#/planet/mercury')
+  await expect(page.getByTestId('planet-screen-mercury')).toBeVisible()
+  for (let i = 0; i < 4; i++) {
+    await press(page, page.getByTestId(`crater-${i}`))
+    await page.waitForTimeout(250)
+  }
+  await press(page, page.getByTestId('crater-4'))
+  await expect(page.getByTestId('caption')).toContainText('خمسة')
+  await expect(page.getByText('خلصتي!')).toBeVisible({ timeout: 10_000 })
+
+  // the glow suggests the first fact, not the next planet
+  await expect(page.getByTestId('fact-0')).toHaveAttribute('data-suggested', 'yes')
+  await expect(page.getByTestId('nav-next')).toHaveAttribute('data-pulse', 'no')
+
+  // «اسمعي تاني» now only re-introduces the planet
+  await press(page, page.getByRole('button', { name: 'اسمعي تاني' }))
+  await expect(page.getByTestId('caption')).toBeVisible()
+  await page.waitForTimeout(400)
+  await expect(page.getByTestId('caption')).not.toContainText('دوسي')
 })
