@@ -150,7 +150,10 @@
   "text": "Hallo, Hala! Ich freue mich so, dass du heute dabei bist! Bist du bereit? Wir steigen in unser Raumschiff und entdecken die Planeten!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/welcome/start.welcome.mp3",
-  "hash": "eb4742b7ff04"
+  "hash": "eb4742b7ff04",
+  "duration": 10.24,
+  "take": 1,
+  "audioSha": "f4f64f60ff20"
  },
  {
   "id": "zizo.intro",
@@ -159,7 +162,10 @@
   "text": "Hallo, Kapitänin Hala! Ich bin Zizo, der Roboter! Anschnallen, wir fliegen los!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/reactions/zizo.intro.mp3",
-  "hash": "ce0a15bb84ac"
+  "hash": "ce0a15bb84ac",
+  "duration": 7.52,
+  "take": 1,
+  "audioSha": "1e3af9f90098"
  },
  {
   "id": "zizo.planets.sun",
@@ -231,7 +237,10 @@
   "text": "Hui, Hala! Schau mal! Hat Saturn etwa einen riesigen Hula-Hoop-Reifen?",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.saturn.mp3",
-  "hash": "ae6a26a79fa4"
+  "hash": "ae6a26a79fa4",
+  "duration": 5.28,
+  "take": 1,
+  "audioSha": "4253df75d0c8"
  },
  {
   "id": "zizo.planets.uranus",
@@ -321,7 +330,10 @@
   "text": "Piep, piep! Jetzt spricht Zizo Deutsch!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/reactions/zizo.translator.mp3",
-  "hash": "7a0f2aac07f4"
+  "hash": "7a0f2aac07f4",
+  "duration": 2.98,
+  "take": 1,
+  "audioSha": "e5287b9c41e5"
  },
  {
   "id": "home.hello",
@@ -330,7 +342,10 @@
   "text": "Komm, Hala, wir entdecken den Weltraum! Was möchtest du machen?",
   "emotion": "excited",
   "file": "audio/de-DE/narrator/welcome/home.hello.mp3",
-  "hash": "338aa1bd60e1"
+  "hash": "338aa1bd60e1",
+  "duration": 4.73,
+  "take": 1,
+  "audioSha": "336a64f9d0db"
  },
  {
   "id": "home.explore",
@@ -1050,7 +1065,10 @@
   "text": "Schau mal, Hala! Das ist Saturn! Saturn hat große, wunderschöne Ringe um sich herum!",
   "emotion": "excited",
   "file": "audio/de-DE/narrator/planets/planets.saturn.intro.mp3",
-  "hash": "f89e205d7b75"
+  "hash": "f89e205d7b75",
+  "duration": 8.52,
+  "take": 1,
+  "audioSha": "5e25f40b8bdd"
  },
  {
   "id": "planets.saturn.facts.0",

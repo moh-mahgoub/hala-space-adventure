@@ -6,7 +6,10 @@
   "text": "One",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.0.mp3",
-  "hash": "bb5c4f44b5a9"
+  "hash": "bb5c4f44b5a9",
+  "duration": 0.94,
+  "take": 1,
+  "audioSha": "117eb7abd082"
  },
  {
   "id": "common.numbers.1",
@@ -15,7 +18,10 @@
   "text": "Two",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.1.mp3",
-  "hash": "1f6673a59860"
+  "hash": "1f6673a59860",
+  "duration": 0.86,
+  "take": 1,
+  "audioSha": "ae8adf258379"
  },
  {
   "id": "common.numbers.2",
@@ -24,7 +30,10 @@
   "text": "Three",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.2.mp3",
-  "hash": "216853be4060"
+  "hash": "216853be4060",
+  "duration": 1.12,
+  "take": 1,
+  "audioSha": "aa64a8f85146"
  },
  {
   "id": "common.numbers.3",
@@ -33,7 +42,10 @@
   "text": "Four",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.3.mp3",
-  "hash": "17763d168748"
+  "hash": "17763d168748",
+  "duration": 1.12,
+  "take": 1,
+  "audioSha": "4eb45a67a49b"
  },
  {
   "id": "common.numbers.4",
@@ -42,7 +54,10 @@
   "text": "Five",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.4.mp3",
-  "hash": "0f3deb1a63f5"
+  "hash": "0f3deb1a63f5",
+  "duration": 1.23,
+  "take": 1,
+  "audioSha": "21768988edf0"
  },
  {
   "id": "common.numbers.5",
@@ -51,7 +66,10 @@
   "text": "Six",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.5.mp3",
-  "hash": "5bcb35044ca5"
+  "hash": "5bcb35044ca5",
+  "duration": 1.25,
+  "take": 1,
+  "audioSha": "179190ff3f1f"
  },
  {
   "id": "common.numbers.6",
@@ -60,7 +78,10 @@
   "text": "Seven",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.6.mp3",
-  "hash": "6412e9c33bbc"
+  "hash": "6412e9c33bbc",
+  "duration": 1.28,
+  "take": 1,
+  "audioSha": "e6e381401298"
  },
  {
   "id": "common.numbers.7",
@@ -69,7 +90,10 @@
   "text": "Eight",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.7.mp3",
-  "hash": "26af86789e76"
+  "hash": "26af86789e76",
+  "duration": 0.84,
+  "take": 1,
+  "audioSha": "f671e4b5d540"
  },
  {
   "id": "common.numbers.8",
@@ -78,7 +102,10 @@
   "text": "Nine",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.8.mp3",
-  "hash": "88ee72c8f9e3"
+  "hash": "88ee72c8f9e3",
+  "duration": 1.23,
+  "take": 1,
+  "audioSha": "7076fbfde468"
  },
  {
   "id": "common.numbers.9",
@@ -87,7 +114,10 @@
   "text": "Ten",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/common/common.numbers.9.mp3",
-  "hash": "6e959f55f0fe"
+  "hash": "6e959f55f0fe",
+  "duration": 0.99,
+  "take": 1,
+  "audioSha": "3e5cb8f8a665"
  },
  {
   "id": "common.praise.0",
@@ -96,7 +126,10 @@
   "text": "Great job, Hala!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/rewards/common.praise.0.mp3",
-  "hash": "59d3621eca29"
+  "hash": "59d3621eca29",
+  "duration": 2.09,
+  "take": 1,
+  "audioSha": "e5bac0d3d3af"
  },
  {
   "id": "common.praise.1",
@@ -105,7 +138,10 @@
   "text": "You did it!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/rewards/common.praise.1.mp3",
-  "hash": "fcbd253c4429"
+  "hash": "fcbd253c4429",
+  "duration": 1.33,
+  "take": 1,
+  "audioSha": "d95baf2cb425"
  },
  {
   "id": "common.praise.2",
@@ -114,7 +150,10 @@
   "text": "Awesome! You’re so smart!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/rewards/common.praise.2.mp3",
-  "hash": "6018262718a4"
+  "hash": "6018262718a4",
+  "duration": 2.82,
+  "take": 1,
+  "audioSha": "afaeed25d9c5"
  },
  {
   "id": "common.praise.3",
@@ -123,7 +162,10 @@
   "text": "Wonderful, Hala!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/rewards/common.praise.3.mp3",
-  "hash": "a05ec45d56bd"
+  "hash": "a05ec45d56bd",
+  "duration": 1.75,
+  "take": 1,
+  "audioSha": "e54d9e556596"
  },
  {
   "id": "common.tryAgain",
@@ -132,7 +174,10 @@
   "text": "That’s okay! Let’s try again together.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.tryAgain.mp3",
-  "hash": "0e37ce7ff1f4"
+  "hash": "0e37ce7ff1f4",
+  "duration": 2.9,
+  "take": 1,
+  "audioSha": "e2b70d949b05"
  },
  {
   "id": "common.star",
@@ -141,7 +186,10 @@
   "text": "You got a star!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.star.mp3",
-  "hash": "0cc1c63acf39"
+  "hash": "0cc1c63acf39",
+  "duration": 1.52,
+  "take": 1,
+  "audioSha": "aa48a5e2c5eb"
  },
  {
   "id": "start.welcome",
@@ -150,7 +198,10 @@
   "text": "Hi, Hala! I’m so happy you’re here today! Are you ready to hop in our spaceship and explore the planets?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/welcome/start.welcome.mp3",
-  "hash": "0e0165c87d1c"
+  "hash": "0e0165c87d1c",
+  "take": 1,
+  "duration": 8.54,
+  "audioSha": "fa99a0ba672a"
  },
  {
   "id": "zizo.intro",
@@ -159,7 +210,10 @@
   "text": "Hello, Captain Hala! I’m Zizo the robot! Buckle up, we’re blasting off!",
   "emotion": "playful",
   "file": "audio/en-US/zizo/reactions/zizo.intro.mp3",
-  "hash": "933cf458dee7"
+  "hash": "933cf458dee7",
+  "take": 1,
+  "duration": 6.43,
+  "audioSha": "71f7d6f00afa"
  },
  {
   "id": "zizo.planets.sun",
@@ -231,7 +285,10 @@
   "text": "Whoa, Hala! Look at Saturn! Is that a planet or a giant hula hoop?",
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.saturn.mp3",
-  "hash": "775c208e3acf"
+  "hash": "775c208e3acf",
+  "take": 1,
+  "duration": 6.48,
+  "audioSha": "a6d25c8ed6f8"
  },
  {
   "id": "zizo.planets.uranus",
@@ -321,7 +378,10 @@
   "text": "Beep boop! Zizo speaks English now!",
   "emotion": "playful",
   "file": "audio/en-US/zizo/reactions/zizo.translator.mp3",
-  "hash": "7b571875ac24"
+  "hash": "7b571875ac24",
+  "take": 1,
+  "duration": 2.82,
+  "audioSha": "eeb0cf5ce12f"
  },
  {
   "id": "home.hello",
@@ -330,7 +390,10 @@
   "text": "Let’s explore space, Hala! What do you want to do?",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/home.hello.mp3",
-  "hash": "1cefa09552e1"
+  "hash": "1cefa09552e1",
+  "take": 1,
+  "duration": 4.47,
+  "audioSha": "ec78ed8b0d88"
  },
  {
   "id": "home.explore",
@@ -339,7 +402,10 @@
   "text": "Let’s explore the solar system!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/home.explore.mp3",
-  "hash": "84bb640baa07"
+  "hash": "84bb640baa07",
+  "duration": 3.42,
+  "take": 1,
+  "audioSha": "ba3d65085b32"
  },
  {
   "id": "home.story",
@@ -348,7 +414,10 @@
   "text": "Let’s listen to a fun story about the planets!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/home.story.mp3",
-  "hash": "4140f86723cd"
+  "hash": "4140f86723cd",
+  "duration": 4.41,
+  "take": 1,
+  "audioSha": "ae968947014a"
  },
  {
   "id": "home.games",
@@ -357,7 +426,10 @@
   "text": "Let’s play space games!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/home.games.mp3",
-  "hash": "8d318e1ba299"
+  "hash": "8d318e1ba299",
+  "duration": 3.03,
+  "take": 1,
+  "audioSha": "267d96ecaf85"
  },
  {
   "id": "home.map",
@@ -366,7 +438,10 @@
   "text": "Come see your map, and all the stars you collected!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/home.map.mp3",
-  "hash": "a9eed19e06f9"
+  "hash": "a9eed19e06f9",
+  "duration": 4.81,
+  "take": 1,
+  "audioSha": "2babbf74b19b"
  },
  {
   "id": "space.intro",
@@ -375,7 +450,10 @@
   "text": "This is the solar system, Hala! The Sun is in the middle, and eight planets go around it. Tap any planet to visit it!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.intro.mp3",
-  "hash": "d36122c2701f"
+  "hash": "d36122c2701f",
+  "duration": 10.55,
+  "take": 1,
+  "audioSha": "77ccd3fdbc2e"
  },
  {
   "id": "space.tour",
@@ -384,7 +462,10 @@
   "text": "Let’s take a tour! We’ll start at the Sun, then visit the planets one by one.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.tour.mp3",
-  "hash": "3f10642c077f"
+  "hash": "3f10642c077f",
+  "duration": 7.47,
+  "take": 1,
+  "audioSha": "7a87fa1622eb"
  },
  {
   "id": "space.suggest.sun",
@@ -393,7 +474,10 @@
   "text": "Let’s visit the Sun! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.sun.mp3",
-  "hash": "5d2a38671d7f"
+  "hash": "5d2a38671d7f",
+  "duration": 3.4,
+  "take": 1,
+  "audioSha": "8f2d2ad4b6fd"
  },
  {
   "id": "space.suggest.mercury",
@@ -402,7 +486,10 @@
   "text": "Let’s visit Mercury! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.mercury.mp3",
-  "hash": "6d4d80072ba9"
+  "hash": "6d4d80072ba9",
+  "duration": 3.27,
+  "take": 1,
+  "audioSha": "89aa94013370"
  },
  {
   "id": "space.suggest.venus",
@@ -411,7 +498,10 @@
   "text": "Let’s visit Venus! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.venus.mp3",
-  "hash": "4fcf26a18dbf"
+  "hash": "4fcf26a18dbf",
+  "duration": 3.32,
+  "take": 1,
+  "audioSha": "c22a230dc06a"
  },
  {
   "id": "space.suggest.earth",
@@ -420,7 +510,10 @@
   "text": "Let’s visit Earth! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.earth.mp3",
-  "hash": "d8dce7ec6e64"
+  "hash": "d8dce7ec6e64",
+  "duration": 3.11,
+  "take": 1,
+  "audioSha": "b8627e0cb2d6"
  },
  {
   "id": "space.suggest.moon",
@@ -429,7 +522,10 @@
   "text": "Let’s visit the Moon! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.moon.mp3",
-  "hash": "b4d8dc2ea889"
+  "hash": "b4d8dc2ea889",
+  "duration": 3.11,
+  "take": 1,
+  "audioSha": "5175c5ebbde5"
  },
  {
   "id": "space.suggest.mars",
@@ -438,7 +534,10 @@
   "text": "Let’s visit Mars! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.mars.mp3",
-  "hash": "0bc3538868a3"
+  "hash": "0bc3538868a3",
+  "duration": 3.42,
+  "take": 1,
+  "audioSha": "301f1afe4943"
  },
  {
   "id": "space.suggest.jupiter",
@@ -447,7 +546,10 @@
   "text": "Let’s visit Jupiter! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.jupiter.mp3",
-  "hash": "68612092bac6"
+  "hash": "68612092bac6",
+  "duration": 3.08,
+  "take": 1,
+  "audioSha": "96ee76a47820"
  },
  {
   "id": "space.suggest.saturn",
@@ -456,7 +558,10 @@
   "text": "Let’s visit Saturn! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.saturn.mp3",
-  "hash": "e661c22eeb4e"
+  "hash": "e661c22eeb4e",
+  "duration": 3.11,
+  "take": 1,
+  "audioSha": "3cd84ec72f3c"
  },
  {
   "id": "space.suggest.uranus",
@@ -465,7 +570,10 @@
   "text": "Let’s visit Uranus! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.uranus.mp3",
-  "hash": "782a510d228a"
+  "hash": "782a510d228a",
+  "duration": 3.34,
+  "take": 1,
+  "audioSha": "ac0b6ef7e8f5"
  },
  {
   "id": "space.suggest.neptune",
@@ -474,7 +582,10 @@
   "text": "Let’s visit Neptune! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.neptune.mp3",
-  "hash": "e09c58ee3591"
+  "hash": "e09c58ee3591",
+  "duration": 3.29,
+  "take": 1,
+  "audioSha": "eb1ffa92f694"
  },
  {
   "id": "space.suggest.pluto",
@@ -483,7 +594,10 @@
   "text": "Let’s visit Pluto! Tap on it.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.suggest.pluto.mp3",
-  "hash": "2c0b47aed8c9"
+  "hash": "2c0b47aed8c9",
+  "duration": 3.13,
+  "take": 1,
+  "audioSha": "f9044f20cb7c"
  },
  {
   "id": "space.tourNext",
@@ -492,7 +606,10 @@
   "text": "On to the next one! Tap the arrow.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/welcome/space.tourNext.mp3",
-  "hash": "0701975f5570"
+  "hash": "0701975f5570",
+  "duration": 2.82,
+  "take": 1,
+  "audioSha": "1ee0e958782b"
  },
  {
   "id": "space.tourEnd",
@@ -501,7 +618,10 @@
   "text": "We finished the tour! We visited the Sun, all eight planets and the Moon, and Pluto the dwarf planet too. You’re a great explorer!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/welcome/space.tourEnd.mp3",
-  "hash": "10573d2de13a"
+  "hash": "10573d2de13a",
+  "duration": 11.65,
+  "take": 1,
+  "audioSha": "17c8e52853e2"
  },
  {
   "id": "planets.sun.intro",
@@ -510,7 +630,10 @@
   "text": "Look, Hala! That’s the Sun. The Sun isn’t a planet. The Sun is a star! A great big star that gives us light and keeps us warm.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.sun.intro.mp3",
-  "hash": "9a9eff8bcc8e"
+  "hash": "9a9eff8bcc8e",
+  "duration": 12.2,
+  "take": 1,
+  "audioSha": "7caf06bb8df8"
  },
  {
   "id": "planets.sun.facts.0",
@@ -519,7 +642,10 @@
   "text": "The Sun is really, really big! Way bigger than Earth.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.sun.facts.0.mp3",
-  "hash": "c4b94d74f66a"
+  "hash": "c4b94d74f66a",
+  "duration": 5.28,
+  "take": 1,
+  "audioSha": "69d1e7b896e8"
  },
  {
   "id": "planets.sun.facts.1",
@@ -528,7 +654,10 @@
   "text": "All the stars we see at night are suns too. They’re just very far away, so they look tiny.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.sun.facts.1.mp3",
-  "hash": "89b6b828cab3"
+  "hash": "89b6b828cab3",
+  "duration": 6.48,
+  "take": 1,
+  "audioSha": "8755b8d812b1"
  },
  {
   "id": "planets.sun.facts.2",
@@ -1050,7 +1179,10 @@
   "text": "Look, Hala! That’s Saturn! Saturn has big, beautiful rings all around it!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.saturn.intro.mp3",
-  "hash": "98941f5e6a52"
+  "hash": "98941f5e6a52",
+  "take": 1,
+  "duration": 8.54,
+  "audioSha": "c425f0ef5de2"
  },
  {
   "id": "planets.saturn.facts.0",
