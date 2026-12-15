@@ -666,7 +666,10 @@
   "text": "We never look right at the Sun with our eyes, because its light is way too strong.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.sun.facts.2.mp3",
-  "hash": "132f06f51169"
+  "hash": "132f06f51169",
+  "duration": 6.64,
+  "take": 1,
+  "audioSha": "730f027a33ea"
  },
  {
   "id": "planets.sun.short",
@@ -675,7 +678,10 @@
   "text": "That’s the Sun! A big star that gives us light. We only look at it from far away.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.sun.short.mp3",
-  "hash": "3ac4b1518c57"
+  "hash": "3ac4b1518c57",
+  "duration": 7.58,
+  "take": 1,
+  "audioSha": "cf615bd39f49"
  },
  {
   "id": "planets.sun.activity.prompt",
@@ -684,7 +690,10 @@
   "text": "Tap the Sun three times to see its beautiful light!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.sun.activity.prompt.mp3",
-  "hash": "e1e3cf342706"
+  "hash": "e1e3cf342706",
+  "duration": 5.64,
+  "take": 1,
+  "audioSha": "c5508d3a321a"
  },
  {
   "id": "planets.sun.activity.steps.0",
@@ -693,7 +702,10 @@
   "text": "One more time!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.sun.activity.steps.0.mp3",
-  "hash": "76f97058914d"
+  "hash": "76f97058914d",
+  "duration": 1.93,
+  "take": 1,
+  "audioSha": "2621f414fae0"
  },
  {
   "id": "planets.sun.activity.steps.1",
@@ -702,7 +714,10 @@
   "text": "And again!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.sun.activity.steps.1.mp3",
-  "hash": "0c93e8bee2f2"
+  "hash": "0c93e8bee2f2",
+  "duration": 1.75,
+  "take": 1,
+  "audioSha": "e82a27b60120"
  },
  {
   "id": "planets.sun.activity.done",
@@ -711,7 +726,10 @@
   "text": "Great job! The Sun sends light and warmth to all the planets around it.",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.sun.activity.done.mp3",
-  "hash": "6818e5350bee"
+  "hash": "6818e5350bee",
+  "duration": 6.77,
+  "take": 1,
+  "audioSha": "92e104a686b1"
  },
  {
   "id": "planets.mercury.intro",
@@ -720,7 +738,10 @@
   "text": "That’s Mercury! Mercury is the smallest planet, and it’s the closest planet to the Sun.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.mercury.intro.mp3",
-  "hash": "c6c2d9d29dce"
+  "hash": "c6c2d9d29dce",
+  "duration": 8.46,
+  "take": 1,
+  "audioSha": "28e86f655833"
  },
  {
   "id": "planets.mercury.facts.0",
@@ -729,7 +750,10 @@
   "text": "Mercury is the fastest planet! It zooms around the Sun really quickly.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.mercury.facts.0.mp3",
-  "hash": "f0350c2c9920"
+  "hash": "f0350c2c9920",
+  "duration": 7.55,
+  "take": 1,
+  "audioSha": "720878d6dad4"
  },
  {
   "id": "planets.mercury.facts.1",
@@ -738,7 +762,10 @@
   "text": "Mercury is covered in lots of holes. They’re called craters.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.mercury.facts.1.mp3",
-  "hash": "e15dc3c7c110"
+  "hash": "e15dc3c7c110",
+  "duration": 6.03,
+  "take": 1,
+  "audioSha": "f897d8cf10d4"
  },
  {
   "id": "planets.mercury.facts.2",
@@ -747,7 +774,10 @@
   "text": "On Mercury, the days are super hot and the nights are super cold!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.mercury.facts.2.mp3",
-  "hash": "80932ebcc8df"
+  "hash": "80932ebcc8df",
+  "duration": 7.71,
+  "take": 1,
+  "audioSha": "ad21ebc88f87"
  },
  {
   "id": "planets.mercury.short",
@@ -756,7 +786,10 @@
   "text": "That’s Mercury, the smallest planet and the closest one to the Sun!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.mercury.short.mp3",
-  "hash": "0dd99343a6bb"
+  "hash": "0dd99343a6bb",
+  "duration": 6.06,
+  "take": 1,
+  "audioSha": "53c9c5d0f4e9"
  },
  {
   "id": "planets.mercury.activity.prompt",
@@ -765,7 +798,10 @@
   "text": "Let’s count the craters on Mercury! Tap the circles that light up.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.mercury.activity.prompt.mp3",
-  "hash": "7191d72403ea"
+  "hash": "7191d72403ea",
+  "duration": 5.85,
+  "take": 1,
+  "audioSha": "05fa8ac8eeea"
  },
  {
   "id": "planets.mercury.activity.done",
@@ -774,7 +810,10 @@
   "text": "Great job! You counted five craters on Mercury!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.mercury.activity.done.mp3",
-  "hash": "c510fc4ee881"
+  "hash": "c510fc4ee881",
+  "duration": 5.38,
+  "take": 1,
+  "audioSha": "7a3913dc5ca2"
  },
  {
   "id": "planets.venus.intro",
@@ -783,7 +822,10 @@
   "text": "That’s Venus! Venus is wrapped up in thick, thick clouds, and it’s pale yellow.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.venus.intro.mp3",
-  "hash": "b915a3e1566f"
+  "hash": "b915a3e1566f",
+  "duration": 8.2,
+  "take": 1,
+  "audioSha": "ded95d4e6bcd"
  },
  {
   "id": "planets.venus.facts.0",
@@ -792,7 +834,10 @@
   "text": "Venus is the hottest planet in the solar system! It’s much hotter than a kitchen oven.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.venus.facts.0.mp3",
-  "hash": "fb7b2e1c0927"
+  "hash": "fb7b2e1c0927",
+  "duration": 7.58,
+  "take": 1,
+  "audioSha": "030f42681146"
  },
  {
   "id": "planets.venus.facts.1",
@@ -801,7 +846,10 @@
   "text": "Sometimes we see Venus shining bright in the sky, like a star. But it’s a planet, not a star!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.venus.facts.1.mp3",
-  "hash": "fc590d1b33e3"
+  "hash": "fc590d1b33e3",
+  "duration": 8.18,
+  "take": 1,
+  "audioSha": "1237289e1fef"
  },
  {
   "id": "planets.venus.facts.2",
@@ -810,7 +858,10 @@
   "text": "Venus spins backwards, the opposite way from most planets!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.venus.facts.2.mp3",
-  "hash": "17a0456de68b"
+  "hash": "17a0456de68b",
+  "duration": 4.94,
+  "take": 1,
+  "audioSha": "b35d2ff8c45a"
  },
  {
   "id": "planets.venus.short",
@@ -819,7 +870,10 @@
   "text": "That’s Venus! The hottest planet, all wrapped up in clouds.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.venus.short.mp3",
-  "hash": "b2da0b521f15"
+  "hash": "b2da0b521f15",
+  "duration": 5.46,
+  "take": 1,
+  "audioSha": "ee4e7e95ca45"
  },
  {
   "id": "planets.venus.activity.prompt",
@@ -828,7 +882,10 @@
   "text": "Clouds are covering Venus! Tap the clouds to move them and see what’s underneath.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.venus.activity.prompt.mp3",
-  "hash": "54dd3346e7b7"
+  "hash": "54dd3346e7b7",
+  "duration": 5.85,
+  "take": 1,
+  "audioSha": "9c3e77f2b5ce"
  },
  {
   "id": "planets.venus.activity.done",
@@ -837,7 +894,10 @@
   "text": "See? Under the clouds there’s rocky ground, and it’s super, super hot!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.venus.activity.done.mp3",
-  "hash": "c28a2b364fc8"
+  "hash": "c28a2b364fc8",
+  "duration": 5.96,
+  "take": 1,
+  "audioSha": "cefcb5740885"
  },
  {
   "id": "planets.earth.intro",
@@ -846,7 +906,10 @@
   "text": "That’s Earth, Hala! It’s our great big home! It has oceans and land, trees and animals, and people!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.earth.intro.mp3",
-  "hash": "3e9cf3eb7992"
+  "hash": "3e9cf3eb7992",
+  "duration": 9.46,
+  "take": 1,
+  "audioSha": "22ec3f3ab5da"
  },
  {
   "id": "planets.earth.facts.0",
@@ -855,7 +918,10 @@
   "text": "Most of Earth is covered with water. That’s why it looks blue from space.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.earth.facts.0.mp3",
-  "hash": "bc9bd7099c1a"
+  "hash": "bc9bd7099c1a",
+  "duration": 6.5,
+  "take": 1,
+  "audioSha": "89b3806764aa"
  },
  {
   "id": "planets.earth.facts.1",
@@ -864,7 +930,10 @@
   "text": "Earth spins around like a top, and that’s what makes day and night.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.earth.facts.1.mp3",
-  "hash": "0ed1c2eaaaaa"
+  "hash": "0ed1c2eaaaaa",
+  "duration": 5.72,
+  "take": 1,
+  "audioSha": "d8f6bacdce2a"
  },
  {
   "id": "planets.earth.facts.2",
@@ -873,7 +942,10 @@
   "text": "Earth is the only planet we know that has life: people, animals and plants.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.earth.facts.2.mp3",
-  "hash": "6b64ae59f6e4"
+  "hash": "6b64ae59f6e4",
+  "duration": 9.09,
+  "take": 1,
+  "audioSha": "a5a67eae1678"
  },
  {
   "id": "planets.earth.short",
@@ -882,7 +954,10 @@
   "text": "That’s Earth, our great big home! It has water, plants and people.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.earth.short.mp3",
-  "hash": "981054c22670"
+  "hash": "981054c22670",
+  "duration": 5.9,
+  "take": 1,
+  "audioSha": "ad07b64e2e1f"
  },
  {
   "id": "planets.earth.activity.prompt",
@@ -891,7 +966,10 @@
   "text": "Spin Earth with your finger, this way and that way, and let’s see what’s on it!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.earth.activity.prompt.mp3",
-  "hash": "8803ca5c201f"
+  "hash": "8803ca5c201f",
+  "duration": 9.74,
+  "take": 1,
+  "audioSha": "9cd861986b86"
  },
  {
   "id": "planets.earth.activity.steps.0",
@@ -900,7 +978,10 @@
   "text": "That’s a big ocean! Fish and whales live there.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.earth.activity.steps.0.mp3",
-  "hash": "a79b4816c3a9"
+  "hash": "a79b4816c3a9",
+  "duration": 5.62,
+  "take": 1,
+  "audioSha": "781cd957a671"
  },
  {
   "id": "planets.earth.activity.steps.1",
@@ -909,7 +990,10 @@
   "text": "That’s green land! Trees, animals and people live there.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.earth.activity.steps.1.mp3",
-  "hash": "7d368985c58f"
+  "hash": "7d368985c58f",
+  "duration": 5.88,
+  "take": 1,
+  "audioSha": "1894fa8954f8"
  },
  {
   "id": "planets.earth.activity.steps.2",
@@ -918,7 +1002,10 @@
   "text": "That’s a desert! It has lots of sand, and camels too.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.earth.activity.steps.2.mp3",
-  "hash": "bcf6643b07c6"
+  "hash": "bcf6643b07c6",
+  "duration": 5.8,
+  "take": 1,
+  "audioSha": "607557937d48"
  },
  {
   "id": "planets.earth.activity.done",
@@ -927,7 +1014,10 @@
   "text": "Earth spun all the way around! Earth spins like that every day. That’s why we have day and night.",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.earth.activity.done.mp3",
-  "hash": "5a23a763455a"
+  "hash": "5a23a763455a",
+  "duration": 9.59,
+  "take": 1,
+  "audioSha": "5fcb0487971b"
  },
  {
   "id": "planets.moon.intro",
@@ -936,7 +1026,10 @@
   "text": "That’s the Moon! The Moon isn’t a planet. The Moon goes around Earth, and it always stays close by.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.moon.intro.mp3",
-  "hash": "06a938d53f33"
+  "hash": "06a938d53f33",
+  "duration": 9.22,
+  "take": 1,
+  "audioSha": "4867e46e9244"
  },
  {
   "id": "planets.moon.facts.0",
@@ -945,7 +1038,10 @@
   "text": "The Moon doesn’t make its own light. It bounces back light from the Sun. That’s why it shines at night.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.moon.facts.0.mp3",
-  "hash": "ce4e55366c2a"
+  "hash": "ce4e55366c2a",
+  "duration": 7.99,
+  "take": 1,
+  "audioSha": "89e7fc61ecce"
  },
  {
   "id": "planets.moon.facts.1",
@@ -954,7 +1050,10 @@
   "text": "Astronauts walked on the Moon, and they left their footprints there!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.moon.facts.1.mp3",
-  "hash": "aea17287a010"
+  "hash": "aea17287a010",
+  "duration": 4.73,
+  "take": 1,
+  "audioSha": "2afb66ddea2b"
  },
  {
   "id": "planets.moon.facts.2",
@@ -963,7 +1062,10 @@
   "text": "It takes the Moon about a month to go all the way around Earth.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.moon.facts.2.mp3",
-  "hash": "fd609ae7bfc4"
+  "hash": "fd609ae7bfc4",
+  "duration": 5.04,
+  "take": 1,
+  "audioSha": "83b3ce7d5338"
  },
  {
   "id": "planets.moon.short",
@@ -972,7 +1074,10 @@
   "text": "That’s the Moon! It goes around Earth.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.moon.short.mp3",
-  "hash": "db134d64f82b"
+  "hash": "db134d64f82b",
+  "duration": 3.45,
+  "take": 1,
+  "audioSha": "10609e1a8886"
  },
  {
   "id": "planets.moon.activity.prompt",
@@ -981,7 +1086,10 @@
   "text": "Hold the Moon with your finger and move it around Earth!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.moon.activity.prompt.mp3",
-  "hash": "61b8221a3380"
+  "hash": "61b8221a3380",
+  "duration": 4.86,
+  "take": 1,
+  "audioSha": "4636dc3cca45"
  },
  {
   "id": "planets.moon.activity.steps.0",
@@ -990,7 +1098,10 @@
   "text": "Keep going! The Moon is still going around.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.moon.activity.steps.0.mp3",
-  "hash": "2190163649b5"
+  "hash": "2190163649b5",
+  "duration": 3.79,
+  "take": 1,
+  "audioSha": "f3eedb5b99c7"
  },
  {
   "id": "planets.moon.activity.done",
@@ -999,7 +1110,10 @@
   "text": "All the way around! The Moon went around Earth, just like it does every month.",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.moon.activity.done.mp3",
-  "hash": "582a18d75996"
+  "hash": "582a18d75996",
+  "duration": 6.92,
+  "take": 1,
+  "audioSha": "d545cabe615b"
  },
  {
   "id": "planets.mars.intro",
@@ -1008,7 +1122,10 @@
   "text": "That’s Mars! People call it the Red Planet, because it’s red, kind of like a brick!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.mars.intro.mp3",
-  "hash": "33429662babf"
+  "hash": "33429662babf",
+  "duration": 7.13,
+  "take": 1,
+  "audioSha": "eeeb300437ae"
  },
  {
   "id": "planets.mars.facts.0",
@@ -1017,7 +1134,10 @@
   "text": "Mars is red because its dirt has rust in it, like an old rusty bike.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.mars.facts.0.mp3",
-  "hash": "f8882ce0c70b"
+  "hash": "f8882ce0c70b",
+  "duration": 6.16,
+  "take": 1,
+  "audioSha": "5a1e9a10ac60"
  },
  {
   "id": "planets.mars.facts.1",
@@ -1026,7 +1146,10 @@
   "text": "Mars has the tallest mountain in the whole solar system, and it’s a giant volcano!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.mars.facts.1.mp3",
-  "hash": "6053602e5b86"
+  "hash": "6053602e5b86",
+  "duration": 6.58,
+  "take": 1,
+  "audioSha": "2367b962a53f"
  },
  {
   "id": "planets.mars.facts.2",
@@ -1035,7 +1158,10 @@
   "text": "Little robot cars drive around on Mars. They take pictures and study the rocks.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.mars.facts.2.mp3",
-  "hash": "1f7fc172774a"
+  "hash": "1f7fc172774a",
+  "duration": 6.03,
+  "take": 1,
+  "audioSha": "80484087e44c"
  },
  {
   "id": "planets.mars.short",
@@ -1044,7 +1170,10 @@
   "text": "That’s Mars, the Red Planet!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.mars.short.mp3",
-  "hash": "5d85b2356e5e"
+  "hash": "5d85b2356e5e",
+  "duration": 3.06,
+  "take": 1,
+  "audioSha": "61110291597d"
  },
  {
   "id": "planets.mars.activity.prompt",
@@ -1053,7 +1182,10 @@
   "text": "This is the Mars rover! Tap the rocks, and the rover will drive over and check them out.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.mars.activity.prompt.mp3",
-  "hash": "7559820ba6fb"
+  "hash": "7559820ba6fb",
+  "duration": 6.97,
+  "take": 1,
+  "audioSha": "985a9cdffe2a"
  },
  {
   "id": "planets.mars.activity.steps.0",
@@ -1062,7 +1194,10 @@
   "text": "A red rock, made of Mars dirt!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.mars.activity.steps.0.mp3",
-  "hash": "9e5361aaa7ee"
+  "hash": "9e5361aaa7ee",
+  "duration": 3.4,
+  "take": 1,
+  "audioSha": "056cf8706148"
  },
  {
   "id": "planets.mars.activity.steps.1",
@@ -1071,7 +1206,10 @@
   "text": "Scientists look here for clues that there was water a long, long time ago.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.mars.activity.steps.1.mp3",
-  "hash": "46d15b2b3b1e"
+  "hash": "46d15b2b3b1e",
+  "duration": 6.06,
+  "take": 1,
+  "audioSha": "4785192512e3"
  },
  {
   "id": "planets.mars.activity.steps.2",
@@ -1080,7 +1218,10 @@
   "text": "And that’s a really big volcano, way over there!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.mars.activity.steps.2.mp3",
-  "hash": "8f0e163fcff4"
+  "hash": "8f0e163fcff4",
+  "duration": 4.44,
+  "take": 1,
+  "audioSha": "844cebdbb6d8"
  },
  {
   "id": "planets.mars.activity.done",
@@ -1089,7 +1230,10 @@
   "text": "Great job! The rover checked every rock. You’re an awesome explorer!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.mars.activity.done.mp3",
-  "hash": "63cf03f58f02"
+  "hash": "63cf03f58f02",
+  "duration": 6.3,
+  "take": 1,
+  "audioSha": "09a57c5ee94d"
  },
  {
   "id": "planets.jupiter.intro",
@@ -1098,7 +1242,10 @@
   "text": "That’s Jupiter! Jupiter is huge! It’s the biggest planet in our solar system!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.jupiter.intro.mp3",
-  "hash": "f632cafe48d8"
+  "hash": "f632cafe48d8",
+  "duration": 6.64,
+  "take": 1,
+  "audioSha": "1aeb621ff284"
  },
  {
   "id": "planets.jupiter.facts.0",
@@ -1107,7 +1254,10 @@
   "text": "That big red spot on Jupiter is a giant storm, and it’s bigger than all of Earth!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.jupiter.facts.0.mp3",
-  "hash": "c0204050c4b0"
+  "hash": "c0204050c4b0",
+  "duration": 5.9,
+  "take": 1,
+  "audioSha": "b1fe564a6810"
  },
  {
   "id": "planets.jupiter.facts.1",
@@ -1116,7 +1266,10 @@
   "text": "Jupiter is made of gas. There’s no ground to stand on.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.jupiter.facts.1.mp3",
-  "hash": "03a7e8d79a95"
+  "hash": "03a7e8d79a95",
+  "duration": 3.97,
+  "take": 1,
+  "audioSha": "c0a1c8011754"
  },
  {
   "id": "planets.jupiter.facts.2",
@@ -1125,7 +1278,10 @@
   "text": "Jupiter has lots and lots of moons!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.jupiter.facts.2.mp3",
-  "hash": "655848521564"
+  "hash": "655848521564",
+  "duration": 4.39,
+  "take": 1,
+  "audioSha": "1e8781cef5d0"
  },
  {
   "id": "planets.jupiter.short",
@@ -1134,7 +1290,10 @@
   "text": "That’s Jupiter, the biggest planet in the solar system!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.jupiter.short.mp3",
-  "hash": "756fe8c9504f"
+  "hash": "756fe8c9504f",
+  "duration": 5.02,
+  "take": 1,
+  "audioSha": "caa3930c0bc1"
  },
  {
   "id": "planets.jupiter.activity.prompt",
@@ -1143,7 +1302,10 @@
   "text": "Let’s see how much bigger Jupiter is than Earth! Tap the little Earth to put it inside Jupiter.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.jupiter.activity.prompt.mp3",
-  "hash": "b6a771f6ce76"
+  "hash": "b6a771f6ce76",
+  "duration": 8.65,
+  "take": 1,
+  "audioSha": "bf5c54e6ab1b"
  },
  {
   "id": "planets.jupiter.activity.steps.0",
@@ -1152,7 +1314,10 @@
   "text": "Another Earth!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.jupiter.activity.steps.0.mp3",
-  "hash": "1c93ff2fb4fc"
+  "hash": "1c93ff2fb4fc",
+  "duration": 2.43,
+  "take": 1,
+  "audioSha": "8dd8534872f5"
  },
  {
   "id": "planets.jupiter.activity.steps.1",
@@ -1161,7 +1326,10 @@
   "text": "There’s still lots of room!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.jupiter.activity.steps.1.mp3",
-  "hash": "ff1ce31e2fdf"
+  "hash": "ff1ce31e2fdf",
+  "duration": 2.66,
+  "take": 1,
+  "audioSha": "3899c5af5c09"
  },
  {
   "id": "planets.jupiter.activity.done",
@@ -1170,7 +1338,10 @@
   "text": "Jupiter is super, super big! More than a thousand Earths could fit inside it!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.jupiter.activity.done.mp3",
-  "hash": "612d66ff1663"
+  "hash": "612d66ff1663",
+  "duration": 6.84,
+  "take": 1,
+  "audioSha": "53d22607355a"
  },
  {
   "id": "planets.saturn.intro",
@@ -1191,7 +1362,10 @@
   "text": "Saturn’s rings are made of lots and lots of pieces of ice and rock, going around and around.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.saturn.facts.0.mp3",
-  "hash": "e4570b9c0995"
+  "hash": "e4570b9c0995",
+  "duration": 9.09,
+  "take": 1,
+  "audioSha": "bbb2ad3424ba"
  },
  {
   "id": "planets.saturn.facts.1",
@@ -1200,7 +1374,10 @@
   "text": "Saturn is really light! If there were a giant, giant bathtub, Saturn could float in it!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.saturn.facts.1.mp3",
-  "hash": "6bf7b2cd3abe"
+  "hash": "6bf7b2cd3abe",
+  "duration": 10,
+  "take": 1,
+  "audioSha": "3615b487c56e"
  },
  {
   "id": "planets.saturn.facts.2",
@@ -1209,7 +1386,10 @@
   "text": "Saturn is the second biggest planet, after Jupiter.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.saturn.facts.2.mp3",
-  "hash": "95ae159c7986"
+  "hash": "95ae159c7986",
+  "duration": 4.13,
+  "take": 1,
+  "audioSha": "cb9ff206ab26"
  },
  {
   "id": "planets.saturn.short",
@@ -1218,7 +1398,10 @@
   "text": "That’s Saturn, the planet with the beautiful rings!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.saturn.short.mp3",
-  "hash": "20ec6421b6c3"
+  "hash": "20ec6421b6c3",
+  "duration": 4.36,
+  "take": 1,
+  "audioSha": "2c4429181ad4"
  },
  {
   "id": "planets.saturn.activity.prompt",
@@ -1227,7 +1410,10 @@
   "text": "Slide your finger up and down on Saturn to see the rings from every side!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.saturn.activity.prompt.mp3",
-  "hash": "4c31be8e4a42"
+  "hash": "4c31be8e4a42",
+  "duration": 5.38,
+  "take": 1,
+  "audioSha": "4b365c2268f4"
  },
  {
   "id": "planets.saturn.activity.steps.0",
@@ -1236,7 +1422,10 @@
   "text": "Now tap the rings, so we can zoom in and see what they’re made of!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.saturn.activity.steps.0.mp3",
-  "hash": "ce1ea1095cdd"
+  "hash": "ce1ea1095cdd",
+  "duration": 4.44,
+  "take": 1,
+  "audioSha": "3aa6b52cf5b1"
  },
  {
   "id": "planets.saturn.activity.done",
@@ -1245,7 +1434,10 @@
   "text": "See? The rings are pieces of ice and rock, little ones and big ones!",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.saturn.activity.done.mp3",
-  "hash": "8afc37bcddb3"
+  "hash": "8afc37bcddb3",
+  "duration": 6.32,
+  "take": 1,
+  "audioSha": "fc8e9c30c28e"
  },
  {
   "id": "planets.uranus.intro",
@@ -1254,7 +1446,10 @@
   "text": "That’s Uranus! It’s a blue-green color, and it’s a very cold planet.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.uranus.intro.mp3",
-  "hash": "dff7c366777f"
+  "hash": "dff7c366777f",
+  "duration": 5.72,
+  "take": 1,
+  "audioSha": "fbc36c6d9108"
  },
  {
   "id": "planets.uranus.facts.0",
@@ -1263,7 +1458,10 @@
   "text": "Uranus lies on its side! As it goes around the Sun, it rolls along like a ball.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.uranus.facts.0.mp3",
-  "hash": "156cb3a6f352"
+  "hash": "156cb3a6f352",
+  "duration": 6.64,
+  "take": 1,
+  "audioSha": "639bc6dbcf94"
  },
  {
   "id": "planets.uranus.facts.1",
@@ -1272,7 +1470,10 @@
   "text": "Uranus is one of the coldest planets. That’s why it’s called an ice giant.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.uranus.facts.1.mp3",
-  "hash": "fcd3045437d8"
+  "hash": "fcd3045437d8",
+  "duration": 6.43,
+  "take": 1,
+  "audioSha": "f7b9768d950a"
  },
  {
   "id": "planets.uranus.facts.2",
@@ -1281,7 +1482,10 @@
   "text": "Uranus has rings too! They’re very thin, so they’re hard to see.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.uranus.facts.2.mp3",
-  "hash": "21e2ab5fb279"
+  "hash": "21e2ab5fb279",
+  "duration": 5.2,
+  "take": 1,
+  "audioSha": "736b3f3e0af3"
  },
  {
   "id": "planets.uranus.short",
@@ -1290,7 +1494,10 @@
   "text": "That’s Uranus, the planet lying on its side!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.uranus.short.mp3",
-  "hash": "f01be7488264"
+  "hash": "f01be7488264",
+  "duration": 3.68,
+  "take": 1,
+  "audioSha": "d8c947403c9d"
  },
  {
   "id": "planets.uranus.activity.prompt",
@@ -1299,7 +1506,10 @@
   "text": "Tap Uranus to make it roll like a ball!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.uranus.activity.prompt.mp3",
-  "hash": "bc2e376f717a"
+  "hash": "bc2e376f717a",
+  "duration": 3.29,
+  "take": 1,
+  "audioSha": "ee4810c169aa"
  },
  {
   "id": "planets.uranus.activity.steps.0",
@@ -1308,7 +1518,10 @@
   "text": "Whee! One more time!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.uranus.activity.steps.0.mp3",
-  "hash": "775a99cb9c2d"
+  "hash": "775a99cb9c2d",
+  "duration": 2.25,
+  "take": 1,
+  "audioSha": "daa39e6e9846"
  },
  {
   "id": "planets.uranus.activity.done",
@@ -1317,7 +1530,10 @@
   "text": "Wheee! Uranus rolls on its side as it goes around the Sun.",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.uranus.activity.done.mp3",
-  "hash": "e1a361149d59"
+  "hash": "e1a361149d59",
+  "duration": 4.91,
+  "take": 1,
+  "audioSha": "034487bd1522"
  },
  {
   "id": "planets.neptune.intro",
@@ -1326,7 +1542,10 @@
   "text": "That’s Neptune! It’s the farthest planet from the Sun, and it’s a pretty, dark blue.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.neptune.intro.mp3",
-  "hash": "96c38c48af9a"
+  "hash": "96c38c48af9a",
+  "duration": 6.66,
+  "take": 1,
+  "audioSha": "f87104fe924c"
  },
  {
   "id": "planets.neptune.facts.0",
@@ -1335,7 +1554,10 @@
   "text": "Neptune has the strongest winds in the solar system. They’re way faster than an airplane!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.neptune.facts.0.mp3",
-  "hash": "09bc2bcc3369"
+  "hash": "09bc2bcc3369",
+  "duration": 6.37,
+  "take": 1,
+  "audioSha": "3b7721534f90"
  },
  {
   "id": "planets.neptune.facts.1",
@@ -1344,7 +1566,10 @@
   "text": "Neptune is really far from the Sun, so it’s cold and dark there.",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.neptune.facts.1.mp3",
-  "hash": "b8bd2bb6931f"
+  "hash": "b8bd2bb6931f",
+  "duration": 6.03,
+  "take": 1,
+  "audioSha": "52dd43b9d621"
  },
  {
   "id": "planets.neptune.facts.2",
@@ -1353,7 +1578,10 @@
   "text": "It takes Neptune more than one hundred and sixty years to go around the Sun just once!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.neptune.facts.2.mp3",
-  "hash": "b8db542c05f8"
+  "hash": "b8db542c05f8",
+  "duration": 7.29,
+  "take": 1,
+  "audioSha": "436ae6792373"
  },
  {
   "id": "planets.neptune.short",
@@ -1362,7 +1590,10 @@
   "text": "That’s Neptune, the farthest planet from the Sun!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.neptune.short.mp3",
-  "hash": "700667edb45a"
+  "hash": "700667edb45a",
+  "duration": 3.79,
+  "take": 1,
+  "audioSha": "ceced27933ce"
  },
  {
   "id": "planets.neptune.activity.prompt",
@@ -1371,7 +1602,10 @@
   "text": "Tap Neptune to see the super strong winds!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.neptune.activity.prompt.mp3",
-  "hash": "a149d36803cc"
+  "hash": "a149d36803cc",
+  "duration": 3.19,
+  "take": 1,
+  "audioSha": "2a4283b16eac"
  },
  {
   "id": "planets.neptune.activity.steps.0",
@@ -1380,7 +1614,10 @@
   "text": "Whoosh!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.neptune.activity.steps.0.mp3",
-  "hash": "36f40726381f"
+  "hash": "36f40726381f",
+  "duration": 0.99,
+  "take": 1,
+  "audioSha": "ee40baf9de90"
  },
  {
   "id": "planets.neptune.activity.steps.1",
@@ -1389,7 +1626,10 @@
   "text": "Another gust!",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.neptune.activity.steps.1.mp3",
-  "hash": "86a02cdb3b5c"
+  "hash": "86a02cdb3b5c",
+  "duration": 1.38,
+  "take": 1,
+  "audioSha": "707e6797ae4d"
  },
  {
   "id": "planets.neptune.activity.done",
@@ -1398,7 +1638,10 @@
   "text": "Neptune’s winds are so strong! And past Neptune, far, far away, there’s a little dwarf planet called Pluto.",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.neptune.activity.done.mp3",
-  "hash": "097d02653a61"
+  "hash": "097d02653a61",
+  "duration": 9.17,
+  "take": 1,
+  "audioSha": "ab13178fa9ed"
  },
  {
   "id": "planets.neptune.invite",
@@ -1407,7 +1650,10 @@
   "text": "Neptune is the last of the eight planets! But past it, way out there, there’s a tiny world called Pluto. Do you want to go?",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.neptune.invite.mp3",
-  "hash": "333bad087cea"
+  "hash": "333bad087cea",
+  "duration": 9.51,
+  "take": 1,
+  "audioSha": "069603705ca2"
  },
  {
   "id": "planets.pluto.intro",
@@ -1416,7 +1662,10 @@
   "text": "That’s Pluto! Pluto isn’t one of the eight planets. It’s a dwarf planet, teeny-tiny and far, far away past Neptune.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.pluto.intro.mp3",
-  "hash": "148e8e3e3dca"
+  "hash": "148e8e3e3dca",
+  "duration": 11.73,
+  "take": 1,
+  "audioSha": "b153631eee35"
  },
  {
   "id": "planets.pluto.facts.0",
@@ -1425,7 +1674,10 @@
   "text": "Pluto is so small. It’s even smaller than our Moon!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.pluto.facts.0.mp3",
-  "hash": "49c3ab1563ce"
+  "hash": "49c3ab1563ce",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "01a64103b95e"
  },
  {
   "id": "planets.pluto.facts.1",
@@ -1434,7 +1686,10 @@
   "text": "Pluto has a big heart shape on it, made of ice!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.pluto.facts.1.mp3",
-  "hash": "30ae70ea46f6"
+  "hash": "30ae70ea46f6",
+  "duration": 4.52,
+  "take": 1,
+  "audioSha": "2b056b31780d"
  },
  {
   "id": "planets.pluto.facts.2",
@@ -1443,7 +1698,10 @@
   "text": "Pluto is super-duper cold, colder than any ice on Earth!",
   "emotion": "explaining",
   "file": "audio/en-US/narrator/planets/planets.pluto.facts.2.mp3",
-  "hash": "a3d7fa0b366f"
+  "hash": "a3d7fa0b366f",
+  "duration": 5.51,
+  "take": 1,
+  "audioSha": "bb485da8dabd"
  },
  {
   "id": "planets.pluto.short",
@@ -1452,7 +1710,10 @@
   "text": "That’s Pluto, a teeny dwarf planet very far away!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.pluto.short.mp3",
-  "hash": "fbabfa16d107"
+  "hash": "fbabfa16d107",
+  "duration": 5.04,
+  "take": 1,
+  "audioSha": "769cc7b9e656"
  },
  {
   "id": "planets.pluto.activity.prompt",
@@ -1461,7 +1722,10 @@
   "text": "There’s a heart hiding on Pluto! Tap the heart to find it.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.pluto.activity.prompt.mp3",
-  "hash": "1726259f8a7d"
+  "hash": "1726259f8a7d",
+  "duration": 4.31,
+  "take": 1,
+  "audioSha": "994ff987ead9"
  },
  {
   "id": "planets.pluto.activity.steps.0",
@@ -1470,7 +1734,10 @@
   "text": "Great job, Hala! You found the shape that looks like a heart! It’s a big, flat plain of ice.",
   "emotion": "excited",
   "file": "audio/en-US/narrator/planets/planets.pluto.activity.steps.0.mp3",
-  "hash": "410642570163"
+  "hash": "410642570163",
+  "duration": 7.55,
+  "take": 1,
+  "audioSha": "da6ca3e046a5"
  },
  {
   "id": "planets.pluto.activity.done",
@@ -1479,7 +1746,10 @@
   "text": "Hooray! And look, here’s Pluto next to our Moon… it’s smaller! That’s why scientists call it a dwarf planet.",
   "emotion": "proud",
   "file": "audio/en-US/narrator/planets/planets.pluto.activity.done.mp3",
-  "hash": "46f0fed73ec8"
+  "hash": "46f0fed73ec8",
+  "duration": 10.84,
+  "take": 1,
+  "audioSha": "e2a702b9e287"
  },
  {
   "id": "planets.pluto.hints.0",
@@ -1488,7 +1758,10 @@
   "text": "Look for the light part that’s shaped like a heart!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.pluto.hints.0.mp3",
-  "hash": "00bdd8fb100b"
+  "hash": "00bdd8fb100b",
+  "duration": 3.5,
+  "take": 1,
+  "audioSha": "1e1bb8cf2409"
  },
  {
   "id": "planets.pluto.hints.1",
@@ -1497,7 +1770,10 @@
   "text": "Look, the heart is glowing! Tap on it.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/planets/planets.pluto.hints.1.mp3",
-  "hash": "c2fd285971d2"
+  "hash": "c2fd285971d2",
+  "duration": 4.44,
+  "take": 1,
+  "audioSha": "a75151588481"
  },
  {
   "id": "games.hub",
@@ -1506,7 +1782,10 @@
   "text": "Pick a game! They’re all fun, and you can play as much as you like.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.hub.mp3",
-  "hash": "3c5faebb80b7"
+  "hash": "3c5faebb80b7",
+  "duration": 5.2,
+  "take": 1,
+  "audioSha": "711f79d5625e"
  },
  {
   "id": "games.find.intro",
@@ -1515,7 +1794,10 @@
   "text": "Let’s play Find the Planet! I’ll name a planet, and you tap on it.",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.intro.mp3",
-  "hash": "30a8368ef28e"
+  "hash": "30a8368ef28e",
+  "duration": 6.3,
+  "take": 1,
+  "audioSha": "97d08f780e72"
  },
  {
   "id": "games.find.question.mercury",
@@ -1524,7 +1806,10 @@
   "text": "Hala, where is Mercury?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.mercury.mp3",
-  "hash": "5e5056a369eb"
+  "hash": "5e5056a369eb",
+  "duration": 2.8,
+  "take": 1,
+  "audioSha": "777d2c440281"
  },
  {
   "id": "games.find.question.venus",
@@ -1533,7 +1818,10 @@
   "text": "Hala, where is Venus?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.venus.mp3",
-  "hash": "73e752926dd4"
+  "hash": "73e752926dd4",
+  "duration": 4.1,
+  "take": 1,
+  "audioSha": "efd0bcaba8c9"
  },
  {
   "id": "games.find.question.earth",
@@ -1542,7 +1830,10 @@
   "text": "Hala, where is Earth?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.earth.mp3",
-  "hash": "d58948d4cd2e"
+  "hash": "d58948d4cd2e",
+  "duration": 3.76,
+  "take": 1,
+  "audioSha": "df89ffc678e7"
  },
  {
   "id": "games.find.question.mars",
@@ -1551,7 +1842,10 @@
   "text": "Hala, where is Mars?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.mars.mp3",
-  "hash": "a1a1ec05a008"
+  "hash": "a1a1ec05a008",
+  "duration": 3.42,
+  "take": 1,
+  "audioSha": "8cac00636ee3"
  },
  {
   "id": "games.find.question.jupiter",
@@ -1560,7 +1854,10 @@
   "text": "Hala, where is Jupiter?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.jupiter.mp3",
-  "hash": "7f2446664059"
+  "hash": "7f2446664059",
+  "duration": 2.66,
+  "take": 1,
+  "audioSha": "76428d9d4632"
  },
  {
   "id": "games.find.question.saturn",
@@ -1569,7 +1866,10 @@
   "text": "Hala, where is Saturn?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.saturn.mp3",
-  "hash": "a0a1f964043a"
+  "hash": "a0a1f964043a",
+  "duration": 3.16,
+  "take": 1,
+  "audioSha": "89b11103c553"
  },
  {
   "id": "games.find.question.uranus",
@@ -1578,7 +1878,10 @@
   "text": "Hala, where is Uranus?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.uranus.mp3",
-  "hash": "a235c2da049a"
+  "hash": "a235c2da049a",
+  "duration": 3.34,
+  "take": 1,
+  "audioSha": "205a1ea6dc30"
  },
  {
   "id": "games.find.question.neptune",
@@ -1587,7 +1890,10 @@
   "text": "Hala, where is Neptune?",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.question.neptune.mp3",
-  "hash": "2785b70ed933"
+  "hash": "2785b70ed933",
+  "duration": 3.11,
+  "take": 1,
+  "audioSha": "15d49a0832da"
  },
  {
   "id": "games.find.tryAgain.mercury",
@@ -1596,7 +1902,10 @@
   "text": "Let’s look for Mercury again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.mercury.mp3",
-  "hash": "442aaddf4c89"
+  "hash": "442aaddf4c89",
+  "duration": 2.8,
+  "take": 1,
+  "audioSha": "16b23eb8f739"
  },
  {
   "id": "games.find.tryAgain.venus",
@@ -1605,7 +1914,10 @@
   "text": "Let’s look for Venus again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.venus.mp3",
-  "hash": "0dce5b955e3a"
+  "hash": "0dce5b955e3a",
+  "duration": 2.59,
+  "take": 1,
+  "audioSha": "b36412c7e647"
  },
  {
   "id": "games.find.tryAgain.earth",
@@ -1614,7 +1926,10 @@
   "text": "Let’s look for Earth again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.earth.mp3",
-  "hash": "44b1591ccc59"
+  "hash": "44b1591ccc59",
+  "duration": 2.56,
+  "take": 1,
+  "audioSha": "a3d7180e860f"
  },
  {
   "id": "games.find.tryAgain.mars",
@@ -1623,7 +1938,10 @@
   "text": "Let’s look for Mars again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.mars.mp3",
-  "hash": "4c7ad49eec2c"
+  "hash": "4c7ad49eec2c",
+  "duration": 2.25,
+  "take": 1,
+  "audioSha": "b464f35192dc"
  },
  {
   "id": "games.find.tryAgain.jupiter",
@@ -1632,7 +1950,10 @@
   "text": "Let’s look for Jupiter again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.jupiter.mp3",
-  "hash": "60c29c8982e0"
+  "hash": "60c29c8982e0",
+  "duration": 2.19,
+  "take": 1,
+  "audioSha": "1e4fea692897"
  },
  {
   "id": "games.find.tryAgain.saturn",
@@ -1641,7 +1962,10 @@
   "text": "Let’s look for Saturn again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.saturn.mp3",
-  "hash": "78b5f7346b80"
+  "hash": "78b5f7346b80",
+  "duration": 2.46,
+  "take": 1,
+  "audioSha": "90685eefedf9"
  },
  {
   "id": "games.find.tryAgain.uranus",
@@ -1650,7 +1974,10 @@
   "text": "Let’s look for Uranus again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.uranus.mp3",
-  "hash": "4635f9ebf6ea"
+  "hash": "4635f9ebf6ea",
+  "duration": 3.03,
+  "take": 1,
+  "audioSha": "d0dec10cac31"
  },
  {
   "id": "games.find.tryAgain.neptune",
@@ -1659,7 +1986,10 @@
   "text": "Let’s look for Neptune again!",
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.tryAgain.neptune.mp3",
-  "hash": "897d5bb8c95e"
+  "hash": "897d5bb8c95e",
+  "duration": 2.74,
+  "take": 1,
+  "audioSha": "b305f5e08a11"
  },
  {
   "id": "games.find.hint.mercury",
