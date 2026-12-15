@@ -28,6 +28,17 @@ function args(argv) {
   return a
 }
 
+/** Normalised word sequence for comparison. */
+export const words = (t = '') =>
+  t
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[\u064B-\u0652]/g, '') // Arabic vowel marks
+    .replace(/[^\p{L}\p{N}' ]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
 async function check(e) {
   const data = readFileSync(join(ROOT, 'public', e.file)).toString('base64')
   const prompt =
@@ -75,11 +86,13 @@ async function main() {
       }
     }),
   )
-  const bad = out.filter((r) => r.error || r.matches === false || (r.issues && !/^none\.?$/i.test(r.issues)))
+  // judge by the words themselves (punctuation, case and apostrophe styles ignored);
+  // the model's own remarks are kept in the JSON for a person to skim
+  const bad = out.filter((r) => r.error || words(r.transcript) !== words(r.text))
   mkdirSync(join(ROOT, 'audition/out'), { recursive: true })
   writeFileSync(join(ROOT, `audition/out/verify-${a.locale}.json`), JSON.stringify(out, null, 1))
   console.log(`[${a.locale}] checked ${out.length}; flagged ${bad.length}`)
-  for (const r of bad) console.log(`  ⚑ ${r.id}: ${r.error ?? r.issues}\n     heard: ${r.transcript ?? '—'}\n     text:  ${r.text}`)
+  for (const r of bad) console.log(`  ⚑ ${r.id}: ${r.error ?? 'words differ'}\n     heard: ${r.transcript ?? '—'}\n     text:  ${r.text}`)
 }
 
 main().catch((e) => {

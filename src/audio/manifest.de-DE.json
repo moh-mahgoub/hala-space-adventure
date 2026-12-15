@@ -6,7 +6,10 @@
   "text": "Eins",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.0.mp3",
-  "hash": "45b91e00c473"
+  "hash": "45b91e00c473",
+  "duration": 1.18,
+  "take": 1,
+  "audioSha": "231be8b81359"
  },
  {
   "id": "common.numbers.1",
@@ -151,8 +154,8 @@
   "emotion": "warm",
   "file": "audio/de-DE/narrator/welcome/start.welcome.mp3",
   "hash": "eb4742b7ff04",
-  "duration": 10.24,
   "take": 1,
+  "duration": 10.24,
   "audioSha": "f4f64f60ff20"
  },
  {
@@ -163,8 +166,8 @@
   "emotion": "playful",
   "file": "audio/de-DE/zizo/reactions/zizo.intro.mp3",
   "hash": "ce0a15bb84ac",
-  "duration": 7.52,
   "take": 1,
+  "duration": 7.52,
   "audioSha": "1e3af9f90098"
  },
  {
@@ -238,8 +241,8 @@
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.saturn.mp3",
   "hash": "ae6a26a79fa4",
-  "duration": 5.28,
   "take": 1,
+  "duration": 5.28,
   "audioSha": "4253df75d0c8"
  },
  {
@@ -331,8 +334,8 @@
   "emotion": "playful",
   "file": "audio/de-DE/zizo/reactions/zizo.translator.mp3",
   "hash": "7a0f2aac07f4",
-  "duration": 2.98,
   "take": 1,
+  "duration": 2.98,
   "audioSha": "e5287b9c41e5"
  },
  {
@@ -343,8 +346,8 @@
   "emotion": "excited",
   "file": "audio/de-DE/narrator/welcome/home.hello.mp3",
   "hash": "338aa1bd60e1",
-  "duration": 4.73,
   "take": 1,
+  "duration": 4.73,
   "audioSha": "336a64f9d0db"
  },
  {
@@ -1066,8 +1069,8 @@
   "emotion": "excited",
   "file": "audio/de-DE/narrator/planets/planets.saturn.intro.mp3",
   "hash": "f89e205d7b75",
-  "duration": 8.52,
   "take": 1,
+  "duration": 8.52,
   "audioSha": "5e25f40b8bdd"
  },
  {
