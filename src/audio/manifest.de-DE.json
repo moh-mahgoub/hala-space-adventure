@@ -3594,7 +3594,10 @@
   "text": "Das ist Merkur.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.mercury.mp3",
-  "hash": "af0367d3e2b8"
+  "hash": "af0367d3e2b8",
+  "duration": 1.99,
+  "take": 1,
+  "audioSha": "f49ca357f833"
  },
  {
   "id": "common.thisIs.venus",
@@ -3603,7 +3606,10 @@
   "text": "Das ist die Venus.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.venus.mp3",
-  "hash": "788445f2b7b5"
+  "hash": "788445f2b7b5",
+  "duration": 2.12,
+  "take": 1,
+  "audioSha": "004290aa866b"
  },
  {
   "id": "common.thisIs.earth",
@@ -3612,7 +3618,10 @@
   "text": "Das ist die Erde.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.earth.mp3",
-  "hash": "149b965556c1"
+  "hash": "149b965556c1",
+  "duration": 2.22,
+  "take": 1,
+  "audioSha": "321c204fe2db"
  },
  {
   "id": "common.thisIs.moon",
