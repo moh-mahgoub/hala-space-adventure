@@ -223,8 +223,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.sun.mp3",
   "hash": "90dccbb41879",
-  "duration": 5.15,
   "take": 1,
+  "duration": 5.15,
   "audioSha": "e09c633cbb44"
  },
  {
@@ -235,8 +235,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.mercury.mp3",
   "hash": "c4d1bb8ce60d",
-  "duration": 4.47,
   "take": 1,
+  "duration": 4.47,
   "audioSha": "e4c01f8d7296"
  },
  {
@@ -247,8 +247,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.venus.mp3",
   "hash": "b6f70103c4a2",
-  "duration": 4.78,
   "take": 1,
+  "duration": 4.78,
   "audioSha": "21c3273bc618"
  },
  {
@@ -259,8 +259,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.earth.mp3",
   "hash": "3a73424763a2",
-  "duration": 4.15,
   "take": 1,
+  "duration": 4.15,
   "audioSha": "e25094b64e66"
  },
  {
@@ -271,8 +271,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.moon.mp3",
   "hash": "db7842b0c7ee",
-  "duration": 8.12,
   "take": 1,
+  "duration": 8.12,
   "audioSha": "5fcb319dd23c"
  },
  {
@@ -283,8 +283,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.mars.mp3",
   "hash": "87e4c45376ed",
-  "duration": 4.28,
   "take": 1,
+  "duration": 4.28,
   "audioSha": "80bf1ae0d48d"
  },
  {
@@ -295,8 +295,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.jupiter.mp3",
   "hash": "b80fd1e10ee4",
-  "duration": 5.98,
   "take": 1,
+  "duration": 5.98,
   "audioSha": "4c57f54229f6"
  },
  {
@@ -319,8 +319,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.uranus.mp3",
   "hash": "9e2be82fe12d",
-  "duration": 6.14,
   "take": 1,
+  "duration": 6.14,
   "audioSha": "cb5863892fde"
  },
  {
@@ -331,8 +331,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.neptune.mp3",
   "hash": "a28825b3fc00",
-  "duration": 4.99,
   "take": 1,
+  "duration": 4.99,
   "audioSha": "99f533955878"
  },
  {
@@ -343,8 +343,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/jokes/zizo.planets.pluto.mp3",
   "hash": "6c6083a107c6",
-  "duration": 8.28,
   "take": 1,
+  "duration": 8.28,
   "audioSha": "967430652af3"
  },
  {
@@ -355,8 +355,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/celebrations/zizo.celebrate.0.mp3",
   "hash": "1bf23e594f02",
-  "duration": 2.09,
   "take": 1,
+  "duration": 2.09,
   "audioSha": "1d7094976fc8"
  },
  {
@@ -367,8 +367,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/celebrations/zizo.celebrate.1.mp3",
   "hash": "0f14e63cd915",
-  "duration": 2.59,
   "take": 1,
+  "duration": 2.59,
   "audioSha": "49f360d38ea8"
  },
  {
@@ -379,8 +379,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/celebrations/zizo.celebrate.2.mp3",
   "hash": "d17509635d04",
-  "duration": 2.66,
   "take": 1,
+  "duration": 2.66,
   "audioSha": "6d8e1fd0ef70"
  },
  {
@@ -391,8 +391,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/hints/zizo.neverMind.mp3",
   "hash": "7467e01a5da8",
-  "duration": 3.16,
   "take": 1,
+  "duration": 3.16,
   "audioSha": "08b3cde0ac94"
  },
  {
@@ -403,8 +403,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/reactions/zizo.pluto.jacket.mp3",
   "hash": "c3e70808aa12",
-  "duration": 5.75,
   "take": 1,
+  "duration": 5.75,
   "audioSha": "c52002db6c85"
  },
  {
@@ -415,8 +415,8 @@
   "emotion": "laughing",
   "file": "audio/en-US/zizo/reactions/zizo.pluto.heartFound.mp3",
   "hash": "7edde031e9c3",
-  "duration": 7.29,
   "take": 1,
+  "duration": 7.29,
   "audioSha": "0c61c53400e6"
  },
  {
@@ -2047,8 +2047,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.mercury.mp3",
   "hash": "5a4d06ad9586",
-  "duration": 3.81,
   "take": 1,
+  "duration": 3.81,
   "audioSha": "94d549b48689"
  },
  {
@@ -2059,8 +2059,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.venus.mp3",
   "hash": "835c3b8d98f5",
-  "duration": 3.81,
   "take": 1,
+  "duration": 3.81,
   "audioSha": "945ad22bc53d"
  },
  {
@@ -2071,8 +2071,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.earth.mp3",
   "hash": "a3cab438f5ef",
-  "duration": 3.81,
   "take": 1,
+  "duration": 3.81,
   "audioSha": "924d52e3d13e"
  },
  {
@@ -2083,8 +2083,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.mars.mp3",
   "hash": "5bf1efeec062",
-  "duration": 3.87,
   "take": 1,
+  "duration": 3.87,
   "audioSha": "9541ce5bcdc7"
  },
  {
@@ -2095,8 +2095,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.jupiter.mp3",
   "hash": "f524d90609cf",
-  "duration": 3.97,
   "take": 1,
+  "duration": 3.97,
   "audioSha": "36970e7613e4"
  },
  {
@@ -2107,8 +2107,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.saturn.mp3",
   "hash": "e3db29d65ae1",
-  "duration": 3.87,
   "take": 1,
+  "duration": 3.87,
   "audioSha": "906450e75f32"
  },
  {
@@ -2119,8 +2119,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.uranus.mp3",
   "hash": "8216da2c0d3f",
-  "duration": 4,
   "take": 1,
+  "duration": 4,
   "audioSha": "e012a5ee6cfb"
  },
  {
@@ -2131,8 +2131,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.hint.neptune.mp3",
   "hash": "d101c0600053",
-  "duration": 3.79,
   "take": 1,
+  "duration": 3.79,
   "audioSha": "17bec62dcc38"
  },
  {
@@ -2143,8 +2143,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.mercury.mp3",
   "hash": "896819faea02",
-  "duration": 2.82,
   "take": 1,
+  "duration": 2.82,
   "audioSha": "5bf861568a0c"
  },
  {
@@ -2155,8 +2155,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.venus.mp3",
   "hash": "03e161a2cb37",
-  "duration": 2.85,
   "take": 1,
+  "duration": 2.85,
   "audioSha": "b2e7fc8687ad"
  },
  {
@@ -2167,8 +2167,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.earth.mp3",
   "hash": "17d142f2545d",
-  "duration": 3.11,
   "take": 1,
+  "duration": 3.11,
   "audioSha": "c1d3520e817a"
  },
  {
@@ -2179,8 +2179,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.mars.mp3",
   "hash": "5562b0a85b30",
-  "duration": 2.82,
   "take": 1,
+  "duration": 2.82,
   "audioSha": "5adaf614772e"
  },
  {
@@ -2191,8 +2191,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.jupiter.mp3",
   "hash": "9ac7a47f94ee",
-  "duration": 2.87,
   "take": 1,
+  "duration": 2.87,
   "audioSha": "a9e302266b51"
  },
  {
@@ -2203,8 +2203,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.saturn.mp3",
   "hash": "4d4cb6375aa7",
-  "duration": 2.53,
   "take": 1,
+  "duration": 2.53,
   "audioSha": "e5bdc4fd9ac7"
  },
  {
@@ -2215,8 +2215,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.uranus.mp3",
   "hash": "0f71d513f37c",
-  "duration": 3.16,
   "take": 1,
+  "duration": 3.16,
   "audioSha": "e208df0e612c"
  },
  {
@@ -2227,8 +2227,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.find.correct.neptune.mp3",
   "hash": "a91bd8c4b8af",
-  "duration": 2.85,
   "take": 1,
+  "duration": 2.85,
   "audioSha": "c0afd78580a3"
  },
  {
@@ -2239,8 +2239,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.find.end.mp3",
   "hash": "4b8f9c759562",
-  "duration": 6.64,
   "take": 1,
+  "duration": 6.64,
   "audioSha": "904747baaa49"
  },
  {
@@ -2251,8 +2251,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.shadow.intro.mp3",
   "hash": "739ff897f502",
-  "duration": 6.9,
   "take": 1,
+  "duration": 6.9,
   "audioSha": "3f4950abd63f"
  },
  {
@@ -2263,8 +2263,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.shadow.question.mp3",
   "hash": "111de41055ad",
-  "duration": 5.36,
   "take": 1,
+  "duration": 5.36,
   "audioSha": "788e2084dc94"
  },
  {
@@ -2275,8 +2275,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.shadow.wrongTail.mp3",
   "hash": "3db650aa6a18",
-  "duration": 2.56,
   "take": 1,
+  "duration": 2.56,
   "audioSha": "f020dc66b8ad"
  },
  {
@@ -2287,8 +2287,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.shadow.hint.mp3",
   "hash": "4a550a4b757a",
-  "duration": 3.89,
   "take": 1,
+  "duration": 3.89,
   "audioSha": "d870f9bb9741"
  },
  {
@@ -2299,8 +2299,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.mercury.mp3",
   "hash": "2e11597645e4",
-  "duration": 3.27,
   "take": 1,
+  "duration": 3.27,
   "audioSha": "8b3d745080cb"
  },
  {
@@ -2311,8 +2311,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.venus.mp3",
   "hash": "831e996015ba",
-  "duration": 3.29,
   "take": 1,
+  "duration": 3.29,
   "audioSha": "5ef7ad7d21ff"
  },
  {
@@ -2323,8 +2323,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.earth.mp3",
   "hash": "3499095c4423",
-  "duration": 3.24,
   "take": 1,
+  "duration": 3.24,
   "audioSha": "96d798b5a6aa"
  },
  {
@@ -2335,8 +2335,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.mars.mp3",
   "hash": "702b830ddaa6",
-  "duration": 3.03,
   "take": 1,
+  "duration": 3.03,
   "audioSha": "a65d9173c4e6"
  },
  {
@@ -2347,8 +2347,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.jupiter.mp3",
   "hash": "6e2051f349f6",
-  "duration": 3,
   "take": 1,
+  "duration": 3,
   "audioSha": "500baaedb447"
  },
  {
@@ -2359,8 +2359,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.saturn.mp3",
   "hash": "dd1e0507ad27",
-  "duration": 3.06,
   "take": 1,
+  "duration": 3.06,
   "audioSha": "d34f0951979c"
  },
  {
@@ -2371,8 +2371,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.uranus.mp3",
   "hash": "4d61acb7c08f",
-  "duration": 3,
   "take": 1,
+  "duration": 3,
   "audioSha": "c68656e2c8b8"
  },
  {
@@ -2383,8 +2383,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.shadow.correct.neptune.mp3",
   "hash": "cbbf63b47831",
-  "duration": 3.58,
   "take": 1,
+  "duration": 3.58,
   "audioSha": "39c26f4f03d2"
  },
  {
@@ -2395,8 +2395,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.shadow.end.mp3",
   "hash": "5efa4e1a4e26",
-  "duration": 4.02,
   "take": 1,
+  "duration": 4.02,
   "audioSha": "b5c2c417e568"
  },
  {
@@ -2407,8 +2407,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.intro.mp3",
   "hash": "74625f2a42c0",
-  "duration": 7.55,
   "take": 1,
+  "duration": 7.55,
   "audioSha": "329dbe5a68cf"
  },
  {
@@ -2419,8 +2419,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.wrongTail.mp3",
   "hash": "b6753129348a",
-  "duration": 3.16,
   "take": 1,
+  "duration": 3.16,
   "audioSha": "6f0dbd5a952e"
  },
  {
@@ -2431,8 +2431,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.hint.mp3",
   "hash": "79be586ec42c",
-  "duration": 3.53,
   "take": 1,
+  "duration": 3.53,
   "audioSha": "c98882ebd3b9"
  },
  {
@@ -2443,8 +2443,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.mercury.mp3",
   "hash": "1a3a2310c06a",
-  "duration": 5.17,
   "take": 1,
+  "duration": 5.17,
   "audioSha": "3b4776dee69c"
  },
  {
@@ -2455,8 +2455,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.venus.mp3",
   "hash": "5151790e3aa9",
-  "duration": 4.99,
   "take": 1,
+  "duration": 4.99,
   "audioSha": "ebfe1e141a36"
  },
  {
@@ -2467,8 +2467,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.earth.mp3",
   "hash": "2e6f2c5b3911",
-  "duration": 4.83,
   "take": 1,
+  "duration": 4.83,
   "audioSha": "db997cb334d6"
  },
  {
@@ -2479,8 +2479,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.mars.mp3",
   "hash": "2431295526bd",
-  "duration": 4.96,
   "take": 1,
+  "duration": 4.96,
   "audioSha": "f6c712dfe41d"
  },
  {
@@ -2491,8 +2491,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.jupiter.mp3",
   "hash": "3c9788cc559a",
-  "duration": 5.07,
   "take": 1,
+  "duration": 5.07,
   "audioSha": "bbc877ad7d2f"
  },
  {
@@ -2503,8 +2503,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.saturn.mp3",
   "hash": "5a64074e94d9",
-  "duration": 4.86,
   "take": 1,
+  "duration": 4.86,
   "audioSha": "d8f68aa63203"
  },
  {
@@ -2515,8 +2515,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.uranus.mp3",
   "hash": "b1566a289ca2",
-  "duration": 4.75,
   "take": 1,
+  "duration": 4.75,
   "audioSha": "f9241ecaadc6"
  },
  {
@@ -2527,8 +2527,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.size.correct.neptune.mp3",
   "hash": "de85e1939f7c",
-  "duration": 6.37,
   "take": 1,
+  "duration": 6.37,
   "audioSha": "7e85cc40ab55"
  },
  {
@@ -2539,8 +2539,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.end.mp3",
   "hash": "a011fe53dfb6",
-  "duration": 4.81,
   "take": 1,
+  "duration": 4.81,
   "audioSha": "c6ae5eb7c5d0"
  },
  {
@@ -2551,8 +2551,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.intro.mp3",
   "hash": "2cb0ed633e93",
-  "duration": 8.8,
   "take": 1,
+  "duration": 8.8,
   "audioSha": "c92a5d0d0cda"
  },
  {
@@ -2563,8 +2563,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.mercury.mp3",
   "hash": "9b3328077fa0",
-  "duration": 3.24,
   "take": 1,
+  "duration": 3.24,
   "audioSha": "9b8b41ff498d"
  },
  {
@@ -2575,8 +2575,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.venus.mp3",
   "hash": "7929a91a207b",
-  "duration": 3.11,
   "take": 1,
+  "duration": 3.11,
   "audioSha": "b77d0020710f"
  },
  {
@@ -2587,8 +2587,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.earth.mp3",
   "hash": "3a58851fe692",
-  "duration": 2.95,
   "take": 1,
+  "duration": 2.95,
   "audioSha": "f46bfcd0797e"
  },
  {
@@ -2599,8 +2599,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.mars.mp3",
   "hash": "f3401446c81d",
-  "duration": 3.24,
   "take": 1,
+  "duration": 3.24,
   "audioSha": "55b7831a5ded"
  },
  {
@@ -2611,8 +2611,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.jupiter.mp3",
   "hash": "26b4ab207a3e",
-  "duration": 3.13,
   "take": 1,
+  "duration": 3.13,
   "audioSha": "9116ac4fe2cd"
  },
  {
@@ -2623,8 +2623,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.saturn.mp3",
   "hash": "9d936366e5e1",
-  "duration": 4.05,
   "take": 1,
+  "duration": 4.05,
   "audioSha": "7a21ccbde33d"
  },
  {
@@ -2635,8 +2635,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.uranus.mp3",
   "hash": "a9aa22d33517",
-  "duration": 3.84,
   "take": 1,
+  "duration": 3.84,
   "audioSha": "7d2f204dab19"
  },
  {
@@ -2647,8 +2647,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.placed.neptune.mp3",
   "hash": "72d7509d6027",
-  "duration": 3.71,
   "take": 1,
+  "duration": 3.71,
   "audioSha": "eff537cdbebd"
  },
  {
@@ -2659,8 +2659,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.mercury.mp3",
   "hash": "a84aaa5b8ecb",
-  "duration": 5.09,
   "take": 1,
+  "duration": 5.09,
   "audioSha": "908fb6541e27"
  },
  {
@@ -2671,8 +2671,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.venus.mp3",
   "hash": "b456f0777071",
-  "duration": 4.88,
   "take": 1,
+  "duration": 4.88,
   "audioSha": "8140b6b1ecb7"
  },
  {
@@ -2683,8 +2683,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.earth.mp3",
   "hash": "89817f6ee438",
-  "duration": 4.68,
   "take": 1,
+  "duration": 4.68,
   "audioSha": "c41b2e394c7b"
  },
  {
@@ -2695,8 +2695,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.mars.mp3",
   "hash": "4b88fdd1e675",
-  "duration": 4.86,
   "take": 1,
+  "duration": 4.86,
   "audioSha": "957d80466c4a"
  },
  {
@@ -2707,8 +2707,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.jupiter.mp3",
   "hash": "83330799293b",
-  "duration": 5.09,
   "take": 1,
+  "duration": 5.09,
   "audioSha": "79f64c8d4822"
  },
  {
@@ -2719,8 +2719,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.saturn.mp3",
   "hash": "4a36f9b7b367",
-  "duration": 4.96,
   "take": 1,
+  "duration": 4.96,
   "audioSha": "24c2b6997abc"
  },
  {
@@ -2731,8 +2731,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.uranus.mp3",
   "hash": "50ebafe34758",
-  "duration": 5.56,
   "take": 1,
+  "duration": 5.56,
   "audioSha": "9700cf870025"
  },
  {
@@ -2743,8 +2743,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.wrong.neptune.mp3",
   "hash": "602b8b89a561",
-  "duration": 5.38,
   "take": 1,
+  "duration": 5.38,
   "audioSha": "fad796cea623"
  },
  {
@@ -2755,8 +2755,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.hint.mp3",
   "hash": "073498559d72",
-  "duration": 3.19,
   "take": 1,
+  "duration": 3.19,
   "audioSha": "231cb52cb572"
  },
  {
@@ -2767,8 +2767,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.order.pick.mp3",
   "hash": "aeff6f5b9428",
-  "duration": 3.89,
   "take": 1,
+  "duration": 3.89,
   "audioSha": "a416f6597265"
  },
  {
@@ -2779,8 +2779,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.order.done.mp3",
   "hash": "60ebf8ce33c1",
-  "duration": 4.39,
   "take": 1,
+  "duration": 4.39,
   "audioSha": "2a0ed4e4ba1a"
  },
  {
@@ -2791,8 +2791,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.dayNight.intro.mp3",
   "hash": "da67096e976e",
-  "duration": 9.87,
   "take": 1,
+  "duration": 9.87,
   "audioSha": "e88c5fcf4e4c"
  },
  {
@@ -2803,8 +2803,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.dayNight.day.mp3",
   "hash": "a2994d94780a",
-  "duration": 8.25,
   "take": 1,
+  "duration": 8.25,
   "audioSha": "ea69e2edd3f7"
  },
  {
@@ -2815,8 +2815,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.dayNight.night.mp3",
   "hash": "c049d0876c8b",
-  "duration": 8.12,
   "take": 1,
+  "duration": 8.12,
   "audioSha": "4578dd23fac6"
  },
  {
@@ -2827,8 +2827,8 @@
   "emotion": "explaining",
   "file": "audio/en-US/narrator/games/games.dayNight.explain.mp3",
   "hash": "3550176a6aba",
-  "duration": 7.34,
   "take": 1,
+  "duration": 7.34,
   "audioSha": "7ea1a7a65ff5"
  },
  {
@@ -2839,8 +2839,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.explorer.intro.mp3",
   "hash": "7c329bbe4525",
-  "duration": 8.54,
   "take": 1,
+  "duration": 8.54,
   "audioSha": "9451e6073633"
  },
  {
@@ -2851,8 +2851,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.explorer.sun.mp3",
   "hash": "9c9d2153f277",
-  "duration": 5.02,
   "take": 1,
+  "duration": 5.02,
   "audioSha": "96942cbdb7dc"
  },
  {
@@ -2863,8 +2863,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.explorer.allStars.mp3",
   "hash": "79d25729c43e",
-  "duration": 4.21,
   "take": 1,
+  "duration": 4.21,
   "audioSha": "23548645441d"
  },
  {
@@ -2875,8 +2875,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/games/games.explorer.allPlanets.mp3",
   "hash": "d514db788478",
-  "duration": 5.02,
   "take": 1,
+  "duration": 5.02,
   "audioSha": "c1b26160273d"
  },
  {
@@ -2887,8 +2887,8 @@
   "emotion": "surprised",
   "file": "audio/en-US/zizo/reactions/reactions.sun.mp3",
   "hash": "09f20a30f540",
-  "duration": 4.05,
   "take": 1,
+  "duration": 4.05,
   "audioSha": "7c865fc66ac3"
  },
  {
@@ -2899,8 +2899,8 @@
   "emotion": "surprised",
   "file": "audio/en-US/zizo/reactions/reactions.saturn.mp3",
   "hash": "199b1703a6df",
-  "duration": 3.16,
   "take": 1,
+  "duration": 3.16,
   "audioSha": "f1bb548cef96"
  },
  {
@@ -2911,8 +2911,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/reactions/reactions.correct.mp3",
   "hash": "a1e470716944",
-  "duration": 4.08,
   "take": 1,
+  "duration": 4.08,
   "audioSha": "aac0343f724f"
  },
  {
@@ -2923,8 +2923,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/reactions/reactions.journey.mp3",
   "hash": "64bcc5787928",
-  "duration": 6.27,
   "take": 1,
+  "duration": 6.27,
   "audioSha": "2cf7d1a29acb"
  },
  {
@@ -2935,8 +2935,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/reactions/reactions.moonFlag.mp3",
   "hash": "42a7bfbbcfe7",
-  "duration": 4.1,
   "take": 1,
+  "duration": 4.1,
   "audioSha": "fa7f6c589fc0"
  },
  {
@@ -2947,8 +2947,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/reactions/reactions.rover.mp3",
   "hash": "1fbcb0cc6e64",
-  "duration": 3.55,
   "take": 1,
+  "duration": 3.55,
   "audioSha": "50bfe5dde175"
  },
  {
@@ -2959,8 +2959,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/reactions/reactions.mission.mp3",
   "hash": "fd408da13b9c",
-  "duration": 2.77,
   "take": 1,
+  "duration": 2.77,
   "audioSha": "cfad37e96bf8"
  },
  {
@@ -2971,8 +2971,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/reactions/reactions.alien.mp3",
   "hash": "43556aeb05e7",
-  "duration": 4.02,
   "take": 1,
+  "duration": 4.02,
   "audioSha": "e0a689bd5deb"
  },
  {
@@ -2983,8 +2983,8 @@
   "emotion": "laughing",
   "file": "audio/en-US/zizo/reactions/reactions.bigHelmet.mp3",
   "hash": "92034ca6638e",
-  "duration": 3.21,
   "take": 1,
+  "duration": 3.21,
   "audioSha": "7ad23746731d"
  },
  {
@@ -2995,8 +2995,8 @@
   "emotion": "silly",
   "file": "audio/en-US/zizo/reactions/reactions.upsideDown.mp3",
   "hash": "f339f4a649da",
-  "duration": 6.97,
   "take": 1,
+  "duration": 6.97,
   "audioSha": "42729e455fa7"
  },
  {
@@ -3007,8 +3007,8 @@
   "emotion": "celebrating",
   "file": "audio/en-US/zizo/reactions/reactions.sticker.mp3",
   "hash": "2a973a1bd784",
-  "duration": 2.48,
   "take": 1,
+  "duration": 2.48,
   "audioSha": "3cbbca058ed5"
  },
  {
@@ -3019,8 +3019,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/rewards/map.intro.mp3",
   "hash": "d0eb24583cd4",
-  "duration": 7.42,
   "take": 1,
+  "duration": 7.42,
   "audioSha": "c6db4aa102b4"
  },
  {
@@ -3031,8 +3031,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/rewards/map.allVisited.mp3",
   "hash": "46c7c37eaacf",
-  "duration": 6.69,
   "take": 1,
+  "duration": 6.69,
   "audioSha": "21e7dc77bde4"
  },
  {
@@ -3043,8 +3043,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/rewards/map.badge.mp3",
   "hash": "f2daac9d97a7",
-  "duration": 2.53,
   "take": 1,
+  "duration": 2.53,
   "audioSha": "0ee73b667339"
  },
  {
@@ -3055,8 +3055,8 @@
   "emotion": "proud",
   "file": "audio/en-US/narrator/rewards/map.badgePluto.mp3",
   "hash": "98f17874246e",
-  "duration": 3.45,
   "take": 1,
+  "duration": 3.45,
   "audioSha": "96ecbd6332e0"
  },
  {
@@ -3067,8 +3067,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.start.0.mp3",
   "hash": "90c30bee4b4f",
-  "duration": 8.18,
   "take": 1,
+  "duration": 8.18,
   "audioSha": "5357f22b1179"
  },
  {
@@ -3079,8 +3079,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.start.1.mp3",
   "hash": "5a0c3cafab1f",
-  "duration": 10.42,
   "take": 1,
+  "duration": 10.42,
   "audioSha": "19959402a024"
  },
  {
@@ -3091,8 +3091,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/stories/story.start.2.mp3",
   "hash": "d968b57cd085",
-  "duration": 3.74,
   "take": 1,
+  "duration": 3.74,
   "audioSha": "ba4cb6e5287f"
  },
  {
@@ -3103,8 +3103,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.start.3.mp3",
   "hash": "9d9eddfdac86",
-  "duration": 2.77,
   "take": 1,
+  "duration": 2.77,
   "audioSha": "3e3ea87dcfd5"
  },
  {
@@ -3115,8 +3115,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.start.3.done.mp3",
   "hash": "5f16da280211",
-  "duration": 6.69,
   "take": 1,
+  "duration": 6.69,
   "audioSha": "1ed4196be862"
  },
  {
@@ -3127,8 +3127,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.sun.0.mp3",
   "hash": "0d4a1126ebff",
-  "duration": 7.63,
   "take": 1,
+  "duration": 7.63,
   "audioSha": "c58b5d6d88a9"
  },
  {
@@ -3139,8 +3139,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/stories/story.sun.1.mp3",
   "hash": "f569d74acafa",
-  "duration": 4.02,
   "take": 1,
+  "duration": 4.02,
   "audioSha": "badd7b104fe9"
  },
  {
@@ -3151,8 +3151,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.sun.2.mp3",
   "hash": "d8b8994734cd",
-  "duration": 5.88,
   "take": 1,
+  "duration": 5.88,
   "audioSha": "3eb045661e2d"
  },
  {
@@ -3163,8 +3163,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.sun.3.mp3",
   "hash": "188fc805d971",
-  "duration": 5.33,
   "take": 1,
+  "duration": 5.33,
   "audioSha": "82c8903a4b1d"
  },
  {
@@ -3175,8 +3175,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.sun.3.reply0.mp3",
   "hash": "6302c2556092",
-  "duration": 4.73,
   "take": 1,
+  "duration": 4.73,
   "audioSha": "cf31e173eeb8"
  },
  {
@@ -3187,8 +3187,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.sun.3.reply1.mp3",
   "hash": "c2c5c9548665",
-  "duration": 5.09,
   "take": 1,
+  "duration": 5.09,
   "audioSha": "adefd7ad39e9"
  },
  {
@@ -3199,8 +3199,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mercury.0.mp3",
   "hash": "44bc12255433",
-  "duration": 9.53,
   "take": 1,
+  "duration": 9.53,
   "audioSha": "b865f25f78d0"
  },
  {
@@ -3211,8 +3211,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mercury.1.mp3",
   "hash": "865c422d3783",
-  "duration": 7.81,
   "take": 1,
+  "duration": 7.81,
   "audioSha": "7b99ffea87c0"
  },
  {
@@ -3223,8 +3223,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mercury.2.mp3",
   "hash": "6c4e03c34c16",
-  "duration": 2.72,
   "take": 1,
+  "duration": 2.72,
   "audioSha": "3a8f1190b777"
  },
  {
@@ -3235,8 +3235,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.mercury.2.done.mp3",
   "hash": "35f21966312f",
-  "duration": 7.86,
   "take": 1,
+  "duration": 7.86,
   "audioSha": "2ea9224bbf4b"
  },
  {
@@ -3247,8 +3247,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.venus.0.mp3",
   "hash": "dcc27ad99ea1",
-  "duration": 9.43,
   "take": 1,
+  "duration": 9.43,
   "audioSha": "c547322ab05c"
  },
  {
@@ -3259,8 +3259,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/stories/story.venus.1.mp3",
   "hash": "b0d8e0062510",
-  "duration": 3.92,
   "take": 1,
+  "duration": 3.92,
   "audioSha": "4d1fa70abdba"
  },
  {
@@ -3271,8 +3271,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.venus.2.mp3",
   "hash": "ae64becb0270",
-  "duration": 9.59,
   "take": 1,
+  "duration": 9.59,
   "audioSha": "afba6d2acaa4"
  },
  {
@@ -3283,8 +3283,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.venus.2.reply0.mp3",
   "hash": "11a283458a1f",
-  "duration": 6.79,
   "take": 1,
+  "duration": 6.79,
   "audioSha": "66625b17b911"
  },
  {
@@ -3295,8 +3295,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.venus.2.reply1.mp3",
   "hash": "b5c2f7026388",
-  "duration": 7,
   "take": 1,
+  "duration": 7,
   "audioSha": "cafcad0a6ab5"
  },
  {
@@ -3307,8 +3307,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.earth.0.mp3",
   "hash": "f64f31f3d2ab",
-  "duration": 9.06,
   "take": 1,
+  "duration": 9.06,
   "audioSha": "3e2ed7506629"
  },
  {
@@ -3319,8 +3319,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.earth.1.mp3",
   "hash": "64a60fa2cbc6",
-  "duration": 5.59,
   "take": 1,
+  "duration": 5.59,
   "audioSha": "92b1c76a913d"
  },
  {
@@ -3331,8 +3331,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.earth.1.done.mp3",
   "hash": "cd480d4b91e1",
-  "duration": 8.41,
   "take": 1,
+  "duration": 8.41,
   "audioSha": "04311284d032"
  },
  {
@@ -3343,8 +3343,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.earth.2.mp3",
   "hash": "d5de464f6021",
-  "duration": 8.67,
   "take": 1,
+  "duration": 8.67,
   "audioSha": "29b22ddc7094"
  },
  {
@@ -3355,8 +3355,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mars.0.mp3",
   "hash": "77e17f7f853e",
-  "duration": 5.67,
   "take": 1,
+  "duration": 5.67,
   "audioSha": "b365429d0035"
  },
  {
@@ -3367,8 +3367,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mars.1.mp3",
   "hash": "d715f1b758fa",
-  "duration": 7.39,
   "take": 1,
+  "duration": 7.39,
   "audioSha": "90df2dc98a5c"
  },
  {
@@ -3379,8 +3379,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mars.2.mp3",
   "hash": "9fe72c99b0c7",
-  "duration": 7.71,
   "take": 1,
+  "duration": 7.71,
   "audioSha": "cf18aeb2de09"
  },
  {
@@ -3391,8 +3391,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.mars.3.mp3",
   "hash": "d3f8ddae589b",
-  "duration": 5.02,
   "take": 1,
+  "duration": 5.02,
   "audioSha": "450bfb1c01af"
  },
  {
@@ -3403,8 +3403,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.mars.3.done.mp3",
   "hash": "9bcebdf5009a",
-  "duration": 8.05,
   "take": 1,
+  "duration": 8.05,
   "audioSha": "edcd7b8e8e91"
  },
  {
@@ -3415,8 +3415,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.jupiter.0.mp3",
   "hash": "84f734ba5fd5",
-  "duration": 10.81,
   "take": 1,
+  "duration": 10.81,
   "audioSha": "b1c95155d36a"
  },
  {
@@ -3427,8 +3427,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/stories/story.jupiter.1.mp3",
   "hash": "0460996a3146",
-  "duration": 4.62,
   "take": 1,
+  "duration": 4.62,
   "audioSha": "5e2204436f4c"
  },
  {
@@ -3439,8 +3439,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.jupiter.2.mp3",
   "hash": "50a717aa1f67",
-  "duration": 3.24,
   "take": 1,
+  "duration": 3.24,
   "audioSha": "1caa498700df"
  },
  {
@@ -3451,8 +3451,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.jupiter.2.done.mp3",
   "hash": "15654b170c18",
-  "duration": 7.73,
   "take": 1,
+  "duration": 7.73,
   "audioSha": "d2d4deff26bc"
  },
  {
@@ -3463,8 +3463,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.saturn.0.mp3",
   "hash": "f3fdeb821b7b",
-  "duration": 5.36,
   "take": 1,
+  "duration": 5.36,
   "audioSha": "a6064706e89f"
  },
  {
@@ -3475,8 +3475,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.saturn.1.mp3",
   "hash": "fae046f2c376",
-  "duration": 7.24,
   "take": 1,
+  "duration": 7.24,
   "audioSha": "14bcf427aeee"
  },
  {
@@ -3487,8 +3487,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.saturn.2.mp3",
   "hash": "60d80c620f69",
-  "duration": 5.15,
   "take": 1,
+  "duration": 5.15,
   "audioSha": "1c63e164e02e"
  },
  {
@@ -3499,8 +3499,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.saturn.2.reply0.mp3",
   "hash": "07ca57f9307f",
-  "duration": 5.96,
   "take": 1,
+  "duration": 5.96,
   "audioSha": "0ecd3b61ab3e"
  },
  {
@@ -3511,8 +3511,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.saturn.2.reply1.mp3",
   "hash": "f2f4a4ff9110",
-  "duration": 5.56,
   "take": 1,
+  "duration": 5.56,
   "audioSha": "715c76355950"
  },
  {
@@ -3523,8 +3523,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.uranus.0.mp3",
   "hash": "836b328bcec2",
-  "duration": 7.63,
   "take": 1,
+  "duration": 7.63,
   "audioSha": "6b03fcd77c5f"
  },
  {
@@ -3535,8 +3535,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.uranus.1.mp3",
   "hash": "d7d3aae6995e",
-  "duration": 4.94,
   "take": 1,
+  "duration": 4.94,
   "audioSha": "d45cc166e2ca"
  },
  {
@@ -3547,8 +3547,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.uranus.2.mp3",
   "hash": "3c15336eb317",
-  "duration": 5.33,
   "take": 1,
+  "duration": 5.33,
   "audioSha": "fb5470d7892a"
  },
  {
@@ -3559,8 +3559,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.uranus.2.done.mp3",
   "hash": "656b1c4db43d",
-  "duration": 5.2,
   "take": 1,
+  "duration": 5.2,
   "audioSha": "0eb8d9ad5397"
  },
  {
@@ -3571,8 +3571,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.neptune.0.mp3",
   "hash": "40ab460ef951",
-  "duration": 7.13,
   "take": 1,
+  "duration": 7.13,
   "audioSha": "1ddd6785ec69"
  },
  {
@@ -3583,8 +3583,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.neptune.1.mp3",
   "hash": "29de3a2eafca",
-  "duration": 7.5,
   "take": 1,
+  "duration": 7.5,
   "audioSha": "6e1df2a10e4e"
  },
  {
@@ -3595,8 +3595,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.neptune.2.mp3",
   "hash": "3e8428e0ae8c",
-  "duration": 3.53,
   "take": 1,
+  "duration": 3.53,
   "audioSha": "b09128d5effa"
  },
  {
@@ -3607,8 +3607,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.neptune.2.done.mp3",
   "hash": "9da6eb0697b3",
-  "duration": 5.75,
   "take": 1,
+  "duration": 5.75,
   "audioSha": "336a891e5ebe"
  },
  {
@@ -3619,8 +3619,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.home.0.mp3",
   "hash": "97ed1f39219b",
-  "duration": 5.12,
   "take": 1,
+  "duration": 5.12,
   "audioSha": "a2a15c521c0f"
  },
  {
@@ -3631,8 +3631,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.home.1.mp3",
   "hash": "007d39e3d9be",
-  "duration": 5.77,
   "take": 1,
+  "duration": 5.77,
   "audioSha": "f6365c865dc6"
  },
  {
@@ -3643,9 +3643,9 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/stories/story.home.1.done.mp3",
   "hash": "b112b628c137",
-  "duration": 4.36,
-  "take": 1,
-  "audioSha": "cf65f81cd9c2"
+  "take": 2,
+  "duration": 6.11,
+  "audioSha": "353c335b6702"
  },
  {
   "id": "story.home.2",
@@ -3655,8 +3655,8 @@
   "emotion": "playful",
   "file": "audio/en-US/zizo/stories/story.home.2.mp3",
   "hash": "d2cbb452ae34",
-  "duration": 4.34,
   "take": 1,
+  "duration": 4.34,
   "audioSha": "1d409ef26a73"
  },
  {
@@ -3667,8 +3667,8 @@
   "emotion": "storytelling",
   "file": "audio/en-US/narrator/stories/story.home.3.mp3",
   "hash": "1f30ead76411",
-  "duration": 6.95,
   "take": 1,
+  "duration": 6.95,
   "audioSha": "0969a6b3153e"
  },
  {
@@ -3679,8 +3679,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.sun.mp3",
   "hash": "48e8139a9153",
-  "duration": 1.46,
   "take": 1,
+  "duration": 1.46,
   "audioSha": "3a9351452294"
  },
  {
@@ -3691,8 +3691,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.mercury.mp3",
   "hash": "8e3674ccceb8",
-  "duration": 2.06,
   "take": 1,
+  "duration": 2.06,
   "audioSha": "d5d3452c44a2"
  },
  {
@@ -3703,8 +3703,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.venus.mp3",
   "hash": "453ff56c21fb",
-  "duration": 1.93,
   "take": 1,
+  "duration": 1.93,
   "audioSha": "7e83850ee389"
  },
  {
@@ -3715,8 +3715,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.earth.mp3",
   "hash": "f3908013f007",
-  "duration": 1.85,
   "take": 1,
+  "duration": 1.85,
   "audioSha": "05be728ed14e"
  },
  {
@@ -3727,8 +3727,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.moon.mp3",
   "hash": "60c7feab5f14",
-  "duration": 2.09,
   "take": 1,
+  "duration": 2.09,
   "audioSha": "9b75b7208432"
  },
  {
@@ -3739,8 +3739,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.mars.mp3",
   "hash": "354ae76f54d1",
-  "duration": 2.04,
   "take": 1,
+  "duration": 2.04,
   "audioSha": "ea270775873b"
  },
  {
@@ -3751,8 +3751,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.jupiter.mp3",
   "hash": "7791f60150a9",
-  "duration": 2.06,
   "take": 1,
+  "duration": 2.06,
   "audioSha": "f7ac6cec5449"
  },
  {
@@ -3763,8 +3763,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.saturn.mp3",
   "hash": "4cd2f86424f6",
-  "duration": 2.12,
   "take": 1,
+  "duration": 2.12,
   "audioSha": "e17f1a0092c3"
  },
  {
@@ -3775,8 +3775,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.uranus.mp3",
   "hash": "dffce655c5f0",
-  "duration": 2.43,
   "take": 1,
+  "duration": 2.43,
   "audioSha": "dca598fb50a4"
  },
  {
@@ -3787,8 +3787,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.neptune.mp3",
   "hash": "99d98928485e",
-  "duration": 1.59,
   "take": 1,
+  "duration": 1.59,
   "audioSha": "d7ab1e39558a"
  },
  {
@@ -3799,8 +3799,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.thisIs.pluto.mp3",
   "hash": "ac194876a982",
-  "duration": 1.49,
   "take": 1,
+  "duration": 1.49,
   "audioSha": "9cfc6d71f023"
  },
  {
@@ -3811,8 +3811,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.sun.mp3",
   "hash": "80607e9b3404",
-  "duration": 1.18,
   "take": 1,
+  "duration": 1.18,
   "audioSha": "485ba6f3d92b"
  },
  {
@@ -3823,8 +3823,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.mercury.mp3",
   "hash": "60ad2899683e",
-  "duration": 1.28,
   "take": 1,
+  "duration": 1.28,
   "audioSha": "8bb421a9f003"
  },
  {
@@ -3835,8 +3835,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.venus.mp3",
   "hash": "08b2a6668eec",
-  "duration": 1.18,
   "take": 1,
+  "duration": 1.18,
   "audioSha": "f56ad9e2a331"
  },
  {
@@ -3847,8 +3847,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.earth.mp3",
   "hash": "35e7227895d6",
-  "duration": 0.84,
   "take": 1,
+  "duration": 0.84,
   "audioSha": "52dae7540118"
  },
  {
@@ -3859,8 +3859,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.moon.mp3",
   "hash": "cbe9a40a140c",
-  "duration": 1.1,
   "take": 1,
+  "duration": 1.1,
   "audioSha": "8df6ebdbaae0"
  },
  {
@@ -3871,8 +3871,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.mars.mp3",
   "hash": "0e287ea6ba61",
-  "duration": 1.07,
   "take": 1,
+  "duration": 1.07,
   "audioSha": "495a695ad969"
  },
  {
@@ -3883,8 +3883,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.jupiter.mp3",
   "hash": "cfc47335afb5",
-  "duration": 1.33,
   "take": 1,
+  "duration": 1.33,
   "audioSha": "55658e21b78b"
  },
  {
@@ -3895,8 +3895,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.saturn.mp3",
   "hash": "b3031192b86e",
-  "duration": 1.41,
   "take": 1,
+  "duration": 1.41,
   "audioSha": "a5b7b0b01e10"
  },
  {
@@ -3907,8 +3907,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.uranus.mp3",
   "hash": "8cd1c1475f9b",
-  "duration": 1.44,
   "take": 1,
+  "duration": 1.44,
   "audioSha": "da7bc5038438"
  },
  {
@@ -3919,8 +3919,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.neptune.mp3",
   "hash": "6d50488034ce",
-  "duration": 1.36,
   "take": 1,
+  "duration": 1.36,
   "audioSha": "b7d188be42ed"
  },
  {
@@ -3931,8 +3931,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/common/common.names.pluto.mp3",
   "hash": "371430c7dfce",
-  "duration": 1.25,
   "take": 1,
+  "duration": 1.25,
   "audioSha": "868a31107b82"
  },
  {
@@ -3943,8 +3943,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mercury.venus.mp3",
   "hash": "7af6aefebfb1",
-  "duration": 2.46,
   "take": 1,
+  "duration": 2.46,
   "audioSha": "db070b293b8d"
  },
  {
@@ -3955,9 +3955,9 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mercury.earth.mp3",
   "hash": "76ac5bb6e4fa",
-  "duration": 3.87,
-  "take": 1,
-  "audioSha": "67457fa0a8dd"
+  "take": 2,
+  "duration": 4.94,
+  "audioSha": "a5163707006c"
  },
  {
   "id": "games.size.question.mercury.jupiter",
@@ -3967,9 +3967,9 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mercury.jupiter.mp3",
   "hash": "a3405588a343",
-  "duration": 5.43,
-  "take": 1,
-  "audioSha": "0238b9b48e26"
+  "take": 2,
+  "duration": 4.1,
+  "audioSha": "a8ffb79925a5"
  },
  {
   "id": "games.size.question.mercury.saturn",
@@ -3979,8 +3979,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mercury.saturn.mp3",
   "hash": "ce6790853e03",
-  "duration": 4.6,
   "take": 1,
+  "duration": 4.6,
   "audioSha": "e4d98803e53c"
  },
  {
@@ -3991,8 +3991,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mercury.uranus.mp3",
   "hash": "c8af64fef94f",
-  "duration": 4.62,
   "take": 1,
+  "duration": 4.62,
   "audioSha": "58862b826fdf"
  },
  {
@@ -4003,8 +4003,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mercury.neptune.mp3",
   "hash": "1ab172f29c35",
-  "duration": 4.41,
   "take": 1,
+  "duration": 4.41,
   "audioSha": "c51ae420c4dd"
  },
  {
@@ -4015,8 +4015,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.venus.mercury.mp3",
   "hash": "e215207b6a54",
-  "duration": 4.49,
   "take": 1,
+  "duration": 4.49,
   "audioSha": "d50564bd88d5"
  },
  {
@@ -4027,8 +4027,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.venus.mars.mp3",
   "hash": "87e2d485b1d3",
-  "duration": 4.55,
   "take": 1,
+  "duration": 4.55,
   "audioSha": "ef94db0ed90e"
  },
  {
@@ -4039,8 +4039,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.venus.jupiter.mp3",
   "hash": "84bfb9cd634f",
-  "duration": 4.65,
   "take": 1,
+  "duration": 4.65,
   "audioSha": "ceff81acf648"
  },
  {
@@ -4051,8 +4051,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.venus.saturn.mp3",
   "hash": "7f7b894de549",
-  "duration": 4.62,
   "take": 1,
+  "duration": 4.62,
   "audioSha": "749b66870f7a"
  },
  {
@@ -4063,8 +4063,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.venus.uranus.mp3",
   "hash": "e1425a753ce1",
-  "duration": 4.86,
   "take": 1,
+  "duration": 4.86,
   "audioSha": "3538e0767390"
  },
  {
@@ -4075,8 +4075,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.venus.neptune.mp3",
   "hash": "d3071a3062ee",
-  "duration": 3.76,
   "take": 1,
+  "duration": 3.76,
   "audioSha": "05b496736890"
  },
  {
@@ -4087,8 +4087,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.earth.mercury.mp3",
   "hash": "c73d86245892",
-  "duration": 3.53,
   "take": 1,
+  "duration": 3.53,
   "audioSha": "6ae5f8ec9110"
  },
  {
@@ -4099,8 +4099,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.earth.mars.mp3",
   "hash": "2ba37c2e9413",
-  "duration": 3.6,
   "take": 1,
+  "duration": 3.6,
   "audioSha": "91c4435d9ff5"
  },
  {
@@ -4111,8 +4111,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.earth.jupiter.mp3",
   "hash": "072b18c3c90e",
-  "duration": 3.63,
   "take": 1,
+  "duration": 3.63,
   "audioSha": "c6a92dfe6a07"
  },
  {
@@ -4123,8 +4123,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.earth.saturn.mp3",
   "hash": "32b510f425bb",
-  "duration": 3.63,
   "take": 1,
+  "duration": 3.63,
   "audioSha": "e4466468fac0"
  },
  {
@@ -4135,8 +4135,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.earth.uranus.mp3",
   "hash": "36110ff837a4",
-  "duration": 3.79,
   "take": 1,
+  "duration": 3.79,
   "audioSha": "98f70669b1ac"
  },
  {
@@ -4147,8 +4147,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.earth.neptune.mp3",
   "hash": "5337a6e80c09",
-  "duration": 3.68,
   "take": 1,
+  "duration": 3.68,
   "audioSha": "6e2dd8712f64"
  },
  {
@@ -4159,8 +4159,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mars.venus.mp3",
   "hash": "ef2c9ea4d43c",
-  "duration": 3.87,
   "take": 1,
+  "duration": 3.87,
   "audioSha": "1ddbab0205c3"
  },
  {
@@ -4171,8 +4171,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mars.earth.mp3",
   "hash": "e85c927feaa7",
-  "duration": 4.34,
   "take": 1,
+  "duration": 4.34,
   "audioSha": "f6bdab1bc7fd"
  },
  {
@@ -4183,8 +4183,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mars.jupiter.mp3",
   "hash": "62346fd4a6a4",
-  "duration": 4.57,
   "take": 1,
+  "duration": 4.57,
   "audioSha": "2f18e9a304f3"
  },
  {
@@ -4195,8 +4195,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mars.saturn.mp3",
   "hash": "8ebf9ffb6bdb",
-  "duration": 4.6,
   "take": 1,
+  "duration": 4.6,
   "audioSha": "50c5b01b7088"
  },
  {
@@ -4207,8 +4207,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mars.uranus.mp3",
   "hash": "d88518f8fdce",
-  "duration": 4.7,
   "take": 1,
+  "duration": 4.7,
   "audioSha": "fe790c2ccb4c"
  },
  {
@@ -4219,8 +4219,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.mars.neptune.mp3",
   "hash": "972ea021c2b2",
-  "duration": 4.68,
   "take": 1,
+  "duration": 4.68,
   "audioSha": "74d8f5e49591"
  },
  {
@@ -4231,8 +4231,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.jupiter.mercury.mp3",
   "hash": "41a3c1c30a73",
-  "duration": 4.47,
   "take": 1,
+  "duration": 4.47,
   "audioSha": "6f5088d623ea"
  },
  {
@@ -4243,8 +4243,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.jupiter.venus.mp3",
   "hash": "7abcea3920d9",
-  "duration": 4.47,
   "take": 1,
+  "duration": 4.47,
   "audioSha": "8e49823610bc"
  },
  {
@@ -4255,8 +4255,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.jupiter.earth.mp3",
   "hash": "79c51cbe448d",
-  "duration": 4.36,
   "take": 1,
+  "duration": 4.36,
   "audioSha": "6bcd23e2a97a"
  },
  {
@@ -4267,8 +4267,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.jupiter.mars.mp3",
   "hash": "54f6512c8adc",
-  "duration": 4.49,
   "take": 1,
+  "duration": 4.49,
   "audioSha": "a5ed724f878e"
  },
  {
@@ -4279,8 +4279,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.jupiter.uranus.mp3",
   "hash": "6ceaa08ef109",
-  "duration": 5.09,
   "take": 1,
+  "duration": 5.09,
   "audioSha": "9f3f3c8067e7"
  },
  {
@@ -4291,8 +4291,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.jupiter.neptune.mp3",
   "hash": "dbf745a86e51",
-  "duration": 7.21,
   "take": 1,
+  "duration": 7.21,
   "audioSha": "079b22b2e52b"
  },
  {
@@ -4303,9 +4303,9 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.saturn.mercury.mp3",
   "hash": "ec04bbf00152",
-  "duration": 5.3,
-  "take": 1,
-  "audioSha": "aec70b63b4ea"
+  "take": 2,
+  "duration": 5.04,
+  "audioSha": "97e9631ed893"
  },
  {
   "id": "games.size.question.saturn.venus",
@@ -4315,9 +4315,9 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.saturn.venus.mp3",
   "hash": "db64a934eee2",
-  "duration": 3.42,
-  "take": 1,
-  "audioSha": "2c5cce62cfd2"
+  "take": 2,
+  "duration": 4.6,
+  "audioSha": "0148b7207da8"
  },
  {
   "id": "games.size.question.saturn.earth",
@@ -4327,8 +4327,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.saturn.earth.mp3",
   "hash": "30b467fea365",
-  "duration": 4.99,
   "take": 1,
+  "duration": 4.99,
   "audioSha": "98f08016e3f1"
  },
  {
@@ -4339,8 +4339,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.saturn.mars.mp3",
   "hash": "c18898cf1df6",
-  "duration": 5.22,
   "take": 1,
+  "duration": 5.22,
   "audioSha": "5086ec1c605b"
  },
  {
@@ -4351,8 +4351,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.saturn.uranus.mp3",
   "hash": "e2618437c856",
-  "duration": 5.62,
   "take": 1,
+  "duration": 5.62,
   "audioSha": "f9f6d4c7ef45"
  },
  {
@@ -4363,8 +4363,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.saturn.neptune.mp3",
   "hash": "e541a64f3f1a",
-  "duration": 4.18,
   "take": 1,
+  "duration": 4.18,
   "audioSha": "7fd5c75c8f4c"
  },
  {
@@ -4375,8 +4375,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.uranus.mercury.mp3",
   "hash": "45992630a1b9",
-  "duration": 3.87,
   "take": 1,
+  "duration": 3.87,
   "audioSha": "b7be7beb85d2"
  },
  {
@@ -4387,8 +4387,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.uranus.venus.mp3",
   "hash": "555f76d012b9",
-  "duration": 3.81,
   "take": 1,
+  "duration": 3.81,
   "audioSha": "cbf913e8232f"
  },
  {
@@ -4399,8 +4399,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.uranus.earth.mp3",
   "hash": "cb60f26b2c76",
-  "duration": 3.81,
   "take": 1,
+  "duration": 3.81,
   "audioSha": "350bb1a124fd"
  },
  {
@@ -4411,8 +4411,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.uranus.mars.mp3",
   "hash": "46b373b660a5",
-  "duration": 3.89,
   "take": 1,
+  "duration": 3.89,
   "audioSha": "80967b5c4177"
  },
  {
@@ -4423,8 +4423,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.uranus.jupiter.mp3",
   "hash": "d941b2bb8a81",
-  "duration": 3.87,
   "take": 1,
+  "duration": 3.87,
   "audioSha": "53d51d55b835"
  },
  {
@@ -4435,8 +4435,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.uranus.saturn.mp3",
   "hash": "0ef8c955ca4a",
-  "duration": 3.97,
   "take": 1,
+  "duration": 3.97,
   "audioSha": "4d8e251260e6"
  },
  {
@@ -4447,8 +4447,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.neptune.mercury.mp3",
   "hash": "ac649ceba7f8",
-  "duration": 4,
   "take": 1,
+  "duration": 4,
   "audioSha": "efe336aee9c9"
  },
  {
@@ -4459,8 +4459,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.neptune.venus.mp3",
   "hash": "cbcd2327930c",
-  "duration": 4.41,
   "take": 1,
+  "duration": 4.41,
   "audioSha": "bc07e5dd4f5c"
  },
  {
@@ -4471,8 +4471,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.neptune.earth.mp3",
   "hash": "115abe886c82",
-  "duration": 3.92,
   "take": 1,
+  "duration": 3.92,
   "audioSha": "276557ebdbd7"
  },
  {
@@ -4483,8 +4483,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.neptune.mars.mp3",
   "hash": "58e5b697b277",
-  "duration": 4.13,
   "take": 1,
+  "duration": 4.13,
   "audioSha": "79b7892289b0"
  },
  {
@@ -4495,8 +4495,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.neptune.jupiter.mp3",
   "hash": "4264a4e925b8",
-  "duration": 4.05,
   "take": 1,
+  "duration": 4.05,
   "audioSha": "b329db22fdb6"
  },
  {
@@ -4507,8 +4507,8 @@
   "emotion": "warm",
   "file": "audio/en-US/narrator/games/games.size.question.neptune.saturn.mp3",
   "hash": "59ae6166cee1",
-  "duration": 4.02,
   "take": 1,
+  "duration": 4.02,
   "audioSha": "d6fca1ea3496"
  }
 ]
