@@ -222,7 +222,10 @@
   "text": "Huch, ist das hell! Ich brauche meine Roboter-Sonnenbrille!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.sun.mp3",
-  "hash": "f17a1805d525"
+  "hash": "f17a1805d525",
+  "duration": 3.74,
+  "take": 1,
+  "audioSha": "dae5fc16c4f7"
  },
  {
   "id": "zizo.planets.mercury",
@@ -231,7 +234,10 @@
   "text": "Merkur ist klein und flink… genau wie ich!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.mercury.mp3",
-  "hash": "197bfca82e88"
+  "hash": "197bfca82e88",
+  "duration": 4.15,
+  "take": 1,
+  "audioSha": "1d3fb45cd87e"
  },
  {
   "id": "zizo.planets.venus",
@@ -240,7 +246,10 @@
   "text": "Puh! Die Venus ist so heiß, ich schmelze gleich!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.venus.mp3",
-  "hash": "857e32331c1a"
+  "hash": "857e32331c1a",
+  "duration": 4.41,
+  "take": 1,
+  "audioSha": "4512118855cf"
  },
  {
   "id": "zizo.planets.earth",
@@ -249,7 +258,10 @@
   "text": "Das ist die Erde! Wink mal Mama und Papa zu, Hala!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.earth.mp3",
-  "hash": "5897534bf876"
+  "hash": "5897534bf876",
+  "duration": 3.5,
+  "take": 1,
+  "audioSha": "7852621c1692"
  },
  {
   "id": "zizo.planets.moon",
@@ -258,7 +270,10 @@
   "text": "Der Mond ist der Freund der Erde? Und wer ist mein Freund? Ach ja, du, Kapitänin!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.moon.mp3",
-  "hash": "34b6658ac597"
+  "hash": "34b6658ac597",
+  "duration": 7.11,
+  "take": 1,
+  "audioSha": "51588c6d558d"
  },
  {
   "id": "zizo.planets.mars",
@@ -267,7 +282,10 @@
   "text": "Der Mars ist ja ganz rot! Ist er etwa verlegen?",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.mars.mp3",
-  "hash": "464ea104ef5f"
+  "hash": "464ea104ef5f",
+  "duration": 4.23,
+  "take": 1,
+  "audioSha": "42ceb4918cc3"
  },
  {
   "id": "zizo.planets.jupiter",
@@ -276,7 +294,10 @@
   "text": "Boah, Hala! Der ist ja riesig! Ich brauche eine größere Brille!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.jupiter.mp3",
-  "hash": "d6feab8546a2"
+  "hash": "d6feab8546a2",
+  "duration": 5.12,
+  "take": 1,
+  "audioSha": "4a23b2d7c1d5"
  },
  {
   "id": "zizo.planets.saturn",
@@ -297,7 +318,10 @@
   "text": "Uranus liegt auf der Seite? Der ist bestimmt müde vom vielen Drehen!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.uranus.mp3",
-  "hash": "6d59e59fc93f"
+  "hash": "6d59e59fc93f",
+  "duration": 5.56,
+  "take": 1,
+  "audioSha": "37995c3b4d08"
  },
  {
   "id": "zizo.planets.neptune",
@@ -306,7 +330,10 @@
   "text": "Brrrr! Neptun ist so kalt! Bringt mir mal eine Decke!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.neptune.mp3",
-  "hash": "88b22827fb63"
+  "hash": "88b22827fb63",
+  "duration": 4.31,
+  "take": 1,
+  "audioSha": "b5030b2f2adb"
  },
  {
   "id": "zizo.planets.pluto",
@@ -315,7 +342,10 @@
   "text": "Oh! Der ist klein und kalt! Aber Moment mal… hat der ein Herz im Gesicht, oder träume ich?",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/jokes/zizo.planets.pluto.mp3",
-  "hash": "42ed4e92166b"
+  "hash": "42ed4e92166b",
+  "duration": 8.52,
+  "take": 1,
+  "audioSha": "5581ded45169"
  },
  {
   "id": "zizo.celebrate.0",
@@ -324,7 +354,10 @@
   "text": "Juhu, Kapitänin Hala!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/celebrations/zizo.celebrate.0.mp3",
-  "hash": "ed7d2df5a4a5"
+  "hash": "ed7d2df5a4a5",
+  "duration": 2.46,
+  "take": 1,
+  "audioSha": "4d44380e8bf7"
  },
  {
   "id": "zizo.celebrate.1",
@@ -333,7 +366,10 @@
   "text": "Hurra! Mission geschafft!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/celebrations/zizo.celebrate.1.mp3",
-  "hash": "9ede31544dc1"
+  "hash": "9ede31544dc1",
+  "duration": 2.8,
+  "take": 1,
+  "audioSha": "b056d6dc066a"
  },
  {
   "id": "zizo.celebrate.2",
@@ -342,7 +378,10 @@
   "text": "Ich mache einen Roboter-Freudentanz!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/celebrations/zizo.celebrate.2.mp3",
-  "hash": "e78b09b5eec2"
+  "hash": "e78b09b5eec2",
+  "duration": 2.74,
+  "take": 1,
+  "audioSha": "778b8382ceff"
  },
  {
   "id": "zizo.neverMind",
@@ -351,7 +390,10 @@
   "text": "Macht nichts, Kapitänin! Ich bringe auch manchmal was durcheinander!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/hints/zizo.neverMind.mp3",
-  "hash": "71e382d91f31"
+  "hash": "71e382d91f31",
+  "duration": 4.21,
+  "take": 1,
+  "audioSha": "1b543ec960a7"
  },
  {
   "id": "zizo.pluto.jacket",
@@ -360,7 +402,10 @@
   "text": "Pluto?! Da soll es ja super kalt sein! Moment, ich ziehe schnell meine Jacke an!",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/reactions/zizo.pluto.jacket.mp3",
-  "hash": "22051dbe3564"
+  "hash": "22051dbe3564",
+  "duration": 5.96,
+  "take": 1,
+  "audioSha": "459aea820f89"
  },
  {
   "id": "zizo.pluto.heartFound",
@@ -369,7 +414,10 @@
   "text": "Super, Kapitänin Hala! Ich habe auch ein Herz… aber meins ist aus Schrauben!",
   "emotion": "laughing",
   "file": "audio/de-DE/zizo/reactions/zizo.pluto.heartFound.mp3",
-  "hash": "d14d1e9e9fd8"
+  "hash": "d14d1e9e9fd8",
+  "duration": 7.84,
+  "take": 1,
+  "audioSha": "eb9c8720f0be"
  },
  {
   "id": "zizo.translator",
@@ -2838,7 +2886,10 @@
   "text": "Wow, Hala! Die Sonne ist so hell!",
   "emotion": "surprised",
   "file": "audio/de-DE/zizo/reactions/reactions.sun.mp3",
-  "hash": "e793b6b14b1e"
+  "hash": "e793b6b14b1e",
+  "duration": 4.31,
+  "take": 1,
+  "audioSha": "25998781f195"
  },
  {
   "id": "reactions.saturn",
@@ -2847,7 +2898,10 @@
   "text": "Oh! Schau dir diese Ringe an!",
   "emotion": "surprised",
   "file": "audio/de-DE/zizo/reactions/reactions.saturn.mp3",
-  "hash": "bddf6db0b717"
+  "hash": "bddf6db0b717",
+  "duration": 2.98,
+  "take": 1,
+  "audioSha": "adfe8ed646ff"
  },
  {
   "id": "reactions.correct",
@@ -2856,7 +2910,10 @@
   "text": "Super, Hala! Du bist eine tolle Astronautin!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/reactions/reactions.correct.mp3",
-  "hash": "011feced8f5b"
+  "hash": "011feced8f5b",
+  "duration": 3.4,
+  "take": 1,
+  "audioSha": "3c133adca3dc"
  },
  {
   "id": "reactions.journey",
@@ -2865,7 +2922,10 @@
   "text": "Herzlichen Glückwunsch, Kapitänin Hala! Du hast das ganze Sonnensystem entdeckt!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/reactions/reactions.journey.mp3",
-  "hash": "a8f82d9fdd8b"
+  "hash": "a8f82d9fdd8b",
+  "duration": 5.07,
+  "take": 1,
+  "audioSha": "6dd0cdcc618b"
  },
  {
   "id": "reactions.moonFlag",
@@ -2874,7 +2934,10 @@
   "text": "Juhu! Kapitänin Hala hat eine Fahne auf den Mond gesteckt!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/reactions/reactions.moonFlag.mp3",
-  "hash": "bab335175e73"
+  "hash": "bab335175e73",
+  "duration": 4.18,
+  "take": 1,
+  "audioSha": "6ff4cc7d8756"
  },
  {
   "id": "reactions.rover",
@@ -2883,7 +2946,10 @@
   "text": "Komm, Hala, wir fahren das Mars-Auto!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/reactions/reactions.rover.mp3",
-  "hash": "d7cf54a25b2b"
+  "hash": "d7cf54a25b2b",
+  "duration": 2.59,
+  "take": 1,
+  "audioSha": "9d0d2b03678b"
  },
  {
   "id": "reactions.mission",
@@ -2892,7 +2958,10 @@
   "text": "Mission geschafft, Kapitänin Hala!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/reactions/reactions.mission.mp3",
-  "hash": "34f067c87c00"
+  "hash": "34f067c87c00",
+  "duration": 2.35,
+  "take": 1,
+  "audioSha": "0d33b4b8e065"
  },
  {
   "id": "reactions.alien",
@@ -2901,7 +2970,10 @@
   "text": "Ein freundlicher Außerirdischer sagt: Hallo, Hala!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/reactions/reactions.alien.mp3",
-  "hash": "0953273883ea"
+  "hash": "0953273883ea",
+  "duration": 3.84,
+  "take": 1,
+  "audioSha": "65bfadd8690e"
  },
  {
   "id": "reactions.bigHelmet",
@@ -2910,7 +2982,10 @@
   "text": "Hihi! Der Helm ist riesig geworden!",
   "emotion": "laughing",
   "file": "audio/de-DE/zizo/reactions/reactions.bigHelmet.mp3",
-  "hash": "4b7724024eba"
+  "hash": "4b7724024eba",
+  "duration": 3.42,
+  "take": 1,
+  "audioSha": "0fe30677d517"
  },
  {
   "id": "reactions.upsideDown",
@@ -2919,7 +2994,10 @@
   "text": "Schau mal! Hala schwebt kopfüber! Im Weltraum gibt es kein Oben und kein Unten.",
   "emotion": "silly",
   "file": "audio/de-DE/zizo/reactions/reactions.upsideDown.mp3",
-  "hash": "adda8fd60a02"
+  "hash": "adda8fd60a02",
+  "duration": 6.22,
+  "take": 1,
+  "audioSha": "e6e052ff48cb"
  },
  {
   "id": "reactions.sticker",
@@ -2928,7 +3006,10 @@
   "text": "Ein neuer Sticker für Kapitänin Hala!",
   "emotion": "celebrating",
   "file": "audio/de-DE/zizo/reactions/reactions.sticker.mp3",
-  "hash": "9292ab9e69ba"
+  "hash": "9292ab9e69ba",
+  "duration": 3.24,
+  "take": 1,
+  "audioSha": "33c31f8960e1"
  },
  {
   "id": "map.intro",
@@ -3009,7 +3090,10 @@
   "text": "Hallo, Hala! Kommst du mit? Wir besuchen die acht Planeten!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/stories/story.start.2.mp3",
-  "hash": "0549b1da7112"
+  "hash": "0549b1da7112",
+  "duration": 4.34,
+  "take": 1,
+  "audioSha": "37cbcdc6bb5f"
  },
  {
   "id": "story.start.3",
@@ -3054,7 +3138,10 @@
   "text": "Die Sonne ist ein Stern, und alle Planeten kreisen um sie herum.",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/stories/story.sun.1.mp3",
-  "hash": "af7f80575f6e"
+  "hash": "af7f80575f6e",
+  "duration": 4.62,
+  "take": 1,
+  "audioSha": "0ec3618e8f37"
  },
  {
   "id": "story.sun.2",
@@ -3171,7 +3258,10 @@
   "text": "Die Venus ist der heißeste Planet. Sie ist sogar heißer als Merkur!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/stories/story.venus.1.mp3",
-  "hash": "18ab27d213ea"
+  "hash": "18ab27d213ea",
+  "duration": 4.68,
+  "take": 1,
+  "audioSha": "4a2f01a56abb"
  },
  {
   "id": "story.venus.2",
@@ -3336,7 +3426,10 @@
   "text": "Jupiter ist so groß, da würden mehr als tausend Erden hineinpassen!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/stories/story.jupiter.1.mp3",
-  "hash": "0c8551b39f1f"
+  "hash": "0c8551b39f1f",
+  "duration": 4.6,
+  "take": 1,
+  "audioSha": "8e2d7d4d390d"
  },
  {
   "id": "story.jupiter.2",
@@ -3561,7 +3654,10 @@
   "text": "Danke, Hala! Das war die allerschönste Reise! Bis bald!",
   "emotion": "playful",
   "file": "audio/de-DE/zizo/stories/story.home.2.mp3",
-  "hash": "57642b74035e"
+  "hash": "57642b74035e",
+  "duration": 4.52,
+  "take": 1,
+  "audioSha": "115dd60e04aa"
  },
  {
   "id": "story.home.3",
@@ -3630,7 +3726,10 @@
   "text": "Das ist der Mond.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.moon.mp3",
-  "hash": "676735ed42db"
+  "hash": "676735ed42db",
+  "duration": 1.72,
+  "take": 1,
+  "audioSha": "dc04bca96e73"
  },
  {
   "id": "common.thisIs.mars",
@@ -3639,7 +3738,10 @@
   "text": "Das ist der Mars.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.mars.mp3",
-  "hash": "9d99ba110521"
+  "hash": "9d99ba110521",
+  "duration": 1.7,
+  "take": 1,
+  "audioSha": "5a0ea4f05b84"
  },
  {
   "id": "common.thisIs.jupiter",
@@ -3648,7 +3750,10 @@
   "text": "Das ist Jupiter.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.jupiter.mp3",
-  "hash": "5771edb3a43a"
+  "hash": "5771edb3a43a",
+  "duration": 1.78,
+  "take": 1,
+  "audioSha": "67943c95461d"
  },
  {
   "id": "common.thisIs.saturn",
@@ -3657,7 +3762,10 @@
   "text": "Das ist Saturn.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.saturn.mp3",
-  "hash": "ec6a5ddd4fa0"
+  "hash": "ec6a5ddd4fa0",
+  "duration": 1.52,
+  "take": 1,
+  "audioSha": "1eb1f6a9c16f"
  },
  {
   "id": "common.thisIs.uranus",
@@ -3666,7 +3774,10 @@
   "text": "Das ist Uranus.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.uranus.mp3",
-  "hash": "711c8fe586bd"
+  "hash": "711c8fe586bd",
+  "duration": 1.88,
+  "take": 1,
+  "audioSha": "289a5ace520c"
  },
  {
   "id": "common.thisIs.neptune",
@@ -3675,7 +3786,10 @@
   "text": "Das ist Neptun.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.neptune.mp3",
-  "hash": "aaea9115e1e8"
+  "hash": "aaea9115e1e8",
+  "duration": 1.7,
+  "take": 1,
+  "audioSha": "d1b69f3d767c"
  },
  {
   "id": "common.thisIs.pluto",
@@ -3684,7 +3798,10 @@
   "text": "Das ist Pluto.",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.thisIs.pluto.mp3",
-  "hash": "5c573e324380"
+  "hash": "5c573e324380",
+  "duration": 1.62,
+  "take": 1,
+  "audioSha": "f0f76230789f"
  },
  {
   "id": "common.names.sun",
@@ -3693,7 +3810,10 @@
   "text": "Die Sonne!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.sun.mp3",
-  "hash": "f2f2659e296d"
+  "hash": "f2f2659e296d",
+  "duration": 1.15,
+  "take": 1,
+  "audioSha": "fdade1788b79"
  },
  {
   "id": "common.names.mercury",
@@ -3702,7 +3822,10 @@
   "text": "Merkur!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.mercury.mp3",
-  "hash": "509d4ddc5d0c"
+  "hash": "509d4ddc5d0c",
+  "duration": 1.23,
+  "take": 1,
+  "audioSha": "7200822b15be"
  },
  {
   "id": "common.names.venus",
@@ -3711,7 +3834,10 @@
   "text": "Die Venus!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.venus.mp3",
-  "hash": "367b42e697c4"
+  "hash": "367b42e697c4",
+  "duration": 1.59,
+  "take": 1,
+  "audioSha": "1a893dd96f87"
  },
  {
   "id": "common.names.earth",
@@ -3720,7 +3846,10 @@
   "text": "Die Erde!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.earth.mp3",
-  "hash": "0eba47b8d780"
+  "hash": "0eba47b8d780",
+  "duration": 1.44,
+  "take": 1,
+  "audioSha": "9f4a54730949"
  },
  {
   "id": "common.names.moon",
@@ -3729,7 +3858,10 @@
   "text": "Der Mond!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.moon.mp3",
-  "hash": "3800e496c254"
+  "hash": "3800e496c254",
+  "duration": 1.65,
+  "take": 1,
+  "audioSha": "731f2d0a6631"
  },
  {
   "id": "common.names.mars",
@@ -3738,7 +3870,10 @@
   "text": "Der Mars!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.mars.mp3",
-  "hash": "14c70c7cb131"
+  "hash": "14c70c7cb131",
+  "duration": 2.19,
+  "take": 1,
+  "audioSha": "2c9ce5dda0a1"
  },
  {
   "id": "common.names.jupiter",
@@ -3747,7 +3882,10 @@
   "text": "Jupiter!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.jupiter.mp3",
-  "hash": "cfc47335afb5"
+  "hash": "cfc47335afb5",
+  "duration": 1.25,
+  "take": 1,
+  "audioSha": "757e1641f33c"
  },
  {
   "id": "common.names.saturn",
@@ -3756,7 +3894,10 @@
   "text": "Saturn!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.saturn.mp3",
-  "hash": "b3031192b86e"
+  "hash": "b3031192b86e",
+  "duration": 2.06,
+  "take": 1,
+  "audioSha": "5e756323da36"
  },
  {
   "id": "common.names.uranus",
@@ -3765,7 +3906,10 @@
   "text": "Uranus!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.uranus.mp3",
-  "hash": "8cd1c1475f9b"
+  "hash": "8cd1c1475f9b",
+  "duration": 1.52,
+  "take": 1,
+  "audioSha": "98febe122105"
  },
  {
   "id": "common.names.neptune",
@@ -3774,7 +3918,10 @@
   "text": "Neptun!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.neptune.mp3",
-  "hash": "079f46a4c124"
+  "hash": "079f46a4c124",
+  "duration": 1.72,
+  "take": 1,
+  "audioSha": "79e7cf26ec77"
  },
  {
   "id": "common.names.pluto",
@@ -3783,7 +3930,10 @@
   "text": "Pluto!",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/common/common.names.pluto.mp3",
-  "hash": "371430c7dfce"
+  "hash": "371430c7dfce",
+  "duration": 1.7,
+  "take": 1,
+  "audioSha": "7bab57578c3d"
  },
  {
   "id": "games.size.question.mercury.venus",
@@ -3792,7 +3942,10 @@
   "text": "Wer ist größer: Merkur oder die Venus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mercury.venus.mp3",
-  "hash": "bfa0877fb848"
+  "hash": "bfa0877fb848",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "b82dfc166c56"
  },
  {
   "id": "games.size.question.mercury.earth",
@@ -3801,7 +3954,10 @@
   "text": "Wer ist größer: Merkur oder die Erde?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mercury.earth.mp3",
-  "hash": "1ae872fcea6d"
+  "hash": "1ae872fcea6d",
+  "duration": 4.36,
+  "take": 1,
+  "audioSha": "70b52a4a2669"
  },
  {
   "id": "games.size.question.mercury.jupiter",
@@ -3810,7 +3966,10 @@
   "text": "Wer ist größer: Merkur oder Jupiter?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mercury.jupiter.mp3",
-  "hash": "bb77ed97dbea"
+  "hash": "bb77ed97dbea",
+  "duration": 3.81,
+  "take": 1,
+  "audioSha": "a5550fdfc148"
  },
  {
   "id": "games.size.question.mercury.saturn",
@@ -3819,7 +3978,10 @@
   "text": "Wer ist größer: Merkur oder Saturn?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mercury.saturn.mp3",
-  "hash": "f3d5322a7ef7"
+  "hash": "f3d5322a7ef7",
+  "duration": 4.47,
+  "take": 1,
+  "audioSha": "8737c7a5c290"
  },
  {
   "id": "games.size.question.mercury.uranus",
@@ -3828,7 +3990,10 @@
   "text": "Wer ist größer: Merkur oder Uranus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mercury.uranus.mp3",
-  "hash": "6be0c75f43ed"
+  "hash": "6be0c75f43ed",
+  "duration": 4.36,
+  "take": 1,
+  "audioSha": "dfc63f8027b8"
  },
  {
   "id": "games.size.question.mercury.neptune",
@@ -3837,7 +4002,10 @@
   "text": "Wer ist größer: Merkur oder Neptun?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mercury.neptune.mp3",
-  "hash": "8c9c5503dfe6"
+  "hash": "8c9c5503dfe6",
+  "duration": 4.39,
+  "take": 1,
+  "audioSha": "b79ec8bcf54b"
  },
  {
   "id": "games.size.question.venus.mercury",
@@ -3846,7 +4014,10 @@
   "text": "Wer ist größer: die Venus oder Merkur?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.venus.mercury.mp3",
-  "hash": "1bbf0fab0f99"
+  "hash": "1bbf0fab0f99",
+  "duration": 4.68,
+  "take": 1,
+  "audioSha": "66474f64ba20"
  },
  {
   "id": "games.size.question.venus.mars",
@@ -3855,7 +4026,10 @@
   "text": "Wer ist größer: die Venus oder der Mars?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.venus.mars.mp3",
-  "hash": "fcb93fad8009"
+  "hash": "fcb93fad8009",
+  "duration": 4.41,
+  "take": 1,
+  "audioSha": "aee4b59c8836"
  },
  {
   "id": "games.size.question.venus.jupiter",
@@ -3864,7 +4038,10 @@
   "text": "Wer ist größer: die Venus oder Jupiter?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.venus.jupiter.mp3",
-  "hash": "f604d9ec0f4c"
+  "hash": "f604d9ec0f4c",
+  "duration": 4.55,
+  "take": 1,
+  "audioSha": "e13baeb3e85a"
  },
  {
   "id": "games.size.question.venus.saturn",
@@ -3873,7 +4050,10 @@
   "text": "Wer ist größer: die Venus oder Saturn?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.venus.saturn.mp3",
-  "hash": "6adc8ae547c8"
+  "hash": "6adc8ae547c8",
+  "duration": 4.57,
+  "take": 1,
+  "audioSha": "8be471485a87"
  },
  {
   "id": "games.size.question.venus.uranus",
@@ -3882,7 +4062,10 @@
   "text": "Wer ist größer: die Venus oder Uranus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.venus.uranus.mp3",
-  "hash": "ed7270ceb851"
+  "hash": "ed7270ceb851",
+  "duration": 4.73,
+  "take": 1,
+  "audioSha": "d0f6401dcdf9"
  },
  {
   "id": "games.size.question.venus.neptune",
@@ -3891,7 +4074,10 @@
   "text": "Wer ist größer: die Venus oder Neptun?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.venus.neptune.mp3",
-  "hash": "7c362d1c735b"
+  "hash": "7c362d1c735b",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "430a37c823de"
  },
  {
   "id": "games.size.question.earth.mercury",
@@ -3900,7 +4086,10 @@
   "text": "Wer ist größer: die Erde oder Merkur?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.earth.mercury.mp3",
-  "hash": "b5c8f76fefae"
+  "hash": "b5c8f76fefae",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "d73345c49bf6"
  },
  {
   "id": "games.size.question.earth.mars",
@@ -3909,7 +4098,10 @@
   "text": "Wer ist größer: die Erde oder der Mars?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.earth.mars.mp3",
-  "hash": "57d8ebc2cff4"
+  "hash": "57d8ebc2cff4",
+  "duration": 4.75,
+  "take": 1,
+  "audioSha": "32693932b08c"
  },
  {
   "id": "games.size.question.earth.jupiter",
@@ -3918,7 +4110,10 @@
   "text": "Wer ist größer: die Erde oder Jupiter?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.earth.jupiter.mp3",
-  "hash": "397fb6a59be9"
+  "hash": "397fb6a59be9",
+  "duration": 4.57,
+  "take": 1,
+  "audioSha": "6af941678dd7"
  },
  {
   "id": "games.size.question.earth.saturn",
@@ -3927,7 +4122,10 @@
   "text": "Wer ist größer: die Erde oder Saturn?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.earth.saturn.mp3",
-  "hash": "d851da39a502"
+  "hash": "d851da39a502",
+  "duration": 4.41,
+  "take": 1,
+  "audioSha": "9df685d8adc8"
  },
  {
   "id": "games.size.question.earth.uranus",
@@ -3936,7 +4134,10 @@
   "text": "Wer ist größer: die Erde oder Uranus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.earth.uranus.mp3",
-  "hash": "96d57301b380"
+  "hash": "96d57301b380",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "efdcf2332822"
  },
  {
   "id": "games.size.question.earth.neptune",
@@ -3945,7 +4146,10 @@
   "text": "Wer ist größer: die Erde oder Neptun?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.earth.neptune.mp3",
-  "hash": "3007d78a3884"
+  "hash": "3007d78a3884",
+  "duration": 4.55,
+  "take": 1,
+  "audioSha": "a2beaa523642"
  },
  {
   "id": "games.size.question.mars.venus",
@@ -3954,7 +4158,10 @@
   "text": "Wer ist größer: der Mars oder die Venus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mars.venus.mp3",
-  "hash": "0994d22dbd48"
+  "hash": "0994d22dbd48",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "60ef6e087336"
  },
  {
   "id": "games.size.question.mars.earth",
@@ -3963,7 +4170,10 @@
   "text": "Wer ist größer: der Mars oder die Erde?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mars.earth.mp3",
-  "hash": "a92821042369"
+  "hash": "a92821042369",
+  "duration": 4.57,
+  "take": 1,
+  "audioSha": "1ce86d5f8b94"
  },
  {
   "id": "games.size.question.mars.jupiter",
@@ -3972,7 +4182,10 @@
   "text": "Wer ist größer: der Mars oder Jupiter?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mars.jupiter.mp3",
-  "hash": "5a74c1cd2461"
+  "hash": "5a74c1cd2461",
+  "duration": 4.62,
+  "take": 1,
+  "audioSha": "4d2c3b908e0c"
  },
  {
   "id": "games.size.question.mars.saturn",
@@ -3981,7 +4194,10 @@
   "text": "Wer ist größer: der Mars oder Saturn?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mars.saturn.mp3",
-  "hash": "9be8faea392a"
+  "hash": "9be8faea392a",
+  "duration": 4.41,
+  "take": 1,
+  "audioSha": "c0168703a0ab"
  },
  {
   "id": "games.size.question.mars.uranus",
@@ -3990,7 +4206,10 @@
   "text": "Wer ist größer: der Mars oder Uranus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mars.uranus.mp3",
-  "hash": "dedd0cb7b536"
+  "hash": "dedd0cb7b536",
+  "duration": 4.26,
+  "take": 1,
+  "audioSha": "0a8879ede4b3"
  },
  {
   "id": "games.size.question.mars.neptune",
@@ -3999,7 +4218,10 @@
   "text": "Wer ist größer: der Mars oder Neptun?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.mars.neptune.mp3",
-  "hash": "9155be4785c8"
+  "hash": "9155be4785c8",
+  "duration": 4.08,
+  "take": 1,
+  "audioSha": "96ace3ee067e"
  },
  {
   "id": "games.size.question.jupiter.mercury",
@@ -4008,7 +4230,10 @@
   "text": "Wer ist größer: Jupiter oder Merkur?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.jupiter.mercury.mp3",
-  "hash": "51914912504f"
+  "hash": "51914912504f",
+  "duration": 4.15,
+  "take": 1,
+  "audioSha": "b91c2c4fddce"
  },
  {
   "id": "games.size.question.jupiter.venus",
@@ -4017,7 +4242,10 @@
   "text": "Wer ist größer: Jupiter oder die Venus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.jupiter.venus.mp3",
-  "hash": "cedd5c630146"
+  "hash": "cedd5c630146",
+  "duration": 4.05,
+  "take": 1,
+  "audioSha": "804b9820cc52"
  },
  {
   "id": "games.size.question.jupiter.earth",
@@ -4026,7 +4254,10 @@
   "text": "Wer ist größer: Jupiter oder die Erde?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.jupiter.earth.mp3",
-  "hash": "db3dc3d6e6c5"
+  "hash": "db3dc3d6e6c5",
+  "duration": 4.02,
+  "take": 1,
+  "audioSha": "008e7df94ced"
  },
  {
   "id": "games.size.question.jupiter.mars",
@@ -4035,7 +4266,10 @@
   "text": "Wer ist größer: Jupiter oder der Mars?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.jupiter.mars.mp3",
-  "hash": "70067422459c"
+  "hash": "70067422459c",
+  "duration": 3.97,
+  "take": 1,
+  "audioSha": "1cc73a15c077"
  },
  {
   "id": "games.size.question.jupiter.uranus",
@@ -4044,7 +4278,10 @@
   "text": "Wer ist größer: Jupiter oder Uranus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.jupiter.uranus.mp3",
-  "hash": "4f9fe9a03165"
+  "hash": "4f9fe9a03165",
+  "duration": 4.18,
+  "take": 1,
+  "audioSha": "4ee1f1d00008"
  },
  {
   "id": "games.size.question.jupiter.neptune",
@@ -4053,7 +4290,10 @@
   "text": "Wer ist größer: Jupiter oder Neptun?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.jupiter.neptune.mp3",
-  "hash": "7c483816cf40"
+  "hash": "7c483816cf40",
+  "duration": 4.18,
+  "take": 1,
+  "audioSha": "99432cad8bdd"
  },
  {
   "id": "games.size.question.saturn.mercury",
@@ -4062,7 +4302,10 @@
   "text": "Wer ist größer: Saturn oder Merkur?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.saturn.mercury.mp3",
-  "hash": "4e5460ffb7f4"
+  "hash": "4e5460ffb7f4",
+  "duration": 4.57,
+  "take": 1,
+  "audioSha": "106650809fa8"
  },
  {
   "id": "games.size.question.saturn.venus",
@@ -4071,7 +4314,10 @@
   "text": "Wer ist größer: Saturn oder die Venus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.saturn.venus.mp3",
-  "hash": "9dd805598651"
+  "hash": "9dd805598651",
+  "duration": 4.21,
+  "take": 1,
+  "audioSha": "66e30c18db03"
  },
  {
   "id": "games.size.question.saturn.earth",
@@ -4080,7 +4326,10 @@
   "text": "Wer ist größer: Saturn oder die Erde?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.saturn.earth.mp3",
-  "hash": "237389a62d58"
+  "hash": "237389a62d58",
+  "duration": 4.28,
+  "take": 1,
+  "audioSha": "8b083e56a858"
  },
  {
   "id": "games.size.question.saturn.mars",
@@ -4089,7 +4338,10 @@
   "text": "Wer ist größer: Saturn oder der Mars?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.saturn.mars.mp3",
-  "hash": "4f4e67311d0b"
+  "hash": "4f4e67311d0b",
+  "duration": 4.31,
+  "take": 1,
+  "audioSha": "56c7e0fb3a36"
  },
  {
   "id": "games.size.question.saturn.uranus",
@@ -4098,7 +4350,10 @@
   "text": "Wer ist größer: Saturn oder Uranus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.saturn.uranus.mp3",
-  "hash": "747020934a71"
+  "hash": "747020934a71",
+  "duration": 4.31,
+  "take": 1,
+  "audioSha": "321b50da23ff"
  },
  {
   "id": "games.size.question.saturn.neptune",
@@ -4107,7 +4362,10 @@
   "text": "Wer ist größer: Saturn oder Neptun?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.saturn.neptune.mp3",
-  "hash": "0b43af5eac60"
+  "hash": "0b43af5eac60",
+  "duration": 4.13,
+  "take": 1,
+  "audioSha": "f6e9575cb054"
  },
  {
   "id": "games.size.question.uranus.mercury",
@@ -4116,7 +4374,10 @@
   "text": "Wer ist größer: Uranus oder Merkur?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.uranus.mercury.mp3",
-  "hash": "9789f2c87dfd"
+  "hash": "9789f2c87dfd",
+  "duration": 4.1,
+  "take": 1,
+  "audioSha": "38bf4f0092cd"
  },
  {
   "id": "games.size.question.uranus.venus",
@@ -4125,7 +4386,10 @@
   "text": "Wer ist größer: Uranus oder die Venus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.uranus.venus.mp3",
-  "hash": "4d140446b0f8"
+  "hash": "4d140446b0f8",
+  "duration": 4.26,
+  "take": 1,
+  "audioSha": "857249276abc"
  },
  {
   "id": "games.size.question.uranus.earth",
@@ -4134,7 +4398,10 @@
   "text": "Wer ist größer: Uranus oder die Erde?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.uranus.earth.mp3",
-  "hash": "7f5278a35126"
+  "hash": "7f5278a35126",
+  "duration": 4.02,
+  "take": 1,
+  "audioSha": "6b96d8770dfb"
  },
  {
   "id": "games.size.question.uranus.mars",
@@ -4143,7 +4410,10 @@
   "text": "Wer ist größer: Uranus oder der Mars?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.uranus.mars.mp3",
-  "hash": "230b1116b4aa"
+  "hash": "230b1116b4aa",
+  "duration": 4.44,
+  "take": 1,
+  "audioSha": "e4180c05d68d"
  },
  {
   "id": "games.size.question.uranus.jupiter",
@@ -4152,7 +4422,10 @@
   "text": "Wer ist größer: Uranus oder Jupiter?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.uranus.jupiter.mp3",
-  "hash": "d8d51d364e8a"
+  "hash": "d8d51d364e8a",
+  "duration": 4.78,
+  "take": 1,
+  "audioSha": "085b021f174b"
  },
  {
   "id": "games.size.question.uranus.saturn",
@@ -4161,7 +4434,10 @@
   "text": "Wer ist größer: Uranus oder Saturn?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.uranus.saturn.mp3",
-  "hash": "e666b84a9cd6"
+  "hash": "e666b84a9cd6",
+  "duration": 4.52,
+  "take": 1,
+  "audioSha": "7e613051a8a1"
  },
  {
   "id": "games.size.question.neptune.mercury",
@@ -4170,7 +4446,10 @@
   "text": "Wer ist größer: Neptun oder Merkur?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.neptune.mercury.mp3",
-  "hash": "023448887b0f"
+  "hash": "023448887b0f",
+  "duration": 3.94,
+  "take": 1,
+  "audioSha": "96f2af88f5cb"
  },
  {
   "id": "games.size.question.neptune.venus",
@@ -4179,7 +4458,10 @@
   "text": "Wer ist größer: Neptun oder die Venus?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.neptune.venus.mp3",
-  "hash": "b1a3c859efbf"
+  "hash": "b1a3c859efbf",
+  "duration": 4.78,
+  "take": 1,
+  "audioSha": "c412b33d7f09"
  },
  {
   "id": "games.size.question.neptune.earth",
@@ -4188,7 +4470,10 @@
   "text": "Wer ist größer: Neptun oder die Erde?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.neptune.earth.mp3",
-  "hash": "2c4fcd376102"
+  "hash": "2c4fcd376102",
+  "duration": 4.7,
+  "take": 1,
+  "audioSha": "5152661d53bf"
  },
  {
   "id": "games.size.question.neptune.mars",
@@ -4197,7 +4482,10 @@
   "text": "Wer ist größer: Neptun oder der Mars?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.neptune.mars.mp3",
-  "hash": "f7aeeed56a97"
+  "hash": "f7aeeed56a97",
+  "duration": 5.09,
+  "take": 1,
+  "audioSha": "bc4ca7104175"
  },
  {
   "id": "games.size.question.neptune.jupiter",
@@ -4206,7 +4494,10 @@
   "text": "Wer ist größer: Neptun oder Jupiter?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.neptune.jupiter.mp3",
-  "hash": "5b0aba49dc94"
+  "hash": "5b0aba49dc94",
+  "duration": 4.55,
+  "take": 1,
+  "audioSha": "faeef7ec5d67"
  },
  {
   "id": "games.size.question.neptune.saturn",
@@ -4215,6 +4506,9 @@
   "text": "Wer ist größer: Neptun oder Saturn?",
   "emotion": "warm",
   "file": "audio/de-DE/narrator/games/games.size.question.neptune.saturn.mp3",
-  "hash": "cfcc8545032a"
+  "hash": "cfcc8545032a",
+  "duration": 5.36,
+  "take": 1,
+  "audioSha": "b085ca965cc6"
  }
 ]
