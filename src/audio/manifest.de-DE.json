@@ -19,8 +19,8 @@
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.1.mp3",
   "hash": "e8226d533004",
-  "duration": 0.94,
   "take": 1,
+  "duration": 0.94,
   "audioSha": "2c8d49f1c251"
  },
  {
@@ -31,8 +31,8 @@
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.2.mp3",
   "hash": "673755f4db99",
-  "duration": 0.89,
   "take": 1,
+  "duration": 0.89,
   "audioSha": "9745a329c738"
  },
  {
@@ -43,8 +43,8 @@
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.3.mp3",
   "hash": "4909a4adf29f",
-  "duration": 0.89,
   "take": 1,
+  "duration": 0.89,
   "audioSha": "ba688ab128a5"
  },
  {
@@ -55,8 +55,8 @@
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.4.mp3",
   "hash": "ed0c07d021ea",
-  "duration": 1.15,
   "take": 1,
+  "duration": 1.15,
   "audioSha": "3fbebe8dc561"
  },
  {
@@ -66,7 +66,10 @@
   "text": "Sechs",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.5.mp3",
-  "hash": "407b862093de"
+  "hash": "407b862093de",
+  "duration": 1.1,
+  "take": 1,
+  "audioSha": "f3e7c3e88729"
  },
  {
   "id": "common.numbers.6",
@@ -75,7 +78,10 @@
   "text": "Sieben",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.6.mp3",
-  "hash": "d02e26e162b9"
+  "hash": "d02e26e162b9",
+  "duration": 0.94,
+  "take": 1,
+  "audioSha": "cca824bbf254"
  },
  {
   "id": "common.numbers.7",
@@ -84,7 +90,10 @@
   "text": "Acht",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.7.mp3",
-  "hash": "5ac506cb3f06"
+  "hash": "5ac506cb3f06",
+  "duration": 0.94,
+  "take": 1,
+  "audioSha": "d1012462dc10"
  },
  {
   "id": "common.numbers.8",
@@ -93,7 +102,10 @@
   "text": "Neun",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.8.mp3",
-  "hash": "50c96bb3c384"
+  "hash": "50c96bb3c384",
+  "duration": 0.94,
+  "take": 1,
+  "audioSha": "594095385080"
  },
  {
   "id": "common.numbers.9",
@@ -102,7 +114,10 @@
   "text": "Zehn",
   "emotion": "explaining",
   "file": "audio/de-DE/narrator/common/common.numbers.9.mp3",
-  "hash": "73ce19049ab3"
+  "hash": "73ce19049ab3",
+  "duration": 0.81,
+  "take": 1,
+  "audioSha": "592ab25ba6ad"
  },
  {
   "id": "common.praise.0",
@@ -111,7 +126,10 @@
   "text": "Super, Hala!",
   "emotion": "proud",
   "file": "audio/de-DE/narrator/rewards/common.praise.0.mp3",
-  "hash": "c96b4de09617"
+  "hash": "c96b4de09617",
+  "duration": 1.44,
+  "take": 1,
+  "audioSha": "ac82982cebcd"
  },
  {
   "id": "common.praise.1",
@@ -120,7 +138,10 @@
   "text": "Toll gemacht!",
   "emotion": "proud",
   "file": "audio/de-DE/narrator/rewards/common.praise.1.mp3",
-  "hash": "c4bc166a2ecf"
+  "hash": "c4bc166a2ecf",
+  "duration": 1.23,
+  "take": 1,
+  "audioSha": "2d52ed0c497f"
  },
  {
   "id": "common.praise.2",
@@ -129,7 +150,10 @@
   "text": "Klasse! Du bist echt schlau!",
   "emotion": "proud",
   "file": "audio/de-DE/narrator/rewards/common.praise.2.mp3",
-  "hash": "4cf9a278f80d"
+  "hash": "4cf9a278f80d",
+  "duration": 2.69,
+  "take": 1,
+  "audioSha": "506323ecd213"
  },
  {
   "id": "common.praise.3",
