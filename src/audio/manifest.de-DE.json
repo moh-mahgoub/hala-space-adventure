@@ -3043,7 +3043,9 @@
   "emotion": "storytelling",
   "file": "audio/de-DE/narrator/stories/story.sun.0.mp3",
   "hash": "472b1ee167ff",
-  "take": 1
+  "take": 2,
+  "duration": 8.36,
+  "audioSha": "21b902582046"
  },
  {
   "id": "story.sun.1",
