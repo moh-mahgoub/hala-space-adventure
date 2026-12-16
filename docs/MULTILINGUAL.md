@@ -29,4 +29,14 @@ No new network requests at runtime besides same-origin manifest chunks and clips
 ## Not verified here
 
 - Physical devices (iPad/iPhone Safari) — only Playwright emulation.
-- English/German recordings — see the audio status in the PR; until recorded, those languages show captions (the release gate blocks deployment until every language is complete).
+- Listening by a person: every clip was checked automatically (`npm run audio:verify`, an audio model transcribes each clip and compares the words), and faulty takes were re-recorded, but a parent should still listen to a sample in each language.
+
+## Narration status
+
+| Language | Clips | Size | Voices |
+|---|---|---|---|
+| ar-EG | 376/376 (375 unchanged + `zizo.translator`) | 13 MB | Sulafat / Puck |
+| en-US | 376/376 | 15 MB | Sulafat / Puck, General American direction |
+| de-DE | 376/376 | 15 MB | Sulafat / Puck, Hochdeutsch direction |
+
+Generation cost ≈ $2.90 at Gemini list prices across all runs (daily limit: 100 requests per project per model, so it was spread over two days). Transcript check: every clip's words match its script, apart from accepted spelling-only differences (“nochmal”/“noch mal”, numerals read as digits, hyphenation).
