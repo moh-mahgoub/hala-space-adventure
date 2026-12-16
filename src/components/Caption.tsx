@@ -1,6 +1,7 @@
 import { useNarrator } from '../audio'
 import { useSettings } from '../state/settings'
 import { Zizo } from './Zizo'
+import { LOCALE_META, usePack } from '../i18n'
 
 /** The storyteller's small badge: a warm moon and star (she is heard, not seen). */
 function StorytellerBadge({ size = 44 }: { size?: number }) {
@@ -20,6 +21,7 @@ function StorytellerBadge({ size = 44 }: { size?: number }) {
 export function Caption() {
   const { text, speaker } = useNarrator()
   const { captions } = useSettings()
+  const { text: t, locale } = usePack()
   if (!captions || !text) return null
   const zizo = speaker === 'zizo'
   return (
@@ -37,8 +39,8 @@ export function Caption() {
         }`}
       >
         {zizo ? <Zizo size={44} talking className="shrink-0" /> : <StorytellerBadge />}
-        <p className="text-lg leading-snug font-bold sm:text-2xl" dir="rtl">
-          <span className="sr-only">{zizo ? 'زيزو: ' : 'الحكّاءة: '}</span>
+        <p className="text-lg leading-snug font-bold sm:text-2xl" dir={LOCALE_META[locale].dir}>
+          <span className="sr-only">{zizo ? t.app.zizo : t.app.storyteller}</span>
           {text}
         </p>
       </div>

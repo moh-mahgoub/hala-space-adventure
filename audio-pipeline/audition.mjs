@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { finishClip, hasFfmpeg } from './lib/audio.mjs'
 import { estimate } from './lib/cost.mjs'
 import { loadEnv } from './lib/env.mjs'
-import { CHARACTERS, EMOTION_HINT } from './characters.mjs'
+import { CHARACTERS, CHARACTERS_BY_LOCALE, EMOTION_HINT } from './characters.mjs'
 import { ALL_AUDITION_LINES, CANDIDATES } from './auditions.mjs'
 import * as gemini from './providers/gemini.mjs'
 import * as elevenlabs from './providers/elevenlabs.mjs'
@@ -63,9 +63,9 @@ async function resolveVoices(provider, cand, dryRun) {
   return out
 }
 
-export function directionFor(provider, line) {
+export function directionFor(provider, line, locale = 'ar-EG') {
   const emo = EMOTION_HINT[line.emotion] ?? { en: line.emotion, tag: '' }
-  if (provider === 'gemini') return `${CHARACTERS[line.speaker].direction} Emotion: ${emo.en}.`
+  if (provider === 'gemini') return `${(CHARACTERS_BY_LOCALE[locale] ?? CHARACTERS)[line.speaker].direction} Emotion: ${emo.en}.`
   if (provider === 'elevenlabs') return emo.tag
   return null
 }
@@ -99,8 +99,8 @@ export async function withRetries(fn, label, tries = 6) {
 }
 
 /** Direction for a multi-line take: character + each line's mood, in order. */
-export function batchDirectionFor(provider, lines) {
-  const ch = CHARACTERS[lines[0].speaker]
+export function batchDirectionFor(provider, lines, locale = 'ar-EG') {
+  const ch = (CHARACTERS_BY_LOCALE[locale] ?? CHARACTERS)[lines[0].speaker]
   const moods = lines.map((l, i) => `${i + 1}. ${(EMOTION_HINT[l.emotion] ?? { en: l.emotion }).en}`).join('; ')
   return `${ch.direction} The transcript has ${lines.length} separate lines: perform them in order, pausing for about two seconds between lines. Mood of each line: ${moods}.`
 }

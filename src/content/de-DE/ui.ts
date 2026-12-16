@@ -1,0 +1,33 @@
+import type { UiPack } from '../../i18n/types'
+
+/** Kurze Beschriftungen (immer mit Symbol und Sprache kombiniert). */
+export const ui: UiPack = {
+  appName: 'Halas Weltraumabenteuer',
+  tagline: 'Komm, {name}, wir entdecken den Weltraum!',
+  start: 'Los geht’s!',
+  home: 'Start',
+  back: 'Zurück',
+  replay: 'Nochmal hören',
+  next: 'Weiter',
+  prev: 'Zurück',
+  soundOn: 'Ton ist an',
+  soundOff: 'Ton ist aus',
+  fullscreen: 'Vollbild',
+  explore: 'Weltraum',
+  story: 'Geschichte',
+  games: 'Spiele',
+  map: 'Meine Karte',
+  tour: 'Rundreise mit Zizo',
+  playAgain: 'Nochmal spielen',
+  stars: 'Sterne',
+  chapters: 'Kapitel',
+  continue: 'Weiter',
+  easy: 'Leicht',
+  harder: 'Etwas schwerer',
+  day: 'Tag',
+  night: 'Nacht',
+  spinLeft: 'Drehen',
+  facts: 'Spannende Fakten',
+  activityDone: 'Geschafft!',
+  parentHold: 'Für Erwachsene: gedrückt halten',
+}

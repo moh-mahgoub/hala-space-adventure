@@ -3,6 +3,9 @@ import { narrator, say, sfx } from '../audio'
 import { AstronautCharacter } from '../components/character/AstronautCharacter'
 import { react } from '../profile/reactions'
 import { PlanetArt } from '../components/PlanetArt'
+import { pack } from '../i18n'
+import { fill } from '../content/lines'
+import { settingsStore } from '../state/settings'
 import { Stage, type ActivityProps } from './common'
 
 const TAU = Math.PI * 2
@@ -69,7 +72,7 @@ export function MoonActivity({ onDone }: ActivityProps) {
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
           data-testid="moon-orbit"
-          aria-label="مدار القمر حوالين الأرض"
+          aria-label={pack().text.activities.moonOrbit}
           role="img"
         >
           <circle r={R} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={2} strokeDasharray="3 5" />
@@ -97,7 +100,7 @@ export function MoonActivity({ onDone }: ActivityProps) {
         <div className="flex gap-6">
           <button
             type="button"
-            aria-label="لفّي القمر"
+            aria-label={pack().text.activities.moonDrag}
             data-testid="moon-step"
             className="btn-pop glass h-16 rounded-full px-6 text-2xl font-bold"
             onClick={() => {
@@ -110,7 +113,7 @@ export function MoonActivity({ onDone }: ActivityProps) {
         </div>
       </div>
       {landed && (
-        <div className="anim-fade absolute inset-x-0 bottom-0 h-[46%] overflow-hidden" data-testid="moon-landing" aria-label="حلا حطت العلم على القمر" role="img">
+        <div className="anim-fade absolute inset-x-0 bottom-0 h-[46%] overflow-hidden" data-testid="moon-landing" aria-label={fill(pack().text.activities.moonFlag, settingsStore.get().childName)} role="img">
           {/* the Moon's surface */}
           <div className="absolute -bottom-[60%] left-1/2 aspect-square w-[130%] -translate-x-1/2">
             <PlanetArt id="moon" />

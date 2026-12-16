@@ -1,5 +1,6 @@
 import { ALL_BODY_IDS, PLANET_IDS, isBodyId, type BodyId } from '../data/planets'
 import { createPersistedStore, useStore } from './store'
+import { pack } from '../i18n'
 
 /**
  * Learning progress. Stars are a finite set of achievements (each earned once),
@@ -61,20 +62,32 @@ export function allStarKeys(storyChapterIds: string[]): string[] {
   ]
 }
 
+export type BadgeId = 'first' | 'sunmoon' | 'explorer' | 'scientist' | 'gamer' | 'story' | 'pluto'
+
 export interface Badge {
-  id: string
+  id: BadgeId
   icon: string
-  title: string
+  /** in the active language (the id never changes) */
+  readonly title: string
   earned: (p: Progress) => boolean
 }
 
+const badge = (id: BadgeId, icon: string, earned: (p: Progress) => boolean): Badge => ({
+  id,
+  icon,
+  get title() {
+    return pack().text.badges[id]
+  },
+  earned,
+})
+
 export const BADGES: Badge[] = [
-  { id: 'first', icon: '🚀', title: 'أول رحلة', earned: (p) => p.visited.length > 0 },
-  { id: 'sunmoon', icon: '🌞', title: 'صاحبة الشمس والقمر', earned: (p) => p.visited.includes('sun') && p.visited.includes('moon') },
-  { id: 'explorer', icon: '🪐', title: 'مستكشفة الكواكب', earned: (p) => visitedAllPlanets(p) },
-  { id: 'scientist', icon: '🔬', title: 'عالمة صغيرة', earned: (p) => p.stars.filter((s) => s.startsWith('activity:')).length >= 5 },
-  { id: 'gamer', icon: '🎮', title: 'بطلة الألعاب', earned: (p) => GAME_IDS.every((g) => p.stars.includes(`game:${g}`)) },
-  { id: 'story', icon: '📖', title: 'حكاية الكواكب', earned: (p) => p.stars.includes('story:home') },
+  badge('first', '🚀', (p) => p.visited.length > 0),
+  badge('sunmoon', '🌞', (p) => p.visited.includes('sun') && p.visited.includes('moon')),
+  badge('explorer', '🪐', (p) => visitedAllPlanets(p)),
+  badge('scientist', '🔬', (p) => p.stars.filter((s) => s.startsWith('activity:')).length >= 5),
+  badge('gamer', '🎮', (p) => GAME_IDS.every((g) => p.stars.includes(`game:${g}`))),
+  badge('story', '📖', (p) => p.stars.includes('story:home')),
   /** the secret mission: found the heart on the dwarf planet Pluto */
-  { id: 'pluto', icon: '🤍', title: 'شارة مستكشفة بلوتو', earned: (p) => p.stars.includes('activity:pluto') },
+  badge('pluto', '🤍', (p) => p.stars.includes('activity:pluto')),
 ]

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { narrator, say, sfx } from '../audio'
 import { react } from '../profile/reactions'
 import { PlanetArt } from '../components/PlanetArt'
+import { pack } from '../i18n'
 import { ProgressDots, Stage, TapHint, type ActivityProps } from './common'
 
 const SMALL = ['mercury', 'venus', 'earth', 'mars'] as const
@@ -44,7 +45,7 @@ export function SunActivity({ onDone }: ActivityProps) {
       <button
         type="button"
         data-testid="activity-target"
-        aria-label="دوسي على الشمس"
+        aria-label={pack().text.activities.sunTap}
         onClick={tap}
         className="btn-pop relative aspect-square"
         style={{ width: 'min(70%, 70vh)' }}
@@ -58,7 +59,7 @@ export function SunActivity({ onDone }: ActivityProps) {
         />
         <PlanetArt id="sun" rays spin style={{ transform: `scale(${1 + glow * 0.04})`, transition: 'transform .4s' }} />
       </button>
-      <ProgressDots total={3} done={Math.min(taps, 3)} label="نور الشمس" />
+      <ProgressDots total={3} done={Math.min(taps, 3)} label={pack().text.activities.sunLight} />
     </Stage>
   )
 }

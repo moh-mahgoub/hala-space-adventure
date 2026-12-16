@@ -5,6 +5,7 @@
  *   • slider and buttons for precise control (and keyboard arrows)
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { usePack } from '../../i18n'
 import { clampCrop, drawRect, zoomTo, MAX_ZOOM, MIN_ZOOM, type Crop } from '../../profile/crop'
 
 const FRAME = 300
@@ -26,6 +27,7 @@ export function PhotoCropEditor({
   onCancel: () => void
   busy?: boolean
 }) {
+  const c = usePack().text.crop
   const [crop, setCrop] = useState<Crop>(() => clampCrop(w, h, initial))
   const url = useMemo(() => URL.createObjectURL(original), [original])
   useEffect(() => () => URL.revokeObjectURL(url), [url])
@@ -65,11 +67,15 @@ export function PhotoCropEditor({
   return (
     <div className="flex flex-col items-center gap-3" data-testid="crop-editor">
       <p className="text-center text-base text-white/80">
-        حرّك الصورة بصباعك وكبّرها بصباعين، لحد ما الوش ييجي جوه الدايرة.
-        <br />
-        <span dir="ltr" className="text-sm text-white/60">
-          Drag to move · pinch or use the slider to zoom · fit the face inside the circle
-        </span>
+        {c.help[0]}
+        {c.help[1] && (
+          <>
+            <br />
+            <span dir="ltr" className="text-sm text-white/60">
+              {c.help[1]}
+            </span>
+          </>
+        )}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-4">
         <div
@@ -79,7 +85,7 @@ export function PhotoCropEditor({
           data-testid="crop-frame"
           tabIndex={0}
           role="application"
-          aria-label="Crop area: drag to move, pinch to zoom, or use arrow keys"
+          aria-label={c.area}
           onKeyDown={(e) => {
             const k: Record<string, [number, number]> = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, -0.02], ArrowDown: [0, 0.02] }
             if (k[e.key]) {
@@ -130,11 +136,11 @@ export function PhotoCropEditor({
               <img src={url} alt="" className="absolute max-w-none" style={imgStyle} />
             </div>
           </div>
-          <span className="text-sm text-white/70">معاينة · Preview</span>
+          <span className="text-sm text-white/70">{c.preview}</span>
         </div>
       </div>
       <div className="flex w-full max-w-sm items-center gap-3">
-        <button type="button" aria-label="تصغير (Zoom out)" className="h-12 w-12 rounded-full bg-white/10 text-2xl" onClick={() => setCrop((c) => zoomTo(w, h, c, c.zoom - 0.2))}>
+        <button type="button" aria-label={c.zoomOut} className="h-12 w-12 rounded-full bg-white/10 text-2xl" onClick={() => setCrop((c) => zoomTo(w, h, c, c.zoom - 0.2))}>
           −
         </button>
         <input
@@ -144,20 +150,20 @@ export function PhotoCropEditor({
           step={0.01}
           value={crop.zoom}
           onChange={(e) => setCrop((c) => zoomTo(w, h, c, Number(e.target.value)))}
-          aria-label="Zoom"
+          aria-label={c.zoom}
           data-testid="crop-zoom"
           className="flex-1 accent-violet-400"
         />
-        <button type="button" aria-label="تكبير (Zoom in)" className="h-12 w-12 rounded-full bg-white/10 text-2xl" onClick={() => setCrop((c) => zoomTo(w, h, c, c.zoom + 0.2))}>
+        <button type="button" aria-label={c.zoomIn} className="h-12 w-12 rounded-full bg-white/10 text-2xl" onClick={() => setCrop((c) => zoomTo(w, h, c, c.zoom + 0.2))}>
           +
         </button>
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <button type="button" onClick={() => setCrop(clampCrop(w, h, { x: 0, y: 0, zoom: 1 }))} className="rounded-xl bg-white/10 px-4 py-3 font-bold">
-          ↺ توسيط (Reset)
+          {c.reset}
         </button>
         <button type="button" onClick={onCancel} className="rounded-xl bg-white/10 px-4 py-3 font-bold">
-          إلغاء (Cancel)
+          {c.cancel}
         </button>
         <button
           type="button"
@@ -166,7 +172,7 @@ export function PhotoCropEditor({
           data-testid="crop-save"
           className="rounded-xl bg-emerald-400 px-6 py-3 font-extrabold text-night-900 disabled:opacity-50"
         >
-          {busy ? '…' : '✓ حفظ (Save)'}
+          {busy ? '…' : c.save}
         </button>
       </div>
     </div>

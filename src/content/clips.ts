@@ -11,9 +11,8 @@
  * audio-pipeline/build-manifest.mjs), so the two can never disagree.
  */
 import { BODIES, PLANET_IDS, TOUR_ORDER, type BodyId } from '../data/planets'
+import { bodyRef, pack, withLocale, type Locale } from '../i18n'
 import { DEFAULT_CHILD_NAME, fill, templateFor, type Line, type Params } from './lines'
-import { script } from './script'
-import { STORY } from './story'
 
 export type Speaker = 'narrator' | 'zizo'
 
@@ -28,29 +27,13 @@ export interface ClipDef {
 }
 
 /**
- * Pronunciation help for the voice. Applied only to the listed clips (so
- * recordings that already sound right are not re-recorded). Display text never changes.
+ * Pronunciation help for the voice (per language, see each content pack's
+ * `pronunciation`). Applied only to the listed clips, so recordings that
+ * already sound right are not re-recorded. Display text never changes.
  */
-export const PRONUNCIATION: { from: string; to: string; ids: string[] }[] = [
-  {
-    // «المشتري» — guide the voice to el-moshtari
-    from: 'المشتري',
-    to: 'المُشْتَرِي',
-    ids: [
-      'games.find.correct.jupiter',
-      'games.order.wrong.jupiter',
-      'games.size.question.jupiter.earth',
-      'games.size.question.jupiter.mars',
-      'games.size.question.jupiter.uranus',
-      'games.size.question.jupiter.neptune',
-      'story.jupiter.0',
-    ],
-  },
-]
-
 export function synthTextFor(id: string, text: string): string | undefined {
   let out = text
-  for (const p of PRONUNCIATION) if (p.ids.includes(id)) out = out.split(p.from).join(p.to)
+  for (const p of pack().pronunciation) if (p.ids.includes(id)) out = out.split(p.from).join(p.to)
   return out === text ? undefined : out
 }
 
@@ -79,6 +62,7 @@ const ZIZO_EMOTION: Record<string, string> = {
   'reactions.sticker': 'celebrating',
   'zizo.pluto.jacket': 'silly',
   'zizo.pluto.heartFound': 'laughing',
+  'zizo.translator': 'playful',
 }
 
 /** Narrator lines whose emotion isn't implied by their id pattern. */
@@ -89,7 +73,7 @@ const NARRATOR_EMOTION: Record<string, string> = {
 
 function storyStep(id: string) {
   const [, chapterId, idx] = id.split('.')
-  return STORY.find((c) => c.id === chapterId)?.steps[Number(idx)]
+  return pack().story.find((c) => c.id === chapterId)?.steps[Number(idx)]
 }
 
 export function voiceOf(id: string): { speaker: Speaker; emotion: string } {
@@ -114,9 +98,12 @@ export function voiceOf(id: string): { speaker: Speaker; emotion: string } {
 
 // ── expansions for lines with game-time blanks ───────────────────────────
 
-const name = (id: BodyId) => BODIES[id].nameAr
-const thisIsText = (id: BodyId) => `${BODIES[id].genderAr === 'f' ? 'دي' : 'ده'} ${name(id)}.`
-const ORDINALS = script.common.ordinals
+/** the body as it sits inside a sentence («زحل», “the Sun”, „die Erde“) */
+const name = (id: BodyId) => bodyRef(id)
+const thisIsText = (id: BodyId) => pack().thisIs(id)
+/** «زحل!», “The Sun!”, „Die Sonne!“ */
+const namedText = (id: BodyId) => fill('{planet}!', '', { planet: name(id) })
+const sizeQuestionText = (a: BodyId, b: BodyId) => fill(templateFor('games.size.question'), '', { a: name(a), b: name(b) })
 
 /** Templates whose blanks are expanded per body: id → bodies it is recorded for. */
 const PER_BODY: Record<string, readonly BodyId[]> = {
@@ -150,7 +137,7 @@ const COMPOSED_ONLY = new Set(['games.find.wrong', 'games.shadow.wrong', 'games.
 function paramsFor(template: string, body: BodyId): Params {
   const p: Params = { planet: name(body) }
   const order = BODIES[body].order
-  if (template.includes('{ordinal}') && order) p.ordinal = ORDINALS[order - 1]
+  if (template.includes('{ordinal}') && order) p.ordinal = pack().script.common.ordinals[order - 1]
   return p
 }
 
@@ -162,8 +149,9 @@ function staticScriptIds(): string[] {
     if (typeof o === 'string') ids.push(p.join('.'))
     else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, [...p, k])
   }
+  const { script, story } = pack()
   walk(script, [])
-  for (const c of STORY)
+  for (const c of story)
     c.steps.forEach((s, i) => {
       ids.push(`story.${c.id}.${i}`)
       if ('done' in s) ids.push(`story.${c.id}.${i}.done`)
@@ -173,7 +161,9 @@ function staticScriptIds(): string[] {
   return ids.filter((id) => !id.includes('factIcons') && !id.startsWith('games.names') && !id.startsWith('common.ordinals'))
 }
 
-export function allClips(): ClipDef[] {
+/** Every clip of one language's library (default: the active language). */
+export function allClips(locale?: Locale): ClipDef[] {
+  if (locale) return withLocale(locale, () => allClips())
   const out: ClipDef[] = []
   const add = (id: string, text: string, voiceId = id) => {
     const synthText = synthTextFor(id, text)
@@ -189,8 +179,8 @@ export function allClips(): ClipDef[] {
     add(id, fill(template, DEFAULT_CHILD_NAME))
   }
   for (const b of TOUR_ORDER) add(`common.thisIs.${b}`, thisIsText(b), 'common.thisIs')
-  for (const b of TOUR_ORDER) add(`common.names.${b}`, `${name(b)}!`, 'common.names')
-  for (const [a, b] of sizePairs()) add(`games.size.question.${a}.${b}`, `مين أكبر: ${name(a)} ولا ${name(b)}؟`, 'games.size.question')
+  for (const b of TOUR_ORDER) add(`common.names.${b}`, namedText(b), 'common.names')
+  for (const [a, b] of sizePairs()) add(`games.size.question.${a}.${b}`, sizeQuestionText(a, b), 'games.size.question')
   return out
 }
 
@@ -228,8 +218,9 @@ export function clipsForLine(line: Line, childName: string): ClipPlay[] {
   if (id === 'games.size.question') {
     const a = bodyParam(line.params, 'aId')
     const b = bodyParam(line.params, 'bId')
-    if (a && b) return [caption(`games.size.question.${a}.${b}`, `مين أكبر: ${name(a)} ولا ${name(b)}؟`)]
+    if (a && b) return [caption(`games.size.question.${a}.${b}`, sizeQuestionText(a, b))]
   }
-  if (id === 'common.names' && planet) return [caption(`common.names.${planet}`, `${name(planet)}!`)]
+  if (id === 'common.names' && planet) return [caption(`common.names.${planet}`, namedText(planet))]
+  // the template is looked up again, so a line made before a language switch is said in the new language
   return [caption(id, fill(line.template, childName, line.params))]
 }

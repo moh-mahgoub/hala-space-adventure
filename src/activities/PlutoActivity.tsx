@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { line, narrator, sfx, useNarrator } from '../audio'
 import { PlanetArt } from '../components/PlanetArt'
 import { BODIES } from '../data/planets'
+import { bodyName, pack } from '../i18n'
 import { Stage, TapHint, type ActivityProps } from './common'
 
 /** Texture rotation that puts Pluto's heart (Tombaugh Regio) in the middle of the disk. */
@@ -58,7 +59,7 @@ export function PlutoActivity({ onDone }: ActivityProps) {
           <button
             type="button"
             data-testid="pluto-disk"
-            aria-label="بلوتو"
+            aria-label={bodyName('pluto')}
             className="absolute inset-0 rounded-full"
             onClick={() => {
               setLastTap(Date.now())
@@ -68,14 +69,14 @@ export function PlutoActivity({ onDone }: ActivityProps) {
               }
             }}
           >
-            <PlanetArt id="pluto" rotation={HEART_FRONT} title="بلوتو" />
+            <PlanetArt id="pluto" rotation={HEART_FRONT} title={bodyName('pluto')} />
           </button>
           {/* the heart sits just above the centre of the disk */}
           <button
             type="button"
             data-testid="pluto-heart"
             data-hinted={hints >= 2 ? 'yes' : 'no'}
-            aria-label="الشكل اللي شبه القلب على بلوتو"
+            aria-label={pack().text.pluto.heart}
             onClick={tapHeart}
             className="absolute top-[44%] left-1/2 aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full"
           >
@@ -97,7 +98,7 @@ export function PlutoActivity({ onDone }: ActivityProps) {
               </span>
             )}
           </button>
-          {found && <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xl font-bold">بلوتو</span>}
+          {found && <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xl font-bold">{bodyName('pluto')}</span>}
         </div>
         {found && (
           <div
@@ -105,8 +106,8 @@ export function PlutoActivity({ onDone }: ActivityProps) {
             style={{ width: `calc(min(40%, 46vh) / ${ratio})`, maxWidth: '48%' }}
             data-testid="pluto-moon-compare"
           >
-            <PlanetArt id="moon" title="القمر" />
-            <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xl font-bold">القمر</span>
+            <PlanetArt id="moon" title={bodyName('moon')} />
+            <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xl font-bold">{bodyName('moon')}</span>
           </div>
         )}
       </div>

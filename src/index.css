@@ -4,6 +4,7 @@
 @import '@fontsource/baloo-bhaijaan-2/arabic-800.css';
 @import '@fontsource/baloo-bhaijaan-2/latin-500.css';
 @import '@fontsource/baloo-bhaijaan-2/latin-700.css';
+@import '@fontsource/baloo-bhaijaan-2/latin-800.css';
 
 @theme {
   --font-sans: 'Baloo Bhaijaan 2', 'Geeza Pro', 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
@@ -511,4 +512,10 @@ html[data-motion='reduce'] *::after {
     transform: translateX(0);
     opacity: 1;
   }
+}
+
+/* Direction-dependent arrows (back/next) point the right way in LTR languages.
+   Scenes, orbits and planet art are never mirrored. */
+[dir='ltr'] .dir-flip {
+  transform: scaleX(-1);
 }

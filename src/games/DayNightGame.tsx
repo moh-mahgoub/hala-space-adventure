@@ -7,8 +7,7 @@ import { say, sfx } from '../audio'
 import { HalaAvatar } from '../components/HalaAvatar'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
-import { script } from '../content/script'
-import { ui } from '../content/ui'
+import { usePack } from '../i18n'
 import { useReducedMotion } from '../hooks'
 import { earn } from '../state/rewards'
 import { react } from '../profile/reactions'
@@ -32,6 +31,7 @@ function EarthTopView() {
 }
 
 export function DayNightGame() {
+  const { script, ui, text } = usePack()
   const reduced = useReducedMotion()
   const [angle, setAngle] = useState(-0.7) // house starts in daylight, upper right
   const [auto, setAuto] = useState(false)
@@ -104,7 +104,7 @@ export function DayNightGame() {
           className="h-full min-h-0 w-full flex-1 touch-none"
           role="slider"
           tabIndex={0}
-          aria-label="لفّي الأرض"
+          aria-label={text.games.spinEarth}
           aria-valuemin={0}
           aria-valuemax={360}
           aria-valuenow={Math.round(((deg % 360) + 360) % 360)}
@@ -185,7 +185,7 @@ export function DayNightGame() {
           className="btn-pop glass rounded-full px-6 py-3 text-xl font-bold"
           data-testid="auto-spin"
         >
-          {auto ? '⏸️ وقّفي' : '🔄 لفّيها لوحدها'}
+          {auto ? text.games.pause : text.games.autoSpin}
         </button>
       </div>
     </div>

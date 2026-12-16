@@ -14,3 +14,21 @@ export const VOICES = {
     fx: 'zizo-light',
   },
 }
+
+/**
+ * Voices per language. The same two Gemini voices keep the characters
+ * recognisable across languages (Gemini voices are multilingual); Arabic is the
+ * approved set above, untouched. Change a language's entry only if that
+ * language's evaluation shows a real problem.
+ */
+export const VOICES_BY_LOCALE = {
+  'ar-EG': VOICES,
+  'en-US': VOICES,
+  'de-DE': VOICES,
+}
+
+export function voicesFor(locale = 'ar-EG') {
+  const v = VOICES_BY_LOCALE[locale]
+  if (!v) throw new Error(`no voices configured for ${locale}`)
+  return v
+}

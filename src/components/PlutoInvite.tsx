@@ -9,10 +9,13 @@ import { sfx, useNarrator } from '../audio'
 import { navigate } from '../router'
 import { PlanetArt } from './PlanetArt'
 import { Zizo } from './Zizo'
+import { pack, usePack } from '../i18n'
 
-export const PLUTO_INVITE_TITLE = 'المهمة السرية: اكتشفي قلب بلوتو!'
+/** «المهمة السرية: اكتشفي قلب بلوتو!» in the active language */
+export const plutoInviteTitle = () => pack().text.pluto.inviteTitle
 
 export function PlutoInvite({ tour, onClose }: { tour: boolean; onClose: () => void }) {
+  const { text } = usePack()
   const { clipId } = useNarrator()
   const [dressed, setDressed] = useState(false)
 
@@ -29,12 +32,12 @@ export function PlutoInvite({ tour, onClose }: { tour: boolean; onClose: () => v
     <div
       data-testid="pluto-invite"
       role="dialog"
-      aria-label={PLUTO_INVITE_TITLE}
+      aria-label={text.pluto.inviteTitle}
       className="anim-pop absolute inset-x-3 bottom-14 z-20 flex items-center gap-3 rounded-[2rem] border-4 border-sky-200/70 bg-gradient-to-b from-indigo-800/95 to-night-900/95 p-3 shadow-2xl sm:inset-x-8"
     >
       <button
         type="button"
-        aria-label="بعدين"
+        aria-label={text.pluto.later}
         data-testid="pluto-invite-close"
         onClick={onClose}
         className="btn-pop absolute -top-4 -left-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-2xl font-bold"
@@ -43,7 +46,7 @@ export function PlutoInvite({ tour, onClose }: { tour: boolean; onClose: () => v
       </button>
       <Zizo size={84} outfit={dressed ? 'winter' : 'none'} className="shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-        <p className="text-lg leading-snug font-extrabold text-sky-100 sm:text-xl">🤫 {PLUTO_INVITE_TITLE}</p>
+        <p className="text-lg leading-snug font-extrabold text-sky-100 sm:text-xl">🤫 {text.pluto.inviteTitle}</p>
         <button
           type="button"
           data-testid="pluto-invite-go"
@@ -56,7 +59,7 @@ export function PlutoInvite({ tour, onClose }: { tour: boolean; onClose: () => v
           {/* the ring pulses, not the button, so it stays easy to hit */}
           <span className="anim-pulse-glow pointer-events-none absolute inset-[-6px] rounded-full border-4 border-sky-200" aria-hidden />
           <PlanetArt id="pluto" size={48} />
-          يلا نكتشف بلوتو!
+          {text.pluto.go}
         </button>
       </div>
     </div>

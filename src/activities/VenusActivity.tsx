@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { sfx } from '../audio'
+import { pack } from '../i18n'
 import { ProgressDots, Stage, type ActivityProps } from './common'
 
 const CLOUDS = [
@@ -59,7 +60,7 @@ export function VenusActivity({ onDone }: ActivityProps) {
               key={i}
               type="button"
               data-testid={`cloud-${i}`}
-              aria-label="سحابة"
+              aria-label={pack().text.activities.cloud}
               disabled={isGone}
               onClick={() => tap(i)}
               className="absolute transition-all duration-700 ease-out"
@@ -88,7 +89,7 @@ export function VenusActivity({ onDone }: ActivityProps) {
           )
         })}
       </div>
-      <ProgressDots total={CLOUDS.length} done={gone.length} label="السحاب" />
+      <ProgressDots total={CLOUDS.length} done={gone.length} label={pack().text.activities.clouds} />
     </Stage>
   )
 }

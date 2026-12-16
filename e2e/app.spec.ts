@@ -29,7 +29,7 @@ test('loads with no errors, assets under the GitHub Pages base path, RTL Arabic'
   const requests: string[] = []
   page.on('request', (r) => requests.push(r.url()))
   await page.goto('./')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar-EG')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   await expect(page.getByRole('heading', { name: 'رحلة حلا في الفضاء' })).toBeVisible()
   await page.waitForLoadState('networkidle')

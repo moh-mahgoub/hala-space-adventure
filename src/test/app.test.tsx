@@ -21,7 +21,7 @@ describe('App shell', () => {
     const { container } = render(<App />)
     const root = container.firstElementChild!
     expect(root).toHaveAttribute('dir', 'rtl')
-    expect(root).toHaveAttribute('lang', 'ar')
+    expect(root).toHaveAttribute('lang', 'ar-EG')
     expect(screen.getByRole('heading', { name: 'رحلة حلا في الفضاء' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'يلا نبدأ!' }))
     expect(screen.getByTestId('home-screen')).toBeInTheDocument()

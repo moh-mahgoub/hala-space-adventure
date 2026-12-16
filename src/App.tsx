@@ -20,6 +20,7 @@ import { AvatarReaction } from './components/character/AvatarReaction'
 import { react } from './profile/reactions'
 import { narrator } from './audio'
 import { AstronautCharacter } from './components/character/AstronautCharacter'
+import { LOCALE_META, applyDocumentLocale, localName, tf, useLocale, usePack } from './i18n'
 
 function routeKey(r: Route): string {
   switch (r.name) {
@@ -57,7 +58,10 @@ export function App() {
   const route = useRoute()
   const reduced = useReducedMotion()
   const progress = useProgress()
-  const { childName } = useSettings()
+  const { childName: rawName } = useSettings()
+  const locale = useLocale()
+  const { text } = usePack()
+  const childName = localName(rawName)
   const [started, setStarted] = useState(false)
   const [celebrate, setCelebrate] = useState(false)
 
@@ -71,8 +75,9 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    document.title = `رحلة ${childName} في الفضاء`
-  }, [childName])
+    applyDocumentLocale(locale)
+    document.title = tf(text.app.title, { name: childName })
+  }, [childName, locale, text])
 
   // One-time celebration after discovering all eight planets
   useEffect(() => {
@@ -87,12 +92,13 @@ export function App() {
   }, [progress, started])
 
   return (
-    <div className="app-bg fixed inset-0 overflow-hidden" dir="rtl" lang="ar">
+    <div className="app-bg fixed inset-0 overflow-hidden" dir={LOCALE_META[locale].dir} lang={LOCALE_META[locale].lang}>
       <Starfield />
       {!started ? (
         <StartScreen onStart={() => setStarted(true)} />
       ) : (
-        <main key={routeKey(route)} className="anim-zoom absolute inset-0">
+        // a new language re-mounts the screen (same route, same progress): only the immediate interaction restarts
+        <main key={`${routeKey(route)}:${locale}`} className="anim-zoom absolute inset-0">
           <Screen route={route} />
         </main>
       )}
@@ -100,9 +106,9 @@ export function App() {
       <StarToast />
       {started && <AvatarReaction />}
       {celebrate && (
-        <Celebration title={`مبروك يا كابتن ${childName}!`} icon="🪐" onClose={() => setCelebrate(false)}>
+        <Celebration title={tf(text.app.allPlanetsTitle, { name: childName })} icon="🪐" onClose={() => setCelebrate(false)}>
           <AstronautCharacter size={120} pose="dance" />
-          <p className="text-2xl font-bold">اكتشفتي المجموعة الشمسية كلها!</p>
+          <p className="text-2xl font-bold">{text.app.allPlanetsBody}</p>
         </Celebration>
       )}
     </div>

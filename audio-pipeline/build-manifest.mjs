@@ -7,11 +7,13 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { allClips } from '../src/content/clips.ts'
-import { audioFile, classify } from '../src/audio/manifest.ts'
+import { audioFile, classify, manifestPath } from '../src/audio/manifest.ts'
 import { estimate } from './lib/cost.mjs'
-import { VOICES } from './voices.config.mjs'
+import { voicesFor } from './voices.config.mjs'
 
-export const MANIFEST = 'src/audio/manifest.json'
+export const LOCALES = ['ar-EG', 'en-US', 'de-DE']
+/** the Arabic manifest (kept for existing callers) */
+export const MANIFEST = manifestPath('ar-EG')
 
 /**
  * Fingerprint of the recording itself (first 12 hex of SHA-256 of the MP3 bytes).
@@ -25,17 +27,20 @@ export function audioDigest(file) {
   return existsSync(p) ? createHash('sha256').update(readFileSync(p)).digest('hex').slice(0, 12) : undefined
 }
 
-export function clipHash(c) {
-  const v = VOICES[c.speaker]
+/** Describes what a recording SAYS and HOW (voice, emotion, text) — the same formula for every language. */
+export function clipHash(c, locale = 'ar-EG') {
+  const v = voicesFor(locale)[c.speaker]
   return createHash('sha1').update(`${v.provider}|${v.model}|${v.voice}|${v.fx}|${c.emotion}|${c.synthText ?? c.text}`).digest('hex').slice(0, 12)
 }
 
-export function buildManifest() {
-  const previous = existsSync(MANIFEST) ? Object.fromEntries(JSON.parse(readFileSync(MANIFEST, 'utf8')).map((e) => [e.id, e])) : {}
-  return allClips().map((c) => {
+/** One language's manifest, keeping durations of clips whose text and voice are unchanged. */
+export function buildManifest(locale = 'ar-EG') {
+  const file = manifestPath(locale)
+  const previous = existsSync(file) ? Object.fromEntries(JSON.parse(readFileSync(file, 'utf8')).map((e) => [e.id, e])) : {}
+  return allClips(locale).map((c) => {
     const { category } = classify(c.id)
-    const hash = clipHash(c)
-    const entry = { id: c.id, speaker: c.speaker, category, text: c.text, emotion: c.emotion, file: audioFile(c.speaker, category, c.id), hash }
+    const hash = clipHash(c, locale)
+    const entry = { id: c.id, speaker: c.speaker, category, text: c.text, emotion: c.emotion, file: audioFile(c.speaker, category, c.id, locale), hash }
     if (c.synthText) entry.synthText = c.synthText
     const prev = previous[c.id]
     if (prev?.take) entry.take = prev.take // how many times this clip has been recorded
@@ -48,12 +53,21 @@ export function buildManifest() {
   })
 }
 
+export function writeManifest(locale, entries) {
+  writeFileSync(manifestPath(locale), JSON.stringify(entries, null, 1) + '\n')
+}
+
+/** `npm run audio:manifest [-- --locale en-US]` (default: every language) */
 if (process.argv[1]?.endsWith('build-manifest.mjs')) {
-  const entries = buildManifest()
-  writeFileSync(MANIFEST, JSON.stringify(entries, null, 1) + '\n')
-  const chars = entries.reduce((s, e) => s + e.text.length, 0)
-  const count = (sp) => entries.filter((e) => e.speaker === sp).length
-  console.log(`Manifest: ${entries.length} clips (narrator ${count('narrator')}, zizo ${count('zizo')}), ${chars} characters`)
-  console.log(`Needing (re)generation: ${entries.filter((e) => !e.duration).length}`)
-  console.log(`Gemini estimate for a full pass: ≈ $${estimate('gemini', chars).usd} (list price)`)
+  const i = process.argv.indexOf('--locale')
+  const locales = i > 0 ? [process.argv[i + 1]] : LOCALES
+  for (const locale of locales) {
+    const entries = buildManifest(locale)
+    writeManifest(locale, entries)
+    const chars = entries.reduce((s, e) => s + e.text.length, 0)
+    const count = (sp) => entries.filter((e) => e.speaker === sp).length
+    console.log(`[${locale}] ${entries.length} clips (narrator ${count('narrator')}, zizo ${count('zizo')}), ${chars} characters`)
+    console.log(`[${locale}] needing (re)generation: ${entries.filter((e) => !e.duration).length}`)
+    console.log(`[${locale}] Gemini estimate for a full pass: ≈ $${estimate('gemini', chars).usd} (list price)`)
+  }
 }

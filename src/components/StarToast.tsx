@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { onStar } from '../state/rewards'
-import { ui } from '../content/ui'
+import { usePack } from '../i18n'
 
 /** "+1 ⭐" pop-up whenever a new star is earned. */
 export function StarToast() {
+  const { ui, text } = usePack()
   const [n, setN] = useState(0)
   const [visible, setVisible] = useState(false)
   useEffect(() => {
@@ -25,7 +26,7 @@ export function StarToast() {
       className="pointer-events-none fixed inset-x-0 z-50 flex justify-center"
       style={{ top: 'calc(var(--safe-top) + 5.5rem)' }}
       role="status"
-      aria-label="نجمة جديدة"
+      aria-label={text.app.newStar}
     >
       <div
         key={n}

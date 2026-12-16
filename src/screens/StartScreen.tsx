@@ -3,15 +3,17 @@ import { HalaAvatar } from '../components/HalaAvatar'
 import { PlayIcon } from '../components/Icons'
 import { Zizo } from '../components/Zizo'
 import { PlanetArt } from '../components/PlanetArt'
-import { ui } from '../content/ui'
 import { useSettings } from '../state/settings'
+import { localName, tf, usePack } from '../i18n'
+import { SpaceTranslator } from '../components/SpaceTranslator'
 
 /**
  * First screen: one giant button. The tap unlocks audio on iOS/Chrome
  * (no sound ever plays before this), then the storyteller and Zizo say hello.
  */
 export function StartScreen({ onStart }: { onStart: () => void }) {
-  const { childName } = useSettings()
+  const { ui, text } = usePack()
+  const childName = localName(useSettings().childName)
   const start = () => {
     unlockAudio()
     sfx('whoosh')
@@ -27,12 +29,13 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
       <div className="pointer-events-none absolute -right-10 -bottom-12 w-56 opacity-80 sm:w-72" aria-hidden>
         <PlanetArt id="earth" spin />
       </div>
+      <SpaceTranslator className="!absolute top-3 start-3" />
       <div className="relative flex items-end gap-2">
         <HalaAvatar size={120} pose="wave" className="anim-float" />
         <Zizo size={110} className="anim-float" talking={false} />
       </div>
       <h1 className="relative text-5xl leading-tight font-extrabold text-yellow-200 text-shadow sm:text-7xl">
-        رحلة {childName} في الفضاء
+        {tf(text.app.title, { name: childName })}
       </h1>
       <p className="relative text-2xl font-bold text-white/90 sm:text-3xl">{ui.tagline.replace('{name}', childName)}</p>
       <button
@@ -46,7 +49,7 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
         {ui.start}
       </button>
       <p className="relative mt-2 text-sm text-white/50" dir="ltr">
-        Hala’s Space Adventure · tap to start (sound will play)
+        {text.app.startHint}
       </p>
     </div>
   )

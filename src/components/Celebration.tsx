@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { sfx } from '../audio'
+import { pack } from '../i18n'
 import { useReducedMotion } from '../hooks'
 
 const COLORS = ['#ffd84a', '#ff6fae', '#4ee6b4', '#5ecbff', '#a78bfa', '#ffffff']
@@ -90,7 +91,7 @@ export function Celebration({
           className="btn-pop mt-2 rounded-full bg-gradient-to-b from-emerald-300 to-teal-500 px-10 py-3 text-2xl font-extrabold text-night-900 shadow-lg"
           onClick={onClose}
         >
-          هيييه! 🎉
+          {pack().text.app.hooray}
         </button>
       </div>
     </div>

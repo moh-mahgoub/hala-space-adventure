@@ -10,9 +10,8 @@ import { line, narrator, sfx } from '../audio'
 import { Celebration, Confetti } from '../components/Celebration'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
-import { script } from '../content/script'
-import { ui } from '../content/ui'
-import { BODIES, relativeToEarth, type BodyId } from '../data/planets'
+import { bodyName, bodyRef, fwd, pack, tf, usePack } from '../i18n'
+import { relativeToEarth, type BodyId } from '../data/planets'
 import { earn } from '../state/rewards'
 import { react } from '../profile/reactions'
 import { checkAnswer, makeChoiceRounds, makeSizeRounds, shouldHint, type ChoiceRound } from './logic'
@@ -28,8 +27,8 @@ function buildRounds(kind: ChoiceKind): ChoiceRound[] {
 
 function questionLine(kind: ChoiceKind, round: ChoiceRound) {
   if (kind === 'size')
-    return line('games.size.question', { a: BODIES[round.choices[0]].nameAr, b: BODIES[round.choices[1]].nameAr, aId: round.choices[0], bId: round.choices[1] })
-  return line(`games.${kind}.question`, { planet: BODIES[round.target].nameAr, planetId: round.target })
+    return line('games.size.question', { a: bodyRef(round.choices[0]), b: bodyRef(round.choices[1]), aId: round.choices[0], bId: round.choices[1] })
+  return line(`games.${kind}.question`, { planet: bodyRef(round.target), planetId: round.target })
 }
 
 export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
@@ -61,11 +60,11 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
       sfx('success')
       // alternate her catch-phrase with the other praise lines so it stays fresh
       const n = praiseIdx.current++
-      const cheer = react('correct', n % 2 === 0 ? {} : { line: line(`common.praise.${(n >> 1) % script.common.praise.length}`) })
+      const cheer = react('correct', n % 2 === 0 ? {} : { line: line(`common.praise.${(n >> 1) % pack().script.common.praise.length}`) })
       void narrator
         .say([
           cheer,
-          line(`games.${kind}.correct`, { planet: BODIES[round.target].nameAr, planetId: round.target }),
+          line(`games.${kind}.correct`, { planet: bodyRef(round.target), planetId: round.target }),
         ])
         .then((completed) => {
           if (!completed) return
@@ -85,8 +84,8 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
       window.setTimeout(() => setShake(null), 1000)
       const nextWrong = wrong.includes(id) ? wrong : [...wrong, id]
       setWrong(nextWrong)
-      const lines = [line(`games.${kind}.wrong`, { chosen: BODIES[id].nameAr, planet: BODIES[round.target].nameAr, chosenId: id, planetId: round.target })]
-      if (shouldHint(nextWrong.length)) lines.push(line(`games.${kind}.hint`, { planet: BODIES[round.target].nameAr, planetId: round.target }))
+      const lines = [line(`games.${kind}.wrong`, { chosen: bodyRef(id), planet: bodyRef(round.target), chosenId: id, planetId: round.target })]
+      if (shouldHint(nextWrong.length)) lines.push(line(`games.${kind}.hint`, { planet: bodyRef(round.target), planetId: round.target }))
       void narrator.say(lines)
     }
   }
@@ -112,6 +111,7 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
     setGame((g) => g + 1)
   }
 
+  const { script, ui, text } = usePack()
   const hint = shouldHint(wrong.length)
   const title = script.games.names[kind]
   const maxRel = Math.max(...round.choices.map(relativeToEarth))
@@ -121,7 +121,7 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
       <TopBar back={{ name: 'games' }} title={title} onReplay={() => ask(false)} />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 pb-20">
         {/* round progress */}
-        <div className="flex gap-2" role="progressbar" aria-valuemin={0} aria-valuemax={ROUNDS} aria-valuenow={index} aria-label="الجولات">
+        <div className="flex gap-2" role="progressbar" aria-valuemin={0} aria-valuemax={ROUNDS} aria-valuenow={index} aria-label={text.games.rounds}>
           {rounds.map((_, i) => (
             <span
               key={i}
@@ -143,9 +143,9 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
           </div>
         )}
         <p className="text-center text-3xl font-extrabold text-shadow sm:text-4xl" data-testid="question">
-          {kind === 'find' && <>فين {BODIES[round.target].nameAr}؟</>}
-          {kind === 'shadow' && <>ده ضل مين؟</>}
-          {kind === 'size' && <>مين أكبر؟</>}
+          {kind === 'find' && tf(text.games.findQuestion, { planet: bodyName(round.target) })}
+          {kind === 'shadow' && text.games.shadowQuestion}
+          {kind === 'size' && text.games.sizeQuestion}
         </p>
 
         <div className="flex w-full max-w-4xl items-end justify-center gap-[4vw]">
@@ -161,7 +161,7 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
                 type="button"
                 data-testid={`choice-${id}`}
                 data-target={isTarget ? 'yes' : 'no'}
-                aria-label={BODIES[id].nameAr}
+                aria-label={bodyName(id)}
                 onClick={() => choose(id)}
                 className={`btn-pop relative flex flex-col items-center gap-2 rounded-[2rem] p-3 transition-opacity ${
                   dim ? 'opacity-40' : ''
@@ -178,10 +178,10 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
                   </div>
                 </div>
                 {(solved || kind === 'size' || wrong.includes(id)) && (
-                  <span className="anim-fade text-2xl font-bold">{BODIES[id].nameAr}</span>
+                  <span className="anim-fade text-2xl font-bold">{bodyName(id)}</span>
                 )}
                 {wrong.includes(id) && !isTarget && (
-                  <span className="absolute top-2 left-2 text-2xl" aria-hidden>
+                  <span className="absolute top-2 end-2 text-2xl" aria-hidden>
                     🤔
                   </span>
                 )}
@@ -196,13 +196,13 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
             data-testid="next-round"
             className="btn-pop anim-pop rounded-full bg-gradient-to-b from-emerald-300 to-teal-500 px-8 py-3 text-2xl font-extrabold text-night-900"
           >
-            {ui.continue} ←
+            {ui.continue} {fwd()}
           </button>
         )}
       </div>
       {solved && <Confetti pieces={20} key={index} />}
       {finished && (
-        <Celebration title="برافو!" icon="🌟" onClose={restart}>
+        <Celebration title={text.app.bravo} icon="🌟" onClose={restart}>
           <p className="text-2xl font-bold">{ui.playAgain} 🔁</p>
         </Celebration>
       )}

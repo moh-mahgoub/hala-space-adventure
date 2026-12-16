@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { say, sfx } from '../audio'
 import { PlanetArt } from '../components/PlanetArt'
+import { bodyName, pack } from '../i18n'
 import { ProgressDots, Stage, TapHint, type ActivityProps } from './common'
 
 const GOAL = 3
@@ -22,7 +23,7 @@ export function UranusActivity({ onDone }: ActivityProps) {
       <button
         type="button"
         data-testid="activity-target"
-        aria-label="دوسي على أورانوس عشان يتدحرج"
+        aria-label={pack().text.activities.uranusTap}
         onClick={roll}
         className="relative aspect-square transition-transform duration-[1200ms] ease-in-out"
         style={{
@@ -33,9 +34,9 @@ export function UranusActivity({ onDone }: ActivityProps) {
         {rolls === 0 && <TapHint />}
         {/* axis line — lying sideways */}
         <span className="absolute top-1/2 left-[-8%] h-1 w-[116%] -translate-y-1/2 rounded bg-white/50" aria-hidden />
-        <PlanetArt id="uranus" title="أورانوس" />
+        <PlanetArt id="uranus" title={bodyName('uranus')} />
       </button>
-      <ProgressDots total={GOAL} done={Math.min(rolls, GOAL)} label="الدحرجة" />
+      <ProgressDots total={GOAL} done={Math.min(rolls, GOAL)} label={pack().text.activities.uranusRolls} />
     </Stage>
   )
 }

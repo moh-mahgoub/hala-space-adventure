@@ -3,6 +3,7 @@ import { say, sfx } from '../audio'
 import { useAlive } from '../hooks'
 import { PlanetArt } from '../components/PlanetArt'
 import { relativeToEarth } from '../data/planets'
+import { bodyName, pack } from '../i18n'
 import { Stage, TapHint, toArabicDigits, type ActivityProps } from './common'
 
 const GOAL = 10
@@ -34,7 +35,7 @@ export function JupiterActivity({ onDone }: ActivityProps) {
     <Stage>
       <div className="flex h-full w-full items-center justify-center gap-[4%]">
         <div className="relative aspect-square" style={{ width: 'min(62%, 66vh)' }}>
-          <PlanetArt id="jupiter" spin title="المشتري" />
+          <PlanetArt id="jupiter" spin title={bodyName('jupiter')} />
           {spots.slice(0, count).map((s, i) => (
             <div
               key={i}
@@ -51,13 +52,13 @@ export function JupiterActivity({ onDone }: ActivityProps) {
             data-testid="earth-count"
           >
             🌍 × {toArabicDigits(count)}
-            {count >= GOAL && <span className="text-yellow-200"> … وأكتر من ١٠٠٠!</span>}
+            {count >= GOAL && <span className="text-yellow-200">{pack().text.activities.jupiterMore}</span>}
           </div>
         </div>
         <button
           type="button"
           data-testid="drop-earth"
-          aria-label="حطي أرض جوه المشتري"
+          aria-label={pack().text.activities.jupiterDrop}
           onClick={drop}
           className="btn-pop glass relative flex flex-col items-center gap-2 rounded-3xl p-5"
         >
@@ -66,7 +67,7 @@ export function JupiterActivity({ onDone }: ActivityProps) {
           <div style={{ width: 'max(22px, calc(min(62vw, 66vh) * 0.089))' }}>
             <PlanetArt id="earth" spin />
           </div>
-          <span className="text-xl font-bold">الأرض</span>
+          <span className="text-xl font-bold">{bodyName('earth')}</span>
           <span className="text-3xl" aria-hidden>
             👆
           </span>

@@ -3,13 +3,14 @@ import { line, narrator, sfx } from '../audio'
 import { MarsRover as Rover } from '../components/MarsRover'
 import { react } from '../profile/reactions'
 import { useTimeouts } from '../hooks'
+import { pack } from '../i18n'
 import { ProgressDots, type ActivityProps } from './common'
 
 /** x positions (% of width) of the three things to inspect */
 const TARGETS = [
-  { x: 28, label: 'صخرة حمرا', kind: 'rock' as const },
-  { x: 52, label: 'صخرة بطبقات', kind: 'layers' as const },
-  { x: 80, label: 'البركان', kind: 'volcano' as const },
+  { x: 28, label: 'marsRock' as const, kind: 'rock' as const },
+  { x: 52, label: 'marsLayers' as const, kind: 'layers' as const },
+  { x: 80, label: 'marsVolcano' as const, kind: 'volcano' as const },
 ]
 
 export function MarsActivity({ onDone }: ActivityProps) {
@@ -67,7 +68,7 @@ export function MarsActivity({ onDone }: ActivityProps) {
             key={i}
             type="button"
             data-testid={`mars-target-${i}`}
-            aria-label={t.label}
+            aria-label={pack().text.activities[t.label]}
             onClick={() => go(i)}
             className="btn-pop absolute -translate-x-1/2"
             style={{
@@ -108,7 +109,7 @@ export function MarsActivity({ onDone }: ActivityProps) {
       >
         <Rover scanning={busy} />
       </div>
-      <ProgressDots total={TARGETS.length} done={checked.length} label="الصخور" />
+      <ProgressDots total={TARGETS.length} done={checked.length} label={pack().text.activities.marsRocks} />
     </div>
   )
 }

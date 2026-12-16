@@ -1,7 +1,7 @@
 import { say } from '../audio'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
-import { script } from '../content/script'
+import { usePack } from '../i18n'
 import { useOnce } from '../hooks'
 import { navigate } from '../router'
 import { GAME_IDS, useProgress, type GameId } from '../state/progress'
@@ -18,10 +18,11 @@ const CARDS: Record<GameId, { art: ReactNode; tone: string }> = {
 
 export function GamesScreen() {
   const progress = useProgress()
+  const { script, ui, text } = usePack()
   useOnce(() => void say('games.hub'))
   return (
     <div className="screen" data-testid="games-screen">
-      <TopBar title="الألعاب" onReplay={() => void say('games.hub')} />
+      <TopBar title={ui.games} onReplay={() => void say('games.hub')} />
       <div className="mx-auto grid w-full max-w-5xl flex-1 auto-rows-fr grid-cols-2 gap-3 overflow-y-auto py-3 pb-20 sm:gap-5 lg:grid-cols-3">
         {GAME_IDS.map((id) => {
           const earned = progress.stars.includes(`game:${id}`)
@@ -37,7 +38,7 @@ export function GamesScreen() {
               {CARDS[id].art}
               <span className="text-2xl font-extrabold text-shadow sm:text-3xl">{script.games.names[id]}</span>
               {earned && (
-                <span className="absolute top-2 left-3 text-3xl" aria-label="كسبتي نجمة">
+                <span className="absolute top-2 end-3 text-3xl" aria-label={text.games.earnedStar}>
                   ⭐
                 </span>
               )}

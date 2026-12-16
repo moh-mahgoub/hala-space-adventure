@@ -4,7 +4,7 @@
  * Everything is soft: there are deliberately no "wrong answer" buzzers.
  */
 
-export type Sfx = 'tap' | 'pop' | 'success' | 'gentle' | 'star' | 'whoosh' | 'celebrate' | 'launch' | 'chime' | 'beep'
+export type Sfx = 'tap' | 'pop' | 'success' | 'gentle' | 'star' | 'whoosh' | 'celebrate' | 'launch' | 'chime' | 'beep' | 'translate'
 
 type Ctx = AudioContext
 
@@ -107,6 +107,11 @@ export class SoundEngine {
           break
         case 'chime':
           this.tone(1046.5, t, 0.3, 'sine', 0.08)
+          break
+        case 'translate':
+          // Zizo's Space Translator: a quick electronic warble
+          ;[880, 1174.66, 987.77, 1567.98].forEach((f, i) => this.tone(f, t + i * 0.07, 0.09, 'square', 0.045))
+          this.sweep(600, 1600, t + 0.3, 0.25, 'sine', 0.08)
           break
         case 'celebrate':
           ;[523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone(f, t + i * 0.1, 0.3, 'triangle', 0.18))

@@ -420,6 +420,18 @@
   "audioSha": "413896e8661c"
  },
  {
+  "id": "zizo.translator",
+  "speaker": "zizo",
+  "category": "reactions",
+  "text": "بيب بيب! زيزو بيتكلم مصري!",
+  "emotion": "playful",
+  "file": "audio/ar-EG/zizo/reactions/zizo.translator.mp3",
+  "hash": "3d81e74baff0",
+  "duration": 3.19,
+  "take": 1,
+  "audioSha": "d1259a1ddfb8"
+ },
+ {
   "id": "home.hello",
   "speaker": "narrator",
   "category": "welcome",

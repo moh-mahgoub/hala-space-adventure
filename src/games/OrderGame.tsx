@@ -7,9 +7,8 @@ import { line, narrator, say, sfx } from '../audio'
 import { Celebration } from '../components/Celebration'
 import { PlanetArt } from '../components/PlanetArt'
 import { TopBar } from '../components/TopBar'
-import { script } from '../content/script'
-import { ui } from '../content/ui'
-import { BODIES, PLANET_IDS, type PlanetId } from '../data/planets'
+import { PLANET_IDS, type PlanetId } from '../data/planets'
+import { bodyName, bodyRef, num, pack, tf, usePack } from '../i18n'
 import { earn } from '../state/rewards'
 import { react } from '../profile/reactions'
 import { correctSlotFor, isCorrectSlot, nearestSlot, nextEmptySlot, shuffle } from './logic'
@@ -18,6 +17,7 @@ type Level = 'easy' | 'harder'
 
 export function OrderGame() {
   const [level, setLevel] = useState<Level>('easy')
+  const { script, ui, text } = usePack()
   const [game, setGame] = useState(0)
   const tray = useMemo(() => shuffle(PLANET_IDS), [game])
   const [slots, setSlots] = useState<(PlanetId | null)[]>(() => PLANET_IDS.map(() => null))
@@ -48,8 +48,8 @@ export function OrderGame() {
       setSelected(null)
       setHintSlot(null)
       sfx('success')
-      const ordinal = script.common.ordinals[slot]
-      const placedLine = line('games.order.placed', { planet: BODIES[id].nameAr, ordinal, planetId: id })
+      const ordinal = pack().script.common.ordinals[slot]
+      const placedLine = line('games.order.placed', { planet: bodyRef(id), ordinal, planetId: id })
       react('correct', { line: placedLine, allowSurprise: next.every(Boolean) })
       const spoken = narrator.say(placedLine)
       if (next.every(Boolean)) {
@@ -63,7 +63,7 @@ export function OrderGame() {
       sfx('gentle')
       const n = (misses[id] ?? 0) + 1
       setMisses({ ...misses, [id]: n })
-      const lines = [line('games.order.wrong', { planet: BODIES[id].nameAr, planetId: id })]
+      const lines = [line('games.order.wrong', { planet: bodyRef(id), planetId: id })]
       if (n >= 2 || level === 'easy') {
         setHintSlot(correctSlotFor(id))
         lines.push(line('games.order.hint'))
@@ -88,7 +88,7 @@ export function OrderGame() {
   const pick = (id: PlanetId) => {
     sfx('pop')
     setSelected(id)
-    void narrator.say([{ id: 'common.names', template: '{planet}!', params: { planet: BODIES[id].nameAr, planetId: id } }, line('games.order.pick')])
+    void narrator.say([{ id: 'common.names', template: '{planet}!', params: { planet: bodyRef(id), planetId: id } }, line('games.order.pick')])
   }
 
   const restart = () => {
@@ -105,7 +105,7 @@ export function OrderGame() {
   return (
     <div className="screen" data-testid="game-order">
       <TopBar back={{ name: 'games' }} title={script.games.names.order} onReplay={() => void say('games.order.intro')}>
-        <div role="radiogroup" aria-label="المستوى" className="glass hidden overflow-hidden rounded-full sm:flex">
+        <div role="radiogroup" aria-label={text.games.level} className="glass hidden overflow-hidden rounded-full sm:flex">
           {(['easy', 'harder'] as Level[]).map((l) => (
             <button
               key={l}
@@ -124,10 +124,10 @@ export function OrderGame() {
       <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 pb-20">
         {/* Slots, in order from the Sun (Sun on the right in RTL) */}
         <div className="flex items-center gap-2">
-          <div className="w-[11vw] max-w-28 min-w-14 shrink-0" aria-label="الشمس" role="img">
+          <div className="w-[11vw] max-w-28 min-w-14 shrink-0" aria-label={bodyName('sun')} role="img">
             <PlanetArt id="sun" rays />
           </div>
-          <ol className="grid flex-1 grid-cols-4 gap-2 landscape:grid-cols-8" aria-label="أماكن الكواكب">
+          <ol className="grid flex-1 grid-cols-4 gap-2 landscape:grid-cols-8" aria-label={text.games.slots}>
             {PLANET_IDS.map((pid, i) => {
               const filled = slots[i]
               const showGhost = level === 'easy' && !filled
@@ -140,7 +140,7 @@ export function OrderGame() {
                     tabIndex={0}
                     data-testid={`slot-${i}`}
                     data-filled={filled ?? ''}
-                    aria-label={filled ? `${BODIES[filled].nameAr} — الكوكب ${script.common.ordinals[i]}` : `المكان ${script.common.ordinals[i]}`}
+                    aria-label={filled ? tf(text.games.slotFilled, { planet: bodyName(filled), ordinal: script.common.ordinals[i] }) : tf(text.games.slotEmpty, { ordinal: script.common.ordinals[i] })}
                     onClick={() => selected && tryPlace(selected, i)}
                     onKeyDown={(e) => {
                       if ((e.key === 'Enter' || e.key === ' ') && selected) {
@@ -153,8 +153,8 @@ export function OrderGame() {
                     } ${highlight ? 'ring-4 ring-yellow-300' : ''}`}
                   >
                     {highlight && <span className="anim-pulse-glow absolute inset-0 rounded-full border-4 border-yellow-300" aria-hidden />}
-                    <span className="absolute -top-1 right-0 rounded-full bg-night-900/80 px-2 text-sm font-bold">
-                      {(i + 1).toLocaleString('ar-EG')}
+                    <span className="absolute -top-1 start-0 rounded-full bg-night-900/80 px-2 text-sm font-bold">
+                      {num(i + 1)}
                     </span>
                     {filled ? (
                       <div className="anim-pop w-[80%]">
@@ -173,7 +173,7 @@ export function OrderGame() {
         </div>
 
         {/* Tray */}
-        <div className="glass flex flex-wrap justify-center gap-3 rounded-[2rem] p-3" aria-label="الكواكب اللي هتترتب">
+        <div className="glass flex flex-wrap justify-center gap-3 rounded-[2rem] p-3" aria-label={text.games.pool}>
           {tray.map((id) =>
             placed(id) ? (
               <span key={id} className="w-[min(14vw,96px)]" aria-hidden />
@@ -182,7 +182,7 @@ export function OrderGame() {
                 key={id}
                 type="button"
                 data-testid={`tray-${id}`}
-                aria-label={BODIES[id].nameAr}
+                aria-label={bodyName(id)}
                 aria-pressed={selected === id}
                 className={`btn-pop relative flex w-[min(14vw,96px)] touch-none flex-col items-center rounded-3xl p-1 ${
                   selected === id ? 'bg-yellow-300/25 ring-4 ring-yellow-300' : ''
@@ -216,7 +216,7 @@ export function OrderGame() {
                 }}
               >
                 <PlanetArt id={id} />
-                <span className="text-sm font-bold sm:text-base">{BODIES[id].nameAr}</span>
+                <span className="text-sm font-bold sm:text-base">{bodyName(id)}</span>
               </button>
             ),
           )}
@@ -233,8 +233,8 @@ export function OrderGame() {
         </div>
       )}
       {finished && (
-        <Celebration title="برافو!" icon="🪐" onClose={restart}>
-          <p className="text-2xl font-bold">رتبتي الكواكب التمانية!</p>
+        <Celebration title={text.app.bravo} icon="🪐" onClose={restart}>
+          <p className="text-2xl font-bold">{text.games.orderDone}</p>
         </Celebration>
       )}
     </div>
