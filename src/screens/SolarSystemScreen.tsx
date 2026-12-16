@@ -207,7 +207,7 @@ export function SolarSystemScreen() {
 
   return (
     <div className="screen" data-testid="space-screen">
-      <TopBar title="المجموعة الشمسية" onReplay={() => void say('space.intro')}>
+      <TopBar title={text.planet.solarSystem} onReplay={() => void say('space.intro')}>
         <button
           type="button"
           data-testid="tour-button"
