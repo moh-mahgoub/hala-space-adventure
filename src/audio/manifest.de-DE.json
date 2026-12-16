@@ -3031,8 +3031,7 @@
   "emotion": "warm",
   "file": "audio/de-DE/narrator/stories/story.start.3.done.mp3",
   "hash": "5e0aaf549309",
-  "take": 1,
-  "audioSha": "822f0015c1c0"
+  "take": 1
  },
  {
   "id": "story.sun.0",
@@ -3043,7 +3042,6 @@
   "file": "audio/de-DE/narrator/stories/story.sun.0.mp3",
   "hash": "472b1ee167ff",
   "take": 1,
-  "duration": 6.3,
   "audioSha": "ebf8338b3e0c"
  },
  {
