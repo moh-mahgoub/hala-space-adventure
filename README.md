@@ -13,6 +13,8 @@ An interactive solar-system adventure in **Egyptian Arabic** (default), **Americ
 | ![Earth](docs/screenshots/earth.jpg) | ![Mars](docs/screenshots/mars.jpg) | ![Saturn](docs/screenshots/saturn.jpg) |
 | **Arrange the planets** | **Day & night** | **Story** |
 | ![Order](docs/screenshots/order.jpg) | ![Day & night](docs/screenshots/daynight.jpg) | ![Story](docs/screenshots/story.jpg) |
+| **Zizo’s Space Translator** | **English** | **Deutsch** |
+| ![Zizo's Space Translator: three language planets](docs/screenshots/translator.jpg) | ![Home screen in English](docs/screenshots/home-en.jpg) | ![Saturn in German](docs/screenshots/saturn-de.jpg) |
 
 ---
 
