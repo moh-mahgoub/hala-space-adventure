@@ -10,7 +10,7 @@ import { START, instrument, media, playedSince, clock, press, switchTo } from '.
 
 const SATURN = (l: string) => `/audio/${l}/narrator/planets/planets.saturn.intro.mp3`
 
-test('cached voices in two languages replay offline, after a reload and a language switch', async ({ page, context }, info) => {
+test('cached voices in two languages replay offline, after a reload and a language switch', async ({ page, context, browserName }, info) => {
   test.skip(info.project.name === 'iphone' || info.project.name === 'webkit-iphone', 'one phone-sized run is not needed: the iPad and desktop runs cover it')
   test.setTimeout(90_000)
   await instrument(page, 'en-US')
@@ -31,6 +31,15 @@ test('cached voices in two languages replay offline, after a reload and a langua
   t = await clock(page)
   await page.evaluate(() => (location.hash = '#/planet/saturn'))
   await expect.poll(() => playedSince(page, t), { timeout: 15_000 }).toContainEqual(expect.stringContaining(SATURN('de-DE')))
+
+  // everything needed offline is now in the cache: both languages' libraries and clips
+  const cached = await page.evaluate(async () => (await (await caches.open('hala-space-v2')).keys()).map((k) => new URL(k.url).pathname))
+  for (const l of ['en-US', 'de-DE']) {
+    expect(cached, `${l} library cached`).toContainEqual(expect.stringMatching(new RegExp(`/assets/manifest\\.${l}-[\\w-]+\\.json$`)))
+    expect(cached, `${l} Saturn cached`).toContainEqual(expect.stringContaining(SATURN(l)))
+  }
+  // Playwright's WebKit offline emulation also cuts requests the service worker would answer from its cache (reload fails with "WebKit encountered an internal error", fetch with "Load failed"), so offline steps are verified in Chromium only (A004-01 limitation).
+  if (browserName !== 'chromium') return
 
   // offline: reload the app, German Saturn still plays from the cache
   await context.setOffline(true)

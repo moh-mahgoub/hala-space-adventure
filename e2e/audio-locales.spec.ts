@@ -13,7 +13,7 @@ import { GREETING, START, clock, instrument, media, playedSince, startedSince, p
 
 const SOUND_ON: Record<Locale, string> = { 'ar-EG': '', 'en-US': 'Sound is on', 'de-DE': 'Ton ist an' }
 const SOUND_OFF: Record<Locale, string> = { 'ar-EG': '', 'en-US': 'Sound is off', 'de-DE': 'Ton ist aus' }
-const LIBRARY_CHUNK = (l: Locale) => new RegExp(`/assets/manifest\\.${l}-[\\w-]+\\.js$`)
+const LIBRARY_CHUNK = (l: Locale) => new RegExp(`/assets/manifest\\.${l}-[\\w-]+\\.json$`)
 
 // These checks drive the network directly (slow / failing library); a service worker
 // would answer some requests itself and hide them from page.route.
@@ -121,7 +121,11 @@ test('a slow language library: no wrong-language voice while it loads, then the 
 test('an unavailable language library falls back to captions, then recovers once it can be fetched', async ({ page }) => {
   await instrument(page)
   let failing = true
-  await page.route(LIBRARY_CHUNK('de-DE'), (route) => (failing ? route.abort('internetdisconnected') : route.continue()))
+  const attempts: string[] = [] // for the failure message: every try to fetch the German library
+  await page.route(LIBRARY_CHUNK('de-DE'), (route) => {
+    attempts.push(failing ? 'aborted' : 'served')
+    return failing ? route.abort('internetdisconnected') : route.continue()
+  })
   await page.goto('./')
   await press(page.getByRole('button', { name: START['ar-EG'] }))
   const t = await clock(page)
@@ -139,15 +143,19 @@ test('an unavailable language library falls back to captions, then recovers once
   await page.evaluate(() => (location.hash = '#/games'))
   const t2 = await clock(page)
   await page.evaluate(() => (location.hash = '#/planet/saturn'))
-  await expect
-    .poll(
-      async () => {
-        // a child would tap "listen again"; keep trying until the library has arrived
-        if (!(await media(page)).now.length) await press(page.getByRole('button', { name: 'Nochmal hören' }))
-        return playedSince(page, t2)
-      },
-      { timeout: 20_000, intervals: [1500] },
-    )
-    .toContainEqual(expect.stringContaining('/audio/de-DE/narrator/planets/planets.saturn.intro.mp3'))
+  try {
+    await expect
+      .poll(
+        async () => {
+          // a child would tap "listen again"; keep trying until the library has arrived
+          if (!(await media(page)).now.length) await press(page.getByRole('button', { name: 'Nochmal hören' }))
+          return playedSince(page, t2)
+        },
+        { timeout: 20_000, intervals: [1500] },
+      )
+      .toContainEqual(expect.stringContaining('/audio/de-DE/narrator/planets/planets.saturn.intro.mp3'))
+  } catch (e) {
+    throw new Error(`${(e as Error).message}\nGerman library fetches: ${attempts.join(', ') || 'none'}`)
+  }
   expect((await startedSince(page, t2)).filter((p) => !p.includes('/audio/de-DE/'))).toEqual([])
 })

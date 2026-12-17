@@ -30,7 +30,7 @@ async function start(page: Page) {
   await page.getByRole('button', { name: 'يلا نبدأ!' }).click()
 }
 
-test('plays the prerecorded storyteller, then Zizo — never browser speech', async ({ page }) => {
+test('plays the prerecorded storyteller, then Zizo — never browser speech', async ({ page, browserName }) => {
   const audio = await instrument(page)
   await start(page)
   const caption = page.getByTestId('caption')
@@ -44,7 +44,9 @@ test('plays the prerecorded storyteller, then Zizo — never browser speech', as
   const welcome = audio.find((a) => a.url.includes('/audio/ar-EG/narrator/welcome/start.welcome.mp3'))
   expect(welcome, 'welcome clip requested').toBeTruthy()
   expect(new URL(welcome!.url).pathname.startsWith(BASE)).toBe(true)
-  expect([200, 206]).toContain(welcome!.status)
+  // Playwright's WebKit reports status 0 for a clip the service worker answered; that the
+  // clip really PLAYED in WebKit is checked in audio-locales.spec.ts
+  expect(browserName === 'webkit' ? [0, 200, 206] : [200, 206]).toContain(welcome!.status)
   expect(audio.some((a) => a.url.includes('/audio/ar-EG/zizo/'))).toBe(true)
   expect(audio.filter((a) => a.status >= 400)).toEqual([])
   expect(await page.evaluate(() => (window as unknown as { __speakCalls: number }).__speakCalls)).toBe(0)
@@ -161,6 +163,8 @@ test('an old cached take is replaced by the re-recording at the same path, onlin
   expect(online.status).toBe(200)
   expect(online.bytes).toEqual([...real]) // the real recording, not the seeded old take
   await expect.poll(cachedPaths).toEqual([address]) // the old take was removed
+  // Playwright's WebKit offline emulation also cuts requests the service worker would answer from its cache (reload fails with "WebKit encountered an internal error", fetch with "Load failed"), so offline steps are verified in Chromium only (A004-01 limitation).
+  if (browserName !== 'chromium') return
 
   await context.setOffline(true)
   expect((await read(address)).bytes).toEqual([...real])
