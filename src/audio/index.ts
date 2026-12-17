@@ -6,6 +6,8 @@ import { Narrator, type NarratorState } from './narrator'
 import { SoundEngine, type Sfx } from './sfx'
 import { enablePlaybackAudio } from './iosAudioSession'
 import manifest from './manifest.json'
+import enLibraryUrl from './manifest.en-US.json?url'
+import deLibraryUrl from './manifest.de-DE.json?url'
 import { onRouteChange } from '../router'
 import { getLocale, localeStore } from '../i18n/localeStore'
 import type { Locale } from '../i18n/locales'
@@ -31,9 +33,20 @@ const toLibrary = (m: Entry[]): Library => new Map(m.filter((e) => e.duration).m
  */
 const libraries: Partial<Record<Locale, Library>> = { 'ar-EG': toLibrary(manifest as Entry[]) }
 const totals: Partial<Record<Locale, number>> = { 'ar-EG': (manifest as unknown[]).length }
-const loaders: Record<Exclude<Locale, 'ar-EG'>, () => Promise<{ default: unknown }>> = {
-  'en-US': () => import('./manifest.en-US.json'),
-  'de-DE': () => import('./manifest.de-DE.json'),
+/**
+ * Fetched as plain JSON files rather than with import(): a failed import() can stay
+ * failed for the rest of the visit (browsers may remember the failed module), so a
+ * family that was offline at the first switch would never get the voice back. A failed
+ * fetch can simply be retried (A004-02). The service worker caches these files too.
+ */
+const fetchLibrary = (url: string) => () =>
+  fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`${r.status} ${url}`)
+    return r.json() as Promise<unknown>
+  })
+const loaders: Record<Exclude<Locale, 'ar-EG'>, () => Promise<unknown>> = {
+  'en-US': fetchLibrary(enLibraryUrl),
+  'de-DE': fetchLibrary(deLibraryUrl),
 }
 const pending = new Map<Locale, Promise<boolean>>()
 
@@ -43,8 +56,8 @@ export function loadLibrary(locale: Locale): Promise<boolean> {
   let p = pending.get(locale)
   if (!p) {
     p = loaders[locale as Exclude<Locale, 'ar-EG'>]()
-      .then((mod) => {
-        const entries = mod.default as Entry[]
+      .then((json) => {
+        const entries = json as Entry[]
         libraries[locale] = toLibrary(entries)
         totals[locale] = entries.length
         return true
@@ -68,8 +81,14 @@ export const narrator = new Narrator({
     return { enabled: s.narration && !s.muted, volume: s.volume, rate: s.rate, childName: s.childName }
   },
   clips: {
-    // the active language's library; a clip not (yet) available falls back to the caption
-    url: (id) => libraries[getLocale()]?.get(id) ?? null,
+    // the active language's library; a clip not (yet) available falls back to the caption.
+    // If the library couldn't be fetched (offline on first switch), asking for a clip
+    // tries again, so the voice comes back by itself once the network does (A004-02).
+    url: (id) => {
+      const l = getLocale()
+      if (!libraries[l]) void loadLibrary(l)
+      return libraries[l]?.get(id) ?? null
+    },
   },
 })
 
@@ -95,6 +114,7 @@ localeStore.subscribe(() => {
   void loadLibrary(l)
 })
 if (lastLocale !== 'ar-EG') void loadLibrary(lastLocale)
+if (typeof window !== 'undefined') window.addEventListener('online', () => void loadLibrary(getLocale()))
 
 let wasAudible = true
 settingsStore.subscribe(() => {

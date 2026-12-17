@@ -1,15 +1,17 @@
 import { expect, test, type Page } from '@playwright/test'
+import { ENGLISH, ENGLISH_WORDS } from './support/english'
 
 /**
  * Untranslated-text sweep: in English and in German, visit every screen and fail if
  * any visible text or accessible name (aria-label, title, alt, placeholder) contains
  * Arabic. Language names shown in their own script (lang="ar-…") are the one exception.
+ * In German it also fails on English left behind (A004-03): see support/english.ts.
  */
 
 const BODIES = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']
 const GAMES = ['find', 'order', 'dayNight', 'explorer', 'shadow', 'size']
 const CHAPTERS = Array.from({ length: 11 }, (_, i) => i)
-const START = { 'en-US': 'Let’s go!', 'de-DE': 'Los geht’s!' }
+const START = { 'en-US': 'Let’s go!', 'de-DE': 'Los geht’s!' } as const
 
 async function arabicOnScreen(page: Page): Promise<string[]> {
   return page.evaluate(() => {
@@ -34,6 +36,36 @@ async function arabicOnScreen(page: Page): Promise<string[]> {
   })
 }
 
+/** English text or accessible names on a German screen (A004-03). */
+async function englishOnScreen(page: Page): Promise<string[]> {
+  return page.evaluate(
+    ({ whole, fragments, words }) => {
+      const WORDS = new RegExp(words, 'i')
+      const own = (el: Element | null) => !!el?.closest('[lang^="en"]:not(html)')
+      const bad = (t: string) => {
+        const s = t.trim()
+        if (!s) return false
+        return whole.includes(s) || fragments.some((f) => s.includes(f)) || WORDS.test(s)
+      }
+      const out: string[] = []
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const tag = n.parentElement?.tagName
+        if (tag === 'NOSCRIPT' || tag === 'SCRIPT' || tag === 'STYLE') continue
+        if (bad(n.textContent ?? '') && !own(n.parentElement)) out.push(`text: ${(n.textContent ?? '').trim().slice(0, 60)}`)
+      }
+      for (const el of Array.from(document.querySelectorAll('[aria-label],[title],[alt],[placeholder]')))
+        for (const a of ['aria-label', 'title', 'alt', 'placeholder']) {
+          const v = el.getAttribute(a)
+          if (v && bad(v) && !own(el)) out.push(`${a}: ${v.slice(0, 60)}`)
+        }
+      if (bad(document.title)) out.push(`document.title: ${document.title}`)
+      return out
+    },
+    { ...ENGLISH, words: ENGLISH_WORDS },
+  )
+}
+
 for (const locale of ['en-US', 'de-DE'] as const) {
   test(`no Arabic anywhere in ${locale}`, async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'one full sweep is enough')
@@ -47,6 +79,7 @@ for (const locale of ['en-US', 'de-DE'] as const) {
     const check = async (where: string) => {
       await page.waitForTimeout(500)
       for (const f of await arabicOnScreen(page)) found.push(`${where} → ${f}`)
+      if (locale === 'de-DE') for (const f of await englishOnScreen(page)) found.push(`${where} → English ${f}`)
     }
     await check('start')
     await page.getByRole('button', { name: START[locale] }).click()
@@ -89,3 +122,74 @@ for (const locale of ['en-US', 'de-DE'] as const) {
     expect(found).toEqual([])
   })
 }
+
+test('the English guard is not blind: English injected into a German screen is caught', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'checks the checker once')
+  await page.addInitScript(() => localStorage.setItem('hala-space:locale', JSON.stringify({ locale: 'de-DE' })))
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE')
+  expect(await englishOnScreen(page)).toEqual([])
+  await page.evaluate(() => {
+    const add = (html: string) => document.body.insertAdjacentHTML('beforeend', html)
+    add('<p>Listen again</p>') // a whole English UI string
+    add('<p>Super, Hala! You did it!</p>') // an English fragment inside German text
+    add('<button aria-label="Close the panel"></button>') // an English word in an accessible name
+    add('<span lang="en-US">English</span>') // a language's own name: allowed
+  })
+  const found = await englishOnScreen(page)
+  expect(found).toEqual([expect.stringContaining('Listen again'), expect.stringContaining('You did it!'), expect.stringContaining('aria-label: Close')])
+})
+
+test('German: game feedback, interaction states and this screen size show no English or Arabic', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.addInitScript(() => {
+    localStorage.setItem('hala-space:debug-surprises', 'never')
+    localStorage.setItem('hala-space:locale', JSON.stringify({ locale: 'de-DE' }))
+  })
+  const touch = (info: { project: { use: { hasTouch?: boolean } } }) => !!info.project.use.hasTouch
+  const tapOrClick = async (l: ReturnType<Page['getByTestId']>) => (touch(test.info()) ? l.tap() : l.click())
+  const found: string[] = []
+  const check = async (where: string) => {
+    await page.waitForTimeout(400)
+    for (const f of await arabicOnScreen(page)) found.push(`${where} → ${f}`)
+    for (const f of await englishOnScreen(page)) found.push(`${where} → English ${f}`)
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    if (over > 1) found.push(`${where} → ${over}px horizontal overflow`)
+  }
+  await page.goto('./')
+  await tapOrClick(page.getByTestId('translator-toggle'))
+  await expect(page.getByTestId('translator-panel')).toBeVisible()
+  await check('translator open')
+  await page.keyboard.press('Escape')
+  await tapOrClick(page.getByRole('button', { name: START['de-DE'] }))
+  await expect(page.getByTestId('home-screen')).toBeVisible()
+  await check('home (narrating)')
+  await tapOrClick(page.getByRole('button', { name: 'Ton ist an' }))
+  await expect(page.getByRole('button', { name: 'Ton ist aus' })).toBeVisible()
+  await check('home (muted)')
+  await tapOrClick(page.getByRole('button', { name: 'Ton ist aus' }))
+
+  // a planet: facts, then the activity to its finished state
+  await page.evaluate(() => (location.hash = '#/planet/sun'))
+  await expect(page.getByTestId('planet-screen-sun')).toBeVisible()
+  await tapOrClick(page.getByTestId('fact-0'))
+  await check('planet fact')
+  for (let i = 0; i < 3; i++) await tapOrClick(page.getByTestId('activity-target'))
+  await expect(page.getByText('Geschafft!')).toBeVisible()
+  await check('planet activity finished')
+
+  // game feedback: a wrong answer, then the right one
+  await page.evaluate(() => (location.hash = '#/game/find'))
+  await page.locator('[data-target=no]').first().click()
+  await expect(page.getByTestId('caption')).not.toBeEmpty({ timeout: 10_000 })
+  await check('game: wrong answer')
+  await page.locator('[data-target=yes]').first().click()
+  await check('game: right answer')
+  await page.waitForTimeout(2500)
+  await check('game: after the answer')
+
+  await page.evaluate(() => (location.hash = '#/map'))
+  await expect(page.getByTestId('map-screen')).toBeVisible()
+  await check('map')
+  expect(found).toEqual([])
+})

@@ -67,3 +67,22 @@ describe('release gate (A002-01)', () => {
     expect(step.if).toContain("github.ref != 'refs/heads/main'")
   })
 })
+
+describe('Safari/WebKit is part of the release gate (A004-01)', () => {
+  const config = readFileSync(resolve(__dirname, '../../playwright.config.ts'), 'utf8')
+
+  it('the e2e job installs WebKit and runs every project (no --project filter that could drop it)', () => {
+    expect(runs(e2e)).toMatch(/playwright install --with-deps [^\n]*\bwebkit\b/)
+    const step = e2e.steps.find((s) => /End-to-end tests/.test(s.name ?? ''))!
+    expect(step.run).toMatch(/playwright test/)
+    expect(step.run).not.toMatch(/--project|--grep|--shard/)
+  })
+
+  it('an iPad and an iPhone run in WebKit, covering audio, touch, language switching and cached audio', () => {
+    expect(config).toMatch(/name: 'webkit-ipad'[^\n]*devices\['iPad[^\n]*browserName: 'webkit'/)
+    expect(config).toMatch(/name: 'webkit-iphone'[\s\S]*?devices\['iPhone[^\n]*browserName: 'webkit'/)
+    const specs = /WEBKIT_SPECS = \[([^\]]*)\]/.exec(config)![1]
+    for (const f of ['app.spec.ts', 'audio.spec.ts', 'audio-locales.spec.ts', 'offline-audio.spec.ts', 'i18n.spec.ts'])
+      expect(specs, f).toContain(`'${f}'`)
+  })
+})

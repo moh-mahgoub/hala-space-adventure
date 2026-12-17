@@ -1,7 +1,7 @@
 name: Test & deploy to GitHub Pages
 
 # Release gate (audit finding A002-01):
-#   build ──► e2e ──► deploy
+#   build ──► e2e (Chromium + WebKit) ──► deploy
 # The site is built ONCE. The e2e job tests that exact Pages artifact (it
 # downloads it; it never rebuilds), and deploy publishes the same artifact only
 # after BOTH unit tests (in build) and e2e have passed. If e2e fails or is
@@ -69,7 +69,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install browsers (Chromium, and WebKit = Safari's engine for the iPad/iPhone runs, A004-01)
+        run: npx playwright install --with-deps chromium webkit
       - name: Download the exact site that will be published
         uses: actions/download-artifact@v4
         with:
@@ -89,7 +90,7 @@ jobs:
         run: |
           echo "Deliberate e2e failure requested (rehearsal on a non-main branch)."
           exit 1
-      - name: End-to-end tests (iPad, iPhone, desktop viewports) against that artifact
+      - name: End-to-end tests (iPad, iPhone, desktop viewports; Chromium and WebKit) against that artifact
         run: npx playwright test --trace off
         env:
           CI: '1'
