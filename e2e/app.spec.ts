@@ -178,7 +178,7 @@ test('story: start, continue, make a choice', async ({ page }) => {
 })
 
 test('works offline after the first visit', async ({ page, context, browserName }, info) => {
-  test.skip(info.project.name !== 'desktop' || browserName !== 'chromium', 'service worker check on desktop Chromium')
+  test.skip(!(info.project.name === 'desktop' && browserName === 'chromium') && info.project.name !== 'webkit-ipad', 'service worker check on desktop Chromium and iPad WebKit (A004-01)')
   await page.goto('./')
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
@@ -296,7 +296,7 @@ test('parent gate on a touch screen: a quick tap shows the hint; a wobbly 2-seco
 })
 
 test('service worker answers audio Range requests correctly, online and offline (A002-02)', async ({ page, context, browserName }, info) => {
-  test.skip(info.project.name !== 'desktop' || browserName !== 'chromium', 'service worker check on desktop Chromium')
+  test.skip(!(info.project.name === 'desktop' && browserName === 'chromium') && info.project.name !== 'webkit-ipad', 'service worker check on desktop Chromium and iPad WebKit (A004-01)')
   const clip = 'audio/ar-EG/narrator/planets/planets.saturn.intro.mp3'
   await page.goto('./')
   await page.evaluate(async () => void (await navigator.serviceWorker.ready))

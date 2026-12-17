@@ -68,8 +68,14 @@ export const narrator = new Narrator({
     return { enabled: s.narration && !s.muted, volume: s.volume, rate: s.rate, childName: s.childName }
   },
   clips: {
-    // the active language's library; a clip not (yet) available falls back to the caption
-    url: (id) => libraries[getLocale()]?.get(id) ?? null,
+    // the active language's library; a clip not (yet) available falls back to the caption.
+    // If the library couldn't be fetched (offline on first switch), asking for a clip
+    // tries again, so the voice comes back by itself once the network does (A004-02).
+    url: (id) => {
+      const l = getLocale()
+      if (!libraries[l]) void loadLibrary(l)
+      return libraries[l]?.get(id) ?? null
+    },
   },
 })
 
@@ -95,6 +101,7 @@ localeStore.subscribe(() => {
   void loadLibrary(l)
 })
 if (lastLocale !== 'ar-EG') void loadLibrary(lastLocale)
+if (typeof window !== 'undefined') window.addEventListener('online', () => void loadLibrary(getLocale()))
 
 let wasAudible = true
 settingsStore.subscribe(() => {

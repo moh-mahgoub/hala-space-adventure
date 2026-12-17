@@ -123,7 +123,7 @@ test('secret mission: Neptune invites her to Pluto, she finds the heart and earn
 })
 
 test('an old cached take is replaced by the re-recording at the same path, online and offline (A002-03)', async ({ page, context, browserName }, info) => {
-  test.skip(info.project.name !== 'desktop' || browserName !== 'chromium', 'service worker check on desktop Chromium')
+  test.skip(!(info.project.name === 'desktop' && browserName === 'chromium') && info.project.name !== 'webkit-ipad', 'service worker check on desktop Chromium and iPad WebKit (A004-01)')
   test.setTimeout(60_000)
   const PATH = 'audio/ar-EG/narrator/planets/planets.saturn.intro.mp3'
   const real = await (await page.request.get(PATH)).body()
