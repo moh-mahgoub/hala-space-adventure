@@ -118,8 +118,15 @@ describe('privacy guards', () => {
   walk(root)
 
   it('the app has no network upload code at all', () => {
+    // The one exception: the narration library reads the app's own language files with a
+    // plain GET — fetch(url), no options, so no method, headers or body can be added (A004-02).
+    const GET_ONLY = path.join(root, 'audio', 'index.ts')
     for (const f of files) {
-      const src = readFileSync(f, 'utf8')
+      let src = readFileSync(f, 'utf8')
+      if (f === GET_ONLY) {
+        expect(src.match(/\bfetch\s*\([^)]*\)/g), f).toEqual(['fetch(url)'])
+        src = src.replace('fetch(url)', '')
+      }
       expect(src, f).not.toMatch(/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket\(|navigator\.sendBeacon/)
     }
   })
