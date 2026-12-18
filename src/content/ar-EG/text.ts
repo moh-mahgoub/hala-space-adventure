@@ -161,6 +161,7 @@ export const text = {
     narrationOffWarning: 'حلا لسه مبتقراش: من غير الصوت، الألعاب والحكاية مش هيبقى ليهم تعليمات. الكلام المكتوب هيفضل شغال.',
     captions: ['الكلام مكتوب', 'Captions (subtitles)'],
     captionsLocked: 'Stays on while narration is off',
+    captionsLockedMuted: 'Stays on while the sound is muted',
     sfx: ['مؤثرات صوتية', 'Sound effects'],
     music: ['موسيقى هادية', 'Ambient music'],
     volume: ['علو الصوت', 'Volume'],

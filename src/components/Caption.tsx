@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useNarrator } from '../audio'
-import { useSettings } from '../state/settings'
+import { captionsShown, useSettings } from '../state/settings'
 import { Zizo } from './Zizo'
 import { LOCALE_META, usePack } from '../i18n'
 
@@ -21,10 +21,11 @@ function StorytellerBadge({ size = 44 }: { size?: number }) {
  */
 export function Caption() {
   const { text, speaker } = useNarrator()
-  const { captions } = useSettings()
+  const settings = useSettings()
   const { text: t, locale } = usePack()
   const box = useRef<HTMLDivElement>(null)
-  const shown = captions && !!text
+  // with the voice silent (switched off or muted) captions always show (A006-01)
+  const shown = captionsShown(settings) && !!text
   // Publish how much of the screen's bottom the bubble takes (its top edge to the bottom of
   // the viewport), so .pb-caption (index.css) can keep every screen's last row clear of it,
   // however long the line, however narrow the phone, whatever the safe area.

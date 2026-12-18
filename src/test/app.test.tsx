@@ -7,6 +7,7 @@ import { DEFAULT_SETTINGS, settingsStore } from '../state/settings'
 import { PlanetScreen } from '../screens/PlanetScreen'
 import { ChoiceGame } from '../games/ChoiceGame'
 import { HomeScreen } from '../screens/HomeScreen'
+import { Caption } from '../components/Caption'
 import { resetLocale, setLocale } from '../i18n'
 
 beforeEach(() => {
@@ -250,7 +251,19 @@ describe('parent settings: what the child gets', () => {
     expect(settingsStore.get().narration).toBe(false)
     expect(within(dialog).getByTestId('narration-warning')).toBeInTheDocument()
     expect(within(dialog).getByTestId('switch-captions')).toBeDisabled()
-    expect(settingsStore.get().captions).toBe(true)
+    expect(within(dialog).getByTestId('switch-captions')).toHaveAttribute('aria-checked', 'true')
+  })
+
+  it("the child's mute locks captions on in the panel, and unmuting gives the parent's choice back", () => {
+    settingsStore.set({ captions: false, muted: true })
+    render(<HomeScreen />)
+    const dialog = open()
+    const sw = within(dialog).getByTestId('switch-captions')
+    expect(sw).toBeDisabled()
+    expect(sw).toHaveAttribute('aria-checked', 'true')
+    fireEvent.click(within(within(dialog).getByTestId('settings-muted')).getByRole('button'))
+    expect(sw).not.toBeDisabled()
+    expect(sw).toHaveAttribute('aria-checked', 'false')
   })
 
   it('shows when the child muted the sound, and can unmute', () => {
@@ -293,5 +306,17 @@ describe('mute button', () => {
     fireEvent.click(screen.getByRole('button', { name: 'الصوت شغال' }))
     expect(settingsStore.get().muted).toBe(true)
     navigate({ name: 'home' })
+  })
+})
+
+describe('captions when the voice is silent (A006-01)', () => {
+  const combos = [true, false].flatMap((narration) => [true, false].flatMap((muted) => [true, false].map((captions) => ({ narration, muted, captions }))))
+  it.each(combos)('narration $narration, muted $muted, captions $captions', (c) => {
+    settingsStore.replace({ ...DEFAULT_SETTINGS, ...c })
+    render(<Caption />)
+    act(() => void narrator.say({ id: 'start.welcome', template: 'أهلاً يا {name}' }))
+    const expected = c.captions || !c.narration || c.muted
+    expect(screen.queryByTestId('caption') !== null).toBe(expected)
+    act(() => narrator.stop())
   })
 })

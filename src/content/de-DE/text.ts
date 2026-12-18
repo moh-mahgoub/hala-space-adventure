@@ -155,6 +155,7 @@ export const text: TextPack = {
     narrationOffWarning: 'Hala kann noch nicht lesen: Ohne Stimme fehlen den Spielen und Geschichten die Anweisungen. Die Untertitel bleiben an.',
     captions: ['Untertitel', 'Jeder gesprochene Satz auch als Text'],
     captionsLocked: 'Bleiben an, solange die Erzählstimme aus ist',
+    captionsLockedMuted: 'Bleiben an, solange der Ton stumm ist',
     sfx: ['Soundeffekte', ''],
     music: ['Ruhige Musik', ''],
     volume: ['Lautstärke', ''],
