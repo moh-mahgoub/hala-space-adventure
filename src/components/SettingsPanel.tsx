@@ -4,7 +4,7 @@ import { recordedClipCount, say, totalClipCount } from '../audio'
 import { LOCALES, LOCALE_META, getLocale, localName, tf, useLocale, usePack } from '../i18n'
 import { switchLanguage } from './SpaceTranslator'
 import { resetProgress, useProgress } from '../state/progress'
-import { DEFAULT_SETTINGS, MIN_VOLUME, rateFor, setRate, updateSettings, useSettings, type Settings } from '../state/settings'
+import { DEFAULT_SETTINGS, MIN_VOLUME, captionsShown, rateFor, setRate, updateSettings, useSettings, voiceOff, type Settings } from '../state/settings'
 import { CloseIcon } from './Icons'
 import { PersonalizePanel } from './character/PersonalizePanel'
 import { SoundCheck } from './SoundCheck'
@@ -30,9 +30,10 @@ function Row({ pair, sub, children }: { pair: Pair; sub?: string; children: Reac
   )
 }
 
-function Toggle({ k, pair, sub, disabled }: { k: keyof Settings; pair: Pair; sub?: string; disabled?: boolean }) {
+function Toggle({ k, pair, sub, disabled, shown }: { k: keyof Settings; pair: Pair; sub?: string; disabled?: boolean; shown?: boolean }) {
   const s = useSettings()
-  const on = s[k] as boolean
+  /** `shown` overrides what the switch displays (a locked setting); the stored choice is untouched */
+  const on = shown ?? (s[k] as boolean)
   const [label, en] = pair
   return (
     <Row pair={pair} sub={sub}>
@@ -252,7 +253,13 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
               {p.narrationOffWarning}
             </p>
           )}
-          <Toggle k="captions" pair={p.captions} disabled={!s.narration} sub={!s.narration ? p.captionsLocked : undefined} />
+          <Toggle
+            k="captions"
+            pair={p.captions}
+            shown={captionsShown(s)}
+            disabled={voiceOff(s)}
+            sub={!s.narration ? p.captionsLocked : s.muted ? p.captionsLockedMuted : undefined}
+          />
           <Row pair={p.rate} sub={tf(p.rateSub, { language: languageName })}>
             <span aria-hidden title={p.rateSlow}>
               🐢

@@ -10,6 +10,7 @@ export interface Settings {
   narration: boolean
   sfx: boolean
   music: boolean
+  /** the parent's caption choice; see captionsShown() for what the child actually gets */
   captions: boolean
   /** quick mute from the child-facing speaker button */
   muted: boolean
@@ -62,14 +63,12 @@ function sanitizeRates(raw: StoredSettings): Record<Locale, number> {
 export function sanitizeSettings(raw: StoredSettings): Settings {
   const d = DEFAULT_SETTINGS
   const name = typeof raw.childName === 'string' ? raw.childName.trim().slice(0, 24) : ''
-  const narration = typeof raw.narration === 'boolean' ? raw.narration : d.narration
   return {
     childName: name || d.childName,
-    narration,
+    narration: typeof raw.narration === 'boolean' ? raw.narration : d.narration,
     sfx: typeof raw.sfx === 'boolean' ? raw.sfx : d.sfx,
     music: typeof raw.music === 'boolean' ? raw.music : d.music,
-    // with the voice off, captions are all that's left: they can't be off too
-    captions: !narration || (typeof raw.captions === 'boolean' ? raw.captions : d.captions),
+    captions: typeof raw.captions === 'boolean' ? raw.captions : d.captions,
     muted: raw.muted === true,
     volume: clamp(raw.volume, MIN_VOLUME, 1, d.volume),
     rates: sanitizeRates(raw),
@@ -82,6 +81,16 @@ export const settingsStore = createPersistedStore<Settings>('settings', DEFAULT_
 
 export const useSettings = () => useStore(settingsStore)
 export const updateSettings = (p: Partial<Settings>) => settingsStore.set(p)
+
+/** The voice is silent: switched off by the parent, or muted by the child's speaker button. */
+export const voiceOff = (s: Settings) => !s.narration || s.muted
+
+/**
+ * Whether the child sees captions. With the voice silent, captions are all that's left, so
+ * they show whatever the parent chose (audit A006-01); the choice itself is kept, so turning
+ * the voice back on restores it.
+ */
+export const captionsShown = (s: Settings) => s.captions || voiceOff(s)
 
 /** The speech rate for a language. */
 export const rateFor = (s: Settings, locale: Locale) => s.rates[locale]

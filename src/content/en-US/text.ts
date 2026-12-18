@@ -155,6 +155,7 @@ export const text: TextPack = {
     narrationOffWarning: 'Hala can’t read yet: without the voice, games and stories lose their instructions. Captions stay on.',
     captions: ['Captions', 'Subtitles for every spoken line'],
     captionsLocked: 'Stays on while narration is off',
+    captionsLockedMuted: 'Stays on while the sound is muted',
     sfx: ['Sound effects', ''],
     music: ['Ambient music', ''],
     volume: ['Volume', ''],
