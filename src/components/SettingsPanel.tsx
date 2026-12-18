@@ -1,10 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { recordedClipCount, say, totalClipCount } from '../audio'
-import { LOCALES, LOCALE_META, getLocale, resetLocale, tf, useLocale, usePack } from '../i18n'
+import { LOCALES, LOCALE_META, getLocale, localName, tf, useLocale, usePack } from '../i18n'
 import { switchLanguage } from './SpaceTranslator'
 import { resetProgress, useProgress } from '../state/progress'
-import { DEFAULT_SETTINGS, updateSettings, useSettings, type Settings } from '../state/settings'
+import { DEFAULT_SETTINGS, MIN_VOLUME, rateFor, setRate, updateSettings, useSettings, type Settings } from '../state/settings'
 import { CloseIcon } from './Icons'
 import { PersonalizePanel } from './character/PersonalizePanel'
 import { SoundCheck } from './SoundCheck'
@@ -30,19 +30,21 @@ function Row({ pair, sub, children }: { pair: Pair; sub?: string; children: Reac
   )
 }
 
-function Toggle({ k, pair }: { k: keyof Settings; pair: Pair }) {
+function Toggle({ k, pair, sub, disabled }: { k: keyof Settings; pair: Pair; sub?: string; disabled?: boolean }) {
   const s = useSettings()
   const on = s[k] as boolean
   const [label, en] = pair
   return (
-    <Row pair={pair}>
+    <Row pair={pair} sub={sub}>
       <button
         type="button"
         role="switch"
         aria-checked={on}
         aria-label={en && getLocale() === 'ar-EG' ? `${label} (${en})` : label}
+        disabled={disabled}
+        data-testid={`switch-${k}`}
         onClick={() => updateSettings({ [k]: !on } as Partial<Settings>)}
-        className={`relative h-10 w-20 rounded-full transition-colors ${on ? 'bg-emerald-400' : 'bg-white/20'}`}
+        className={`relative h-10 w-20 rounded-full transition-colors disabled:opacity-50 ${on ? 'bg-emerald-400' : 'bg-white/20'}`}
       >
         <span
           className={`absolute top-1 h-8 w-8 rounded-full bg-white shadow transition-all ${on ? 'end-1' : 'end-11'}`}
@@ -81,16 +83,49 @@ function Segmented<T extends string>({
   )
 }
 
+/** A group heading inside the settings tab. */
+function Group({ children }: { children: ReactNode }) {
+  return <h3 className="mt-5 text-sm font-extrabold tracking-wide text-yellow-300">{children}</h3>
+}
+
+/** A folded section: what parents rarely need stays one tap away. */
+function Fold({ title, testId, children }: { title: string; testId: string; children: ReactNode }) {
+  return (
+    <details className="group border-b border-white/10" data-testid={testId}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-lg font-bold text-white/85 [&::-webkit-details-marker]:hidden">
+        <span>{title}</span>
+        <span aria-hidden className="transition-transform group-open:rotate-180">
+          ▾
+        </span>
+      </summary>
+      <div className="pb-3">{children}</div>
+    </details>
+  )
+}
+
+/** How long the red "Sure?" button stays armed. */
+const CONFIRM_MS = 4000
+
 export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: () => void; initialTab?: 'settings' | 'astronaut' }) {
   const [tab, setTab] = useState<'settings' | 'astronaut'>(initialTab)
   const s = useSettings()
   const progress = useProgress()
-  const [name, setName] = useState(s.childName)
-  const [confirmReset, setConfirmReset] = useState(false)
-  const { text } = usePack()
+  const pk = usePack()
+  const { text } = pk
   const p = text.parent
   const locale = useLocale()
   const ar = locale === 'ar-EG'
+  // the default name is shown the way this language writes it (حلا / Hala); a custom name as typed
+  const [name, setName] = useState(() => localName(s.childName))
+  useEffect(() => setName((n) => localName(n)), [locale])
+  const [confirmReset, setConfirmReset] = useState(false)
+  useEffect(() => {
+    if (!confirmReset) return
+    const t = window.setTimeout(() => setConfirmReset(false), CONFIRM_MS)
+    return () => clearTimeout(t)
+  }, [confirmReset])
+  const rate = rateFor(s, locale)
+  const languageName = LOCALE_META[locale].nativeName
 
   const saveName = () => updateSettings({ childName: name })
 
@@ -146,6 +181,20 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
           </div>
         ) : (
         <div className="overflow-y-auto px-5 pb-6">
+          {s.muted && (
+            <div
+              role="status"
+              data-testid="settings-muted"
+              className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-300/50 bg-amber-300/15 px-3 py-2 font-bold text-amber-100"
+            >
+              <span>{p.mutedStatus}</span>
+              <button type="button" className="rounded-xl bg-amber-300 px-3 py-1.5 text-night-900" onClick={() => updateSettings({ muted: false })}>
+                {p.unmute}
+              </button>
+            </div>
+          )}
+
+          <Group>{p.groupChild}</Group>
           <Row pair={p.childName}>
             <input
               value={name}
@@ -167,7 +216,17 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
               {p.saveTry}
             </button>
           </Row>
-          <Row pair={p.language}>
+          <p className="pt-2 text-sm text-white/70" data-testid="voice-says">
+            {tf(p.voiceSays, { name: pk.childName })}
+          </p>
+
+          <Group>{p.language[0]}</Group>
+          <div className="border-b border-white/10 pt-1 pb-3">
+            {p.language[1] && (
+              <div className="pb-2 text-sm text-white/60" dir={ar ? 'ltr' : undefined}>
+                {p.language[1]}
+              </div>
+            )}
             <div role="radiogroup" aria-label={p.language[0]} className="flex flex-wrap gap-2" data-testid="settings-language">
               {LOCALES.map((l) => (
                 <button
@@ -183,47 +242,75 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
                   <span aria-hidden>{LOCALE_META[l].flag}</span> {LOCALE_META[l].nativeName}
                 </button>
               ))}
-              {locale !== 'ar-EG' && (
-                <button type="button" className="rounded-xl bg-white/10 px-3 py-2 text-sm font-bold" data-testid="settings-lang-reset" onClick={() => resetLocale()}>
-                  {p.resetLanguage}
-                </button>
-              )}
             </div>
-          </Row>
+          </div>
+
+          <Group>{p.groupSound}</Group>
           <Toggle k="narration" pair={p.narration} />
-          <Toggle k="captions" pair={p.captions} />
-          <Toggle k="sfx" pair={p.sfx} />
-          <Toggle k="music" pair={p.music} />
-          <Row pair={p.volume}>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={s.volume}
-              aria-label={p.volumeAria}
-              onChange={(e) => updateSettings({ volume: Number(e.target.value) })}
-              className="w-44 accent-violet-400"
-            />
-          </Row>
-          <Row pair={p.rate}>
+          {!s.narration && (
+            <p role="note" data-testid="narration-warning" className="mt-2 rounded-xl border border-red-400/50 bg-red-400/15 px-3 py-2 text-sm font-bold text-red-100">
+              {p.narrationOffWarning}
+            </p>
+          )}
+          <Toggle k="captions" pair={p.captions} disabled={!s.narration} sub={!s.narration ? p.captionsLocked : undefined} />
+          <Row pair={p.rate} sub={tf(p.rateSub, { language: languageName })}>
+            <span aria-hidden title={p.rateSlow}>
+              🐢
+            </span>
             <input
               type="range"
               min={0.6}
               max={1.3}
               step={0.05}
-              value={s.rate}
-              aria-label={p.rateAria}
-              onChange={(e) => updateSettings({ rate: Number(e.target.value) })}
-              className="w-44 accent-violet-400"
+              value={rate}
+              aria-label={tf(p.rateAria, { language: languageName })}
+              aria-valuetext={`${Math.round(rate * 100)}%`}
+              data-testid="settings-rate"
+              onChange={(e) => setRate(locale, Number(e.target.value))}
+              className="w-36 accent-violet-400"
             />
-            <button type="button" className="rounded-xl bg-white/10 px-3 py-2 font-bold" onClick={() => void say('start.welcome')}>
+            <span aria-hidden title={p.rateFast}>
+              🐇
+            </span>
+            <span className="w-12 text-center font-bold tabular-nums" data-testid="settings-rate-value">
+              {pk.num(Math.round(rate * 100))}%
+            </span>
+            <button type="button" data-testid="settings-try" className="rounded-xl bg-white/10 px-3 py-2 font-bold" onClick={() => void say('start.welcome')}>
               {p.tryIt}
             </button>
           </Row>
-          <div className="py-3">
-            <SoundCheck />
-          </div>
+          <Fold title={p.moreSound} testId="settings-more-sound">
+            <Toggle k="sfx" pair={p.sfx} />
+            <Toggle k="music" pair={p.music} />
+            <Row pair={p.volume}>
+              <input
+                type="range"
+                min={MIN_VOLUME}
+                max={1}
+                step={0.05}
+                value={s.volume}
+                aria-label={p.volumeAria}
+                onChange={(e) => updateSettings({ volume: Number(e.target.value) })}
+                className="w-44 accent-violet-400"
+              />
+            </Row>
+            <div className="pt-3">
+              <SoundCheck />
+            </div>
+          </Fold>
+
+          <Group>{p.groupLearning}</Group>
+          <Row pair={p.mode}>
+            <Segmented
+              label={p.modeAria}
+              value={s.mode}
+              onChange={(mode) => updateSettings({ mode })}
+              options={[
+                { v: 'guided', label: p.modeGuided },
+                { v: 'free', label: p.modeFree },
+              ]}
+            />
+          </Row>
           <Row pair={p.motion}>
             <Segmented
               label={p.motionAria}
@@ -236,56 +323,52 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
               ]}
             />
           </Row>
-          <Row pair={p.mode}>
-            <Segmented
-              label={p.modeAria}
-              value={s.mode}
-              onChange={(mode) => updateSettings({ mode })}
-              options={[
-                { v: 'guided', label: p.modeGuided },
-                { v: 'free', label: p.modeFree },
-              ]}
-            />
-          </Row>
-          <Row pair={p.progress} sub={tf(p.progress[1], { visited: progress.visited.length, stars: progress.stars.length })}>
-            <button
-              type="button"
-              className={`rounded-xl px-4 py-2 font-bold ${confirmReset ? 'bg-red-500' : 'bg-white/10'}`}
-              onClick={() => {
-                if (confirmReset) {
-                  resetProgress()
-                  setConfirmReset(false)
-                } else setConfirmReset(true)
-              }}
-            >
-              {confirmReset ? p.resetConfirm : p.reset}
-            </button>
-          </Row>
-          <Row pair={p.defaults}>
-            <button
-              type="button"
-              className="rounded-xl bg-white/10 px-4 py-2 font-bold"
-              onClick={() => {
-                updateSettings(DEFAULT_SETTINGS)
-                setName(DEFAULT_SETTINGS.childName)
-              }}
-            >
-              {p.defaultsButton}
-            </button>
-          </Row>
-          <div className="mt-4 space-y-2 rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-white/80" dir="ltr" lang={ar ? 'en' : undefined}>
-            <p>
-              <b>{p.voicesTitle}</b> {tf(p.voices, { recorded: recordedClipCount(), total: totalClipCount() })}
-            </p>
-            <p>
-              <b>{p.noteTitle}</b> {p.note}
-            </p>
-            <p>
-              <b>{p.privacyTitle}</b> {p.privacy}
-            </p>
-            <p>
-              <b>{p.tipTitle}</b> {p.tip}
-            </p>
+
+          <div className="mt-5">
+            <Fold title={p.groupData} testId="settings-data">
+              <Row pair={p.progress} sub={tf(p.progress[1], { visited: progress.visited.length, stars: progress.stars.length })}>
+                <button
+                  type="button"
+                  data-testid="settings-reset-progress"
+                  className={`rounded-xl px-4 py-2 font-bold ${confirmReset ? 'bg-red-500' : 'bg-white/10'}`}
+                  onClick={() => {
+                    if (confirmReset) {
+                      resetProgress()
+                      setConfirmReset(false)
+                    } else setConfirmReset(true)
+                  }}
+                >
+                  {confirmReset ? p.resetConfirm : p.reset}
+                </button>
+              </Row>
+              <Row pair={p.defaults}>
+                <button
+                  type="button"
+                  data-testid="settings-defaults"
+                  className="rounded-xl bg-white/10 px-4 py-2 font-bold"
+                  onClick={() => {
+                    updateSettings(DEFAULT_SETTINGS)
+                    setName(localName(DEFAULT_SETTINGS.childName))
+                  }}
+                >
+                  {p.defaultsButton}
+                </button>
+              </Row>
+              <div className="mt-4 space-y-2 rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-white/80" dir="ltr" lang={ar ? 'en' : undefined}>
+                <p>
+                  <b>{p.voicesTitle}</b> {tf(p.voices, { recorded: recordedClipCount(), total: totalClipCount() })}
+                </p>
+                <p>
+                  <b>{p.noteTitle}</b> {p.note}
+                </p>
+                <p>
+                  <b>{p.privacyTitle}</b> {p.privacy}
+                </p>
+                <p>
+                  <b>{p.tipTitle}</b> {p.tip}
+                </p>
+              </div>
+            </Fold>
           </div>
         </div>
         )}

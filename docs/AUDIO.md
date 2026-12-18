@@ -32,7 +32,7 @@ Zizo is deliberately occasional: 35 of the 376 clips per language. He says his p
   - **Sequences:** a line can expand into several clips (storyteller → Zizo exchanges, and composed game lines such as «دي الأرض.» + «يلا ندور تاني على زحل!»), with short natural pauses in between.
   - **Lifecycle events** for animations: `narrator.on('start' | 'pause' | 'resume' | 'complete' | 'cancel' | 'error', fn)`. The state includes `speaker`. Zizo bounces and moves his mouth only while `speaker === 'zizo'`, and captions show the speaker.
   - **Missing or failing clip:** the caption is shown for its reading time and the clip id is logged once. There is never a robotic fallback.
-  - **Settings:** mute and narration on/off stop the voice; the speed setting uses `playbackRate` with pitch kept.
+  - **Settings:** mute and narration on/off stop the voice; the speed setting is kept per language (Arabic and German 0.9×, English 1.0×: the English recordings are paced slower) and uses `playbackRate` with pitch kept.
   - **Volume:** the volume setting works on desktop. iOS ignores media volume, so use the device buttons there.
 - **Music ducking:** ambient music drops while anyone speaks.
 - **Prefetch:** a planet screen hints its facts and ending clips to the browser.

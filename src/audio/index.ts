@@ -1,7 +1,7 @@
 /** App-wide audio singletons, wired to the settings store. */
 import { useSyncExternalStore } from 'react'
 import { line, type Line, type Params } from '../content/lines'
-import { settingsStore } from '../state/settings'
+import { rateFor, settingsStore } from '../state/settings'
 import { Narrator, type NarratorState } from './narrator'
 import { SoundEngine, type Sfx } from './sfx'
 import { enablePlaybackAudio } from './iosAudioSession'
@@ -78,7 +78,7 @@ export const totalClipCount = (locale: Locale = getLocale()) => totals[locale] ?
 export const narrator = new Narrator({
   getConfig: () => {
     const s = settingsStore.get()
-    return { enabled: s.narration && !s.muted, volume: s.volume, rate: s.rate, childName: s.childName }
+    return { enabled: s.narration && !s.muted, volume: s.volume, rate: rateFor(s, getLocale()), childName: s.childName }
   },
   clips: {
     // the active language's library; a clip not (yet) available falls back to the caption.

@@ -100,7 +100,12 @@ export function HomeScreen() {
             icon={muted ? <MuteIcon /> : <SpeakerIcon />}
             onClick={() => updateSettings({ muted: !muted })}
           />
-          <ParentGate onOpen={() => setSettingsOpen(true)} />
+          <ParentGate
+            onOpen={() => {
+              narrator.stop() // nothing keeps talking under the panel
+              setSettingsOpen(true)
+            }}
+          />
         </div>
       </header>
 

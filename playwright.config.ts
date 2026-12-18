@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 const PORT = 4173
 const BASE = '/hala-space-adventure/'
 /** what WebKit (Safari, iPad) must pass before a release */
-export const WEBKIT_SPECS = ['app.spec.ts', 'audio.spec.ts', 'audio-locales.spec.ts', 'offline-audio.spec.ts', 'i18n.spec.ts', 'i18n-sweep.spec.ts', 'layout.spec.ts']
+export const WEBKIT_SPECS = ['app.spec.ts', 'audio.spec.ts', 'audio-locales.spec.ts', 'offline-audio.spec.ts', 'i18n.spec.ts', 'i18n-sweep.spec.ts', 'layout.spec.ts', 'settings.spec.ts']
 
 export default defineConfig({
   testDir: './e2e',

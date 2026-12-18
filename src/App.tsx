@@ -97,8 +97,9 @@ export function App() {
       {!started ? (
         <StartScreen onStart={() => setStarted(true)} />
       ) : (
-        // a new language re-mounts the screen (same route, same progress): only the immediate interaction restarts
-        <main key={`${routeKey(route)}:${locale}`} className="anim-zoom absolute inset-0">
+        // a new language re-mounts the screen (same route, same progress): only the immediate interaction restarts.
+        // Home has no interaction to restart, and re-mounting it would close an open parent panel.
+        <main key={route.name === 'home' ? 'home' : `${routeKey(route)}:${locale}`} className="anim-zoom absolute inset-0">
           <Screen route={route} />
         </main>
       )}

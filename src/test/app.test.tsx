@@ -7,6 +7,7 @@ import { DEFAULT_SETTINGS, settingsStore } from '../state/settings'
 import { PlanetScreen } from '../screens/PlanetScreen'
 import { ChoiceGame } from '../games/ChoiceGame'
 import { HomeScreen } from '../screens/HomeScreen'
+import { resetLocale, setLocale } from '../i18n'
 
 beforeEach(() => {
   localStorage.clear()
@@ -202,6 +203,87 @@ describe('parent settings', () => {
     const gate = screen.getByTestId('parent-gate')
     expect(gate.style.touchAction).toBe('none')
     expect(gate.style.getPropertyValue('-webkit-touch-callout') || (gate.style as unknown as Record<string, string>).WebkitTouchCallout).toBe('none')
+  })
+})
+
+describe('parent settings: what the child gets', () => {
+  const open = () => {
+    vi.useFakeTimers()
+    const gate = screen.getByTestId('parent-gate')
+    fireEvent.pointerDown(gate)
+    act(() => void vi.advanceTimersByTime(2100))
+    vi.useRealTimers()
+    return screen.getByRole('dialog')
+  }
+  afterEach(() => resetLocale())
+
+  it('stays open when the language changes inside it, and stops the voice underneath when it opens', () => {
+    navigate({ name: 'home' }, { replace: true })
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'يلا نبدأ!' }))
+    expect(narrator.getState().text).not.toBeNull() // the home greeting
+    open()
+    expect(narrator.getState().text).toBeNull()
+    act(() => void fireEvent.click(screen.getByTestId('settings-lang-en-US')))
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'Parent settings' })).toBeInTheDocument()
+    expect(screen.queryByTestId('settings-lang-reset')).toBeNull()
+  })
+
+  it('shows the default name the way the language writes it, and says what the voice says', () => {
+    setLocale('en-US')
+    render(<HomeScreen />)
+    const dialog = open()
+    expect(within(dialog).getByLabelText('Child’s name')).toHaveValue('Hala')
+    expect(within(dialog).getByTestId('voice-says')).toHaveTextContent('The voice always says: Hala')
+    act(() => setLocale('de-DE'))
+    expect(within(dialog).getByLabelText('Name des Kindes')).toHaveValue('Hala')
+    act(() => setLocale('ar-EG'))
+    expect(within(dialog).getByLabelText(/Child's name/)).toHaveValue('حلا')
+    expect(settingsStore.get().childName).toBe('حلا')
+  })
+
+  it('narration off keeps captions on, locked, with a warning', () => {
+    render(<HomeScreen />)
+    const dialog = open()
+    fireEvent.click(within(dialog).getByTestId('switch-narration'))
+    expect(settingsStore.get().narration).toBe(false)
+    expect(within(dialog).getByTestId('narration-warning')).toBeInTheDocument()
+    expect(within(dialog).getByTestId('switch-captions')).toBeDisabled()
+    expect(settingsStore.get().captions).toBe(true)
+  })
+
+  it('shows when the child muted the sound, and can unmute', () => {
+    settingsStore.set({ muted: true })
+    render(<HomeScreen />)
+    const dialog = open()
+    fireEvent.click(within(within(dialog).getByTestId('settings-muted')).getByRole('button'))
+    expect(settingsStore.get().muted).toBe(false)
+    expect(within(dialog).queryByTestId('settings-muted')).toBeNull()
+  })
+
+  it('the speed slider changes only the language on screen', () => {
+    setLocale('en-US')
+    render(<HomeScreen />)
+    const dialog = open()
+    const slider = within(dialog).getByTestId('settings-rate')
+    expect(slider).toHaveValue('1')
+    expect(slider).toHaveAccessibleName('Narration speed (English)')
+    fireEvent.change(slider, { target: { value: '1.2' } })
+    expect(settingsStore.get().rates).toEqual({ 'ar-EG': 0.9, 'en-US': 1.2, 'de-DE': 0.9 })
+    expect(within(dialog).getByTestId('settings-rate-value')).toHaveTextContent('120%')
+  })
+
+  it('reset progress disarms by itself after 4 seconds', () => {
+    render(<HomeScreen />)
+    const dialog = open()
+    vi.useFakeTimers()
+    const btn = within(dialog).getByTestId('settings-reset-progress')
+    fireEvent.click(btn)
+    expect(btn).toHaveTextContent('متأكد؟')
+    act(() => void vi.advanceTimersByTime(4100))
+    expect(btn).not.toHaveTextContent('متأكد؟')
+    vi.useRealTimers()
   })
 })
 
