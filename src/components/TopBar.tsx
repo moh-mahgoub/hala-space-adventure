@@ -25,16 +25,16 @@ export function TopBar({
   const { muted } = useSettings()
   const { ui } = usePack()
   return (
-    <header className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:flex-nowrap">
+    <header className="topbar relative z-20 flex shrink-0 items-center justify-between gap-x-2 gap-y-1">
       <div className="flex items-center gap-2">
         {!hideHome && (
           <RoundButton label={ui.home} icon={<HomeIcon />} tone="violet" onClick={() => navigate({ name: 'home' })} />
         )}
         {back && <RoundButton label={ui.back} icon={<BackIcon />} onClick={() => navigate(back)} />}
       </div>
-      {/* phones: the title gets its own row under the buttons instead of shrinking to "Sat…" */}
+      {/* phones and portrait tablets: the title gets its own row (.topbar-title in index.css) */}
       {title && (
-        <h1 className="order-last min-w-0 basis-full truncate text-center text-3xl font-extrabold text-shadow sm:order-none sm:basis-auto sm:text-5xl">
+        <h1 className="topbar-title min-w-0 flex-1 text-center text-3xl leading-tight font-extrabold text-balance text-shadow [overflow-wrap:anywhere] sm:text-5xl">
           {title}
         </h1>
       )}

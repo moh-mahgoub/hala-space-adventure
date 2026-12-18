@@ -84,7 +84,7 @@ export function Celebration({
         <div className="anim-bounce text-8xl" aria-hidden>
           {icon}
         </div>
-        <h2 className="text-4xl font-extrabold text-yellow-200 text-shadow">{title}</h2>
+        <h2 className="text-4xl font-extrabold text-balance text-yellow-200 text-shadow [overflow-wrap:anywhere]">{title}</h2>
         {children}
         <button
           type="button"

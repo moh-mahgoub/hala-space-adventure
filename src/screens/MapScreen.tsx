@@ -18,7 +18,7 @@ export function MapScreen() {
   return (
     <div className="screen" data-testid="map-screen">
       <TopBar title={ui.map} onReplay={() => void say('map.intro')} />
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto py-3 pb-24">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pt-3 pb-caption">
         {/* the trail of bodies */}
         <section aria-label={text.map.places} className="glass rounded-[2rem] p-3">
           <ol className="flex flex-wrap items-end justify-center gap-2 sm:gap-4">

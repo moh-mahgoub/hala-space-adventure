@@ -193,3 +193,54 @@ test('German: game feedback, interaction states and this screen size show no Eng
   await check('map')
   expect(found).toEqual([])
 })
+
+/**
+ * A004-03, Arabic side: no English left on Arabic screens. Visible text only, on every
+ * screen. Excepted on purpose: language names in their own script (lang="en-…"/"de-…"),
+ * and the adults-only parent settings panel and parent-gate labels, which keep English
+ * secondary lines by design (see the note in src/content/ar-EG/text.ts).
+ */
+async function latinOnScreen(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const out: string[] = []
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const el = n.parentElement
+      const t = (n.textContent ?? '').trim()
+      if (!el || !/[A-Za-z]{2,}/.test(t)) continue
+      if (el.closest('[lang^="en"]:not(html),[lang^="de"]:not(html),[role="dialog"],script,style,noscript')) continue
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue
+      out.push(t.slice(0, 60))
+    }
+    return out
+  })
+}
+
+test('no English left on any Arabic screen (A004-03)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one full sweep is enough')
+  test.setTimeout(240_000)
+  await page.addInitScript(() => {
+    localStorage.setItem('hala-space:debug-surprises', 'never')
+    localStorage.setItem('hala-space:locale', JSON.stringify({ locale: 'ar-EG' }))
+  })
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('lang', /^ar/)
+  const found: string[] = []
+  const check = async (where: string) => {
+    await page.waitForTimeout(400)
+    for (const f of await latinOnScreen(page)) found.push(`${where} → ${f}`)
+  }
+  await check('start')
+  await page.getByTestId('start-screen').locator('button').last().click()
+  await check('home')
+  const routes = ['space', ...BODIES.map((b) => `planet/${b}`), 'games', ...GAMES.map((g) => `game/${g}`), 'story', ...CHAPTERS.map((c) => `story/${c}`), 'map']
+  for (const r of routes) {
+    await page.evaluate((h) => (location.hash = `#/${h}`), r)
+    await check(r)
+  }
+  expect(found).toEqual([])
+
+  // and the check is not blind
+  await page.evaluate(() => document.querySelector('main')!.insertAdjacentHTML('beforeend', '<p>Illustration — not to scale</p>'))
+  expect(await latinOnScreen(page)).toEqual(['Illustration — not to scale'])
+})

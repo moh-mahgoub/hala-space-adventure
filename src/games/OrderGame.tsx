@@ -121,7 +121,7 @@ export function OrderGame() {
         </div>
       </TopBar>
 
-      <div className="flex min-h-0 flex-1 flex-col justify-center gap-4 pb-20">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-caption [justify-content:safe_center]">
         {/* Slots, in order from the Sun (Sun on the right in RTL) */}
         <div className="flex items-center gap-2">
           <div className="w-[11vw] max-w-28 min-w-14 shrink-0" aria-label={bodyName('sun')} role="img">

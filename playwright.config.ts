@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 const PORT = 4173
 const BASE = '/hala-space-adventure/'
 /** what WebKit (Safari, iPad) must pass before a release */
-export const WEBKIT_SPECS = ['app.spec.ts', 'audio.spec.ts', 'audio-locales.spec.ts', 'offline-audio.spec.ts', 'i18n.spec.ts', 'i18n-sweep.spec.ts']
+export const WEBKIT_SPECS = ['app.spec.ts', 'audio.spec.ts', 'audio-locales.spec.ts', 'offline-audio.spec.ts', 'i18n.spec.ts', 'i18n-sweep.spec.ts', 'layout.spec.ts']
 
 export default defineConfig({
   testDir: './e2e',
@@ -27,11 +27,12 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     // Safari's engine (audit finding A004-01). Hala uses an iPad, so the iPad runs the
     // audio, touch, language and offline checks in WebKit too; the iPhone runs the
-    // language and narration checks. Part of the release gate (deploy.yml).
+    // language and narration checks, both run the layout checks in all three languages
+    // (audit A005-01). Part of the release gate (deploy.yml).
     { name: 'webkit-ipad', testMatch: WEBKIT_SPECS, use: { ...devices['iPad (gen 7) landscape'], browserName: 'webkit' } },
     {
       name: 'webkit-iphone',
-      testMatch: ['i18n.spec.ts', 'audio-locales.spec.ts'],
+      testMatch: ['i18n.spec.ts', 'audio-locales.spec.ts', 'layout.spec.ts'],
       use: { ...devices['iPhone 13'], browserName: 'webkit' },
     },
   ],

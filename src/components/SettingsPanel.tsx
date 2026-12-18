@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { recordedClipCount, say, totalClipCount } from '../audio'
 import { LOCALES, LOCALE_META, getLocale, resetLocale, tf, useLocale, usePack } from '../i18n'
 import { switchLanguage } from './SpaceTranslator'
@@ -93,7 +94,9 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
 
   const saveName = () => updateSettings({ childName: name })
 
-  return (
+  // Rendered on <body>: inside the screen (an animated, transformed <main>) its z-index could
+  // not rise above the caption bubble, which then covered the bottom of the panel.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -287,6 +290,7 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
         </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

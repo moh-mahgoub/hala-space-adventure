@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { useNarrator } from '../audio'
 import { useSettings } from '../state/settings'
 import { Zizo } from './Zizo'
@@ -22,7 +23,30 @@ export function Caption() {
   const { text, speaker } = useNarrator()
   const { captions } = useSettings()
   const { text: t, locale } = usePack()
-  if (!captions || !text) return null
+  const box = useRef<HTMLDivElement>(null)
+  const shown = captions && !!text
+  // Publish how much of the screen's bottom the bubble takes (its top edge to the bottom of
+  // the viewport), so .pb-caption (index.css) can keep every screen's last row clear of it,
+  // however long the line, however narrow the phone, whatever the safe area.
+  useLayoutEffect(() => {
+    const el = box.current
+    const root = document.documentElement
+    if (!shown || !el) {
+      root.style.removeProperty('--caption-space')
+      return
+    }
+    const update = () => root.style.setProperty('--caption-space', `${Math.ceil(window.innerHeight - el.getBoundingClientRect().top)}px`)
+    update()
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
+    ro?.observe(el)
+    window.addEventListener('resize', update)
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', update)
+      root.style.removeProperty('--caption-space')
+    }
+  }, [shown])
+  if (!shown) return null
   const zizo = speaker === 'zizo'
   /** German runs ~25% longer: long lines get a smaller size so they stay at 2 lines on an iPad */
   const long = text.length > 100
@@ -32,6 +56,7 @@ export function Caption() {
       style={{ bottom: 'calc(var(--safe-bottom) + 0.6rem)' }}
     >
       <div
+        ref={box}
         role="status"
         aria-live="polite"
         data-testid="caption"

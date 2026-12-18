@@ -368,7 +368,7 @@ function StoryMenu() {
   return (
     <div className="screen" data-testid="story-menu">
       <TopBar title={fill(STORY_TITLE, childName)} onReplay={() => void narrator.say(line('home.story'))} />
-      <div className="flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto py-3 pb-20">
+      <div className="flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto pt-3 pb-caption">
         <button
           type="button"
           data-testid="story-start"
