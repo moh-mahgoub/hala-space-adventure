@@ -127,23 +127,39 @@ export function SaturnActivity({ onDone }: ActivityProps) {
           </button>
         )}
       </div>
-      {stage === 'look' && (
-        <div className="absolute bottom-3 left-3 flex flex-col gap-2">
-          <button type="button" aria-label={pack().text.activities.above} className="btn-pop glass h-14 w-14 rounded-full text-2xl" onClick={() => update(tilt + 0.35)}>
-            ⬆️
-          </button>
-          <button type="button" aria-label={pack().text.activities.below} className="btn-pop glass h-14 w-14 rounded-full text-2xl" onClick={() => update(tilt - 0.35)}>
-            ⬇️
-          </button>
-        </div>
-      )}
-      <div className="absolute bottom-3 right-3 flex gap-2 text-lg font-bold" aria-label={pack().text.activities.saturnSeen}>
-        <span className={`rounded-full px-3 py-1 ${seen.above ? 'bg-emerald-400 text-night-900' : 'bg-white/10'}`}>
-          {seen.above ? '✓' : '○'} {pack().text.activities.above}
-        </span>
-        <span className={`rounded-full px-3 py-1 ${seen.below ? 'bg-emerald-400 text-night-900' : 'bg-white/10'}`}>
-          {seen.below ? '✓' : '○'} {pack().text.activities.below}
-        </span>
+      {/* each arrow carries its own "seen" mark, so arrows and labels can never overlap (any language) */}
+      <div className="absolute bottom-3 left-3 flex flex-col items-start gap-2 text-base font-bold sm:text-lg" aria-label={pack().text.activities.saturnSeen}>
+        {(
+          [
+            ['above', '⬆️', 0.35],
+            ['below', '⬇️', -0.35],
+          ] as const
+        ).map(([k, icon, step]) => {
+          const label = pack().text.activities[k]
+          const mark = (
+            <span className={`flex items-center gap-1.5 rounded-full px-3 py-1 ${seen[k] ? 'bg-emerald-400 text-night-900' : ''}`}>
+              {seen[k] ? '✓' : '○'} {label}
+            </span>
+          )
+          return stage === 'look' ? (
+            <button
+              key={k}
+              type="button"
+              aria-label={label}
+              className="btn-pop glass flex h-12 items-center gap-1 rounded-full ps-2 pe-1 sm:h-14"
+              onClick={() => update(tilt + step)}
+            >
+              <span className="text-2xl" aria-hidden>
+                {icon}
+              </span>
+              {mark}
+            </button>
+          ) : (
+            <span key={k} className="rounded-full bg-white/10">
+              {mark}
+            </span>
+          )
+        })}
       </div>
       {stage === 'zoom' && magnify && (
         <div
