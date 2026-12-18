@@ -119,7 +119,7 @@ export function ChoiceGame({ kind }: { kind: ChoiceKind }) {
   return (
     <div className="screen" data-testid={`game-${kind}`}>
       <TopBar back={{ name: 'games' }} title={title} onReplay={() => ask(false)} />
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 pb-20">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 pb-caption">
         {/* round progress */}
         <div className="flex gap-2" role="progressbar" aria-valuemin={0} aria-valuemax={ROUNDS} aria-valuenow={index} aria-label={text.games.rounds}>
           {rounds.map((_, i) => (

@@ -23,7 +23,7 @@ export function GamesScreen() {
   return (
     <div className="screen" data-testid="games-screen">
       <TopBar title={ui.games} onReplay={() => void say('games.hub')} />
-      <div className="mx-auto grid w-full max-w-5xl flex-1 auto-rows-fr grid-cols-2 gap-3 overflow-y-auto py-3 pb-20 sm:gap-5 lg:grid-cols-3">
+      <div className="mx-auto grid w-full max-w-5xl flex-1 auto-rows-fr grid-cols-2 gap-3 overflow-y-auto pt-3 pb-caption sm:gap-5 lg:grid-cols-3">
         {GAME_IDS.map((id) => {
           const earned = progress.stars.includes(`game:${id}`)
           return (

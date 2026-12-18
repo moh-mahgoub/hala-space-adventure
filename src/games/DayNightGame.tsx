@@ -97,7 +97,7 @@ export function DayNightGame() {
   return (
     <div className="screen" data-testid="game-dayNight">
       <TopBar back={{ name: 'games' }} title={script.games.names.dayNight} onReplay={() => void say('games.dayNight.intro')} />
-      <div className="flex min-h-0 flex-1 flex-col items-center gap-2 pb-20 landscape:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col items-center gap-2 pb-caption landscape:flex-row">
         <svg
           ref={svg}
           viewBox="0 0 500 300"

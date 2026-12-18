@@ -10,7 +10,7 @@
 export const text = {
   app: {
     title: 'رحلة {name} في الفضاء',
-    startHint: 'Hala’s Space Adventure · tap to start (sound will play)',
+    startHint: 'اضغط للبدء (هيشتغل صوت)',
     allPlanetsTitle: 'مبروك يا كابتن {name}!',
     allPlanetsBody: 'اكتشفتي المجموعة الشمسية كلها!',
     hooray: 'هيييه! 🎉',
@@ -58,7 +58,7 @@ export const text = {
     dwarf: 'كوكب قزم',
     dwarfLabel: '{planet}، كوكب قزم',
     visited: 'زرتيه',
-    notToScale: 'Illustration — sizes & distances not to scale',
+    notToScale: 'رسم توضيحي — الأحجام والمسافات مش بالمقياس الحقيقي',
   },
   story: {
     chapterOf: 'الفصل {n} من {total}',

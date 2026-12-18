@@ -200,7 +200,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
         onReplay={() => void intro(false, !done)}
       />
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 pt-2 pb-[4.5rem] landscape:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 pt-2 pb-caption landscape:flex-row">
         {/* Activity / big planet */}
         <section
           aria-label={tf(text.planet.activityOf, { planet: bodyName(id) })}

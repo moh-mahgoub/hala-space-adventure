@@ -78,8 +78,9 @@ export const CloseIcon = (p: P) => (
     <path d="M12 12l24 24M36 12 12 36" />
   </svg>
 )
+/** Points to the left (= "forward" in RTL); mirrored automatically in left-to-right languages */
 export const PlayIcon = (p: P) => (
-  <svg {...base(p)}>
+  <svg {...base(p)} className={`dir-flip ${p.className ?? ''}`}>
     <path d="M32 10 12 24l20 14z" fill="currentColor" />
   </svg>
 )

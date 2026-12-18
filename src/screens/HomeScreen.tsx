@@ -52,9 +52,9 @@ function HomeCard({
       data-testid={testId}
       aria-label={label}
       onClick={() => navigate(to)}
-      className={`btn-pop group relative flex min-h-36 flex-col items-center justify-end gap-1 overflow-hidden rounded-[2rem] border-4 border-white/20 p-3 shadow-2xl sm:min-h-52 ${tone}`}
+      className={`btn-pop group relative flex min-h-32 flex-col items-center justify-end gap-1 overflow-hidden rounded-[2rem] border-4 border-white/20 p-3 shadow-2xl sm:min-h-52 ${tone}`}
     >
-      <div className="pointer-events-none flex flex-1 items-center justify-center">{art}</div>
+      <div className="home-card-art pointer-events-none flex flex-1 items-center justify-center">{art}</div>
       <span className="text-3xl font-extrabold text-white text-shadow sm:text-4xl">{label}</span>
     </button>
   )
@@ -118,7 +118,7 @@ export function HomeScreen() {
 
       <nav
         aria-label={text.app.menu}
-        className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-2 gap-3 pb-20 sm:gap-5 md:grid-cols-4 md:pb-24"
+        className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-2 gap-3 pb-caption sm:gap-5 md:grid-cols-4"
         style={{ maxHeight: 520 }}
       >
         <HomeCard

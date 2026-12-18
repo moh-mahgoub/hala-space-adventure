@@ -75,6 +75,7 @@ export function MarsActivity({ onDone }: ActivityProps) {
               left: `${t.x}%`,
               bottom: isVolcano ? '42%' : '14%',
               width: isVolcano ? '22%' : '13%',
+              minWidth: '4.5rem', // a big enough target for small fingers on a phone
               aspectRatio: isVolcano ? '1.6' : '1.3',
             }}
           >

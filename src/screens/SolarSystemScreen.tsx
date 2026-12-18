@@ -325,13 +325,13 @@ export function SolarSystemScreen() {
             </span>
           </button>
         )}
-        <p className="pointer-events-none absolute bottom-1 left-2 text-xs text-white/45" dir="ltr">
+        <p className="pointer-events-none absolute bottom-1 start-2 text-xs text-white/60">
           {text.space.notToScale}
         </p>
       </div>
 
       {/* Quick-pick strip, in order from the Sun (reading direction: right → left in Arabic) */}
-      <nav aria-label={text.space.order} className="shrink-0 pb-16 sm:pb-20">
+      <nav aria-label={text.space.order} className="pb-caption shrink-0">
         <ol className="mx-auto flex max-w-5xl justify-between gap-1 overflow-x-auto px-1 py-1">
           {TOUR_ORDER.map((id) => {
             const visited = progress.visited.includes(id)

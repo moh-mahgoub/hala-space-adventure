@@ -519,3 +519,34 @@ html[data-motion='reduce'] *::after {
 [dir='ltr'] .dir-flip {
   transform: scaleX(-1);
 }
+
+/* Room at the bottom of a screen for the caption bubble (fixed, see Caption.tsx), so it
+   never covers a screen's last row: captions run up to 2 lines on a tablet and up to 4
+   on a phone (German). */
+.pb-caption {
+  padding-bottom: 5.5rem;
+}
+@media (max-width: 639px) {
+  .pb-caption {
+    padding-bottom: 8rem;
+  }
+}
+
+/* TopBar: on phones and portrait tablets the title takes its own row under the buttons,
+   instead of shrinking to "Sonnensyste…" */
+@media (max-width: 639px), (orientation: portrait) and (max-width: 1023px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+  .topbar-title {
+    order: 9;
+    flex-basis: 100%;
+  }
+}
+
+/* Home cards on a phone: smaller art, so both rows fit above the caption bubble */
+@media (max-width: 639px) {
+  .home-card-art {
+    zoom: 0.65;
+  }
+}

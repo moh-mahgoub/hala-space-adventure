@@ -48,7 +48,7 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
         <PlayIcon className="text-5xl" />
         {ui.start}
       </button>
-      <p className="relative mt-2 text-sm text-white/50" dir="ltr">
+      <p className="relative mt-2 text-sm text-white/60">
         {text.app.startHint}
       </p>
     </div>
