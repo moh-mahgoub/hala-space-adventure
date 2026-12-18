@@ -85,4 +85,15 @@ describe('Safari/WebKit is part of the release gate (A004-01)', () => {
     for (const f of ['app.spec.ts', 'audio.spec.ts', 'audio-locales.spec.ts', 'offline-audio.spec.ts', 'i18n.spec.ts'])
       expect(specs, f).toContain(`'${f}'`)
   })
+
+  it('both WebKit devices run the layout checks (A005-01)', () => {
+    const specs = /WEBKIT_SPECS = \[([^\]]*)\]/.exec(config)![1]
+    expect(specs).toContain(`'layout.spec.ts'`)
+    const iphone = /name: 'webkit-iphone',\s*testMatch: \[([^\]]*)\]/.exec(config)![1]
+    expect(iphone).toContain(`'layout.spec.ts'`)
+    // and the layout tests do not skip themselves there
+    const layout = readFileSync(resolve(__dirname, '../../e2e/layout.spec.ts'), 'utf8')
+    expect(layout).toMatch(/LAYOUT_PROJECTS = \[[^\]]*'webkit-iphone'[^\]]*'webkit-ipad'/)
+    expect(layout).toMatch(/PHONE_PROJECTS = \[[^\]]*'webkit-iphone'/)
+  })
 })

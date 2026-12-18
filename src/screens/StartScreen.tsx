@@ -34,15 +34,15 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
         <HalaAvatar size={120} pose="wave" className="anim-float" />
         <Zizo size={110} className="anim-float" talking={false} />
       </div>
-      <h1 className="relative text-[min(3rem,9.5vw)] leading-tight font-extrabold text-balance text-yellow-200 hyphens-auto text-shadow sm:text-7xl">
+      <h1 className="relative max-w-full text-[min(3rem,9.5vw)] leading-tight font-extrabold text-balance text-yellow-200 hyphens-auto text-shadow [overflow-wrap:anywhere] sm:text-7xl">
         {tf(text.app.title, { name: childName })}
       </h1>
-      <p className="relative text-2xl font-bold text-white/90 sm:text-3xl">{ui.tagline.replace('{name}', childName)}</p>
+      <p className="relative max-w-full text-2xl font-bold text-white/90 [overflow-wrap:anywhere] sm:text-3xl">{ui.tagline.replace('{name}', childName)}</p>
       <button
         type="button"
         onClick={start}
         aria-label={ui.start}
-        className="btn-pop relative mt-4 flex items-center gap-4 rounded-full bg-gradient-to-b from-amber-300 to-orange-500 px-12 py-5 text-4xl font-extrabold text-night-900 shadow-2xl shadow-orange-900/50"
+        className="btn-pop relative mt-4 flex items-center gap-4 rounded-full bg-gradient-to-b from-amber-300 to-orange-500 px-8 py-5 text-[clamp(1.75rem,9vw,2.25rem)] font-extrabold whitespace-nowrap sm:px-12 text-night-900 shadow-2xl shadow-orange-900/50"
       >
         <span className="anim-pulse-glow absolute inset-[-8px] rounded-full border-4 border-yellow-200" aria-hidden />
         <PlayIcon className="text-5xl" />

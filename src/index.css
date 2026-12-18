@@ -521,14 +521,17 @@ html[data-motion='reduce'] *::after {
 }
 
 /* Room at the bottom of a screen for the caption bubble (fixed, see Caption.tsx), so it
-   never covers a screen's last row: captions run up to 2 lines on a tablet and up to 4
-   on a phone (German). */
+   never covers a screen's last row. A steady minimum (2 lines on a tablet, 4 on a phone)
+   keeps screens from jumping with every line (the usual 3–4-line German bubble on a phone
+   is ~6.7rem); a longer bubble pushes it further, by its
+   measured --caption-space (which includes the safe area, already in .screen's padding). */
 .pb-caption {
-  padding-bottom: 5.5rem;
+  --caption-min: 5.5rem;
+  padding-bottom: max(var(--caption-min), calc(var(--caption-space, 0px) - var(--safe-bottom)));
 }
 @media (max-width: 639px) {
   .pb-caption {
-    padding-bottom: 8rem;
+    --caption-min: 7rem;
   }
 }
 

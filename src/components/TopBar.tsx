@@ -34,7 +34,7 @@ export function TopBar({
       </div>
       {/* phones and portrait tablets: the title gets its own row (.topbar-title in index.css) */}
       {title && (
-        <h1 className="topbar-title min-w-0 truncate text-center text-3xl font-extrabold text-shadow sm:text-5xl">
+        <h1 className="topbar-title min-w-0 flex-1 text-center text-3xl leading-tight font-extrabold text-balance text-shadow [overflow-wrap:anywhere] sm:text-5xl">
           {title}
         </h1>
       )}

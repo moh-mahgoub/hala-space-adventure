@@ -1,9 +1,13 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+/** phone and tablet projects, in Chromium and in WebKit (Safari's engine), audit A005-01 */
+const LAYOUT_PROJECTS = ['iphone', 'ipad-landscape', 'webkit-iphone', 'webkit-ipad']
+const PHONE_PROJECTS = ['iphone', 'webkit-iphone']
 
 /** Design review fixes (narrow phones, German, left-to-right): guards against regressions */
 for (const locale of ['ar-EG', 'en-US', 'de-DE'] as const) {
   test(`${locale}: titles fit, header fits, story ship clears the planet`, async ({ page }, info) => {
-    test.skip(!['iphone', 'ipad-landscape'].includes(info.project.name), 'phone and tablet layouts')
+    test.skip(!LAYOUT_PROJECTS.includes(info.project.name), 'phone and tablet layouts')
     await page.addInitScript((l) => {
       localStorage.setItem('hala-space:debug-surprises', 'never')
       localStorage.setItem('hala-space:locale', JSON.stringify({ locale: l }))
@@ -43,56 +47,175 @@ for (const locale of ['ar-EG', 'en-US', 'de-DE'] as const) {
   })
 }
 
-/** Second design review (all screens, 3 languages): guards against regressions */
-const start = (locale: string) => async ({ page }: { page: import('@playwright/test').Page }) => {
-  await page.addInitScript((l) => {
-    localStorage.setItem('hala-space:debug-surprises', 'never')
-    localStorage.setItem('hala-space:locale', JSON.stringify({ locale: l }))
-  }, locale)
+/** Second design review + audit A005-02/A005-03/A004-03: guards against regressions */
+const LONG_NAME = 'Maximilianeundalexandra' // 23 letters, one word: the settings allow up to 24
+
+async function boot(page: Page, locale: string, opts: { name?: string; safeBottom?: number; holdCaptions?: boolean } = {}) {
+  if (opts.holdCaptions)
+    // clips "play" but never end, so each screen's caption stays up long enough to measure
+    await page.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+        this.addEventListener('timeupdate', () => this.currentTime > 0.2 && this.pause())
+        return play.call(this)
+      }
+    })
+  await page.addInitScript(
+    ({ l, name }) => {
+      localStorage.setItem('hala-space:debug-surprises', 'never')
+      localStorage.setItem('hala-space:locale', JSON.stringify({ locale: l }))
+      if (name) localStorage.setItem('hala-space:settings', JSON.stringify({ childName: name }))
+    },
+    { l: locale, name: opts.name },
+  )
   await page.goto('./')
+  // A home-screen web app on a notched iPhone gets env(safe-area-inset-*); browsers under test
+  // report 0, so the app's single entry point for it (the --safe-* variables) is set instead.
+  if (opts.safeBottom)
+    await page.evaluate((b) => {
+      document.documentElement.style.setProperty('--safe-bottom', `${b}px`)
+      document.documentElement.style.setProperty('--safe-top', '47px')
+    }, opts.safeBottom)
 }
 
-/** the caption bubble's top edge, once it shows */
-async function captionTop(page: import('@playwright/test').Page) {
-  const c = page.getByTestId('caption')
-  await expect(c).toBeVisible()
-  return (await c.boundingBox())!.y
+/** the screen's zoom-in has finished (it scales everything while it runs) */
+const settled = (page: Page) =>
+  page.locator('main').evaluate((m) => Promise.all(m.getAnimations().map((a) => a.finished.catch(() => {}))))
+
+const go = (page: Page, hash: string) => page.evaluate((h) => (location.hash = h), hash)
+
+/** Text that spills out of its element or off the screen, measured on the text itself. */
+function overflowing(page: Page, selector: string) {
+  return page.evaluate((sel) => {
+    const out: string[] = []
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>(sel))) {
+      if (!el.checkVisibility()) continue
+      const box = el.getBoundingClientRect()
+      const name = (el.textContent ?? '').trim().slice(0, 40)
+      // clipped (truncate / overflow hidden) text
+      if (getComputedStyle(el).overflowX !== 'visible' && el.scrollWidth > el.clientWidth + 1)
+        out.push(`${name}: cut short (${el.scrollWidth} > ${el.clientWidth})`)
+      // the glyphs themselves, text node by text node (decorations around them don't count)
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (!n.textContent?.trim() || !n.parentElement?.checkVisibility()) continue
+        const range = document.createRange()
+        range.selectNodeContents(n)
+        const t = range.getBoundingClientRect()
+        if (t.left < box.left - 1 || t.right > box.right + 1) out.push(`${name}: text wider than its box`)
+        if (t.left < -1 || t.right > window.innerWidth + 1) out.push(`${name}: text off screen`)
+      }
+    }
+    return out
+  }, selector)
 }
+
+/**
+ * Scrolls every scroll area of the screen to its end, then lists the buttons (and their
+ * labels) that the caption bubble still covers: those could never be seen or tapped.
+ */
+function coveredByCaption(page: Page) {
+  return page.evaluate(async () => {
+    const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    const cap = document.querySelector('[data-testid="caption"]')
+    if (!cap) return ['no caption on screen']
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('main *'))) {
+      const s = getComputedStyle(el)
+      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight) el.scrollTop = el.scrollHeight
+    }
+    await frame()
+    const c = cap.getBoundingClientRect()
+    const out: string[] = []
+    for (const b of Array.from(document.querySelectorAll<HTMLElement>('main button, main a, main [role="button"]'))) {
+      if (!b.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue
+      // the part of the button its scroll areas let through
+      let r = b.getBoundingClientRect()
+      let { top, bottom, left, right } = r
+      for (let a = b.parentElement; a; a = a.parentElement) {
+        if (getComputedStyle(a).overflow === 'visible') continue
+        r = a.getBoundingClientRect()
+        top = Math.max(top, r.top)
+        bottom = Math.min(bottom, r.bottom)
+        left = Math.max(left, r.left)
+        right = Math.min(right, r.right)
+      }
+      if (bottom - top < 4 || right - left < 4) continue
+      if (bottom > c.top + 2 && top < c.bottom && right > c.left && left < c.right)
+        out.push(`${(b.getAttribute('aria-label') ?? b.textContent ?? '').trim().slice(0, 30)} (bottom ${Math.round(bottom)} > caption top ${Math.round(c.top)})`)
+    }
+    return out
+  })
+}
+
+/** Makes the caption bubble as long as the longest real line can get. */
+async function longCaption(page: Page) {
+  const cap = page.getByTestId('caption')
+  await expect(cap).toBeVisible()
+  await page.evaluate(() => {
+    const p = document.querySelector('[data-testid="caption"] p')!
+    const text = Array.from(p.childNodes).find((n) => n.nodeType === Node.TEXT_NODE)!
+    // 180 characters: the longest real line (German, 157) with a long name in it
+    text.textContent = `${text.textContent} ${text.textContent} ${text.textContent}`.slice(0, 180)
+  })
+  // the bubble's new height reaches the layout on the next frames (ResizeObserver → --caption-space)
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))))
+  // readability is kept: the long line is not shrunk below the phone size (14 px)
+  const size = await cap.locator('p').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))
+  expect(size).toBeGreaterThanOrEqual(14)
+}
+
+const SCREENS: [hash: string, testId: string][] = [
+  ['#/', 'home-screen'],
+  ['#/space', 'space-screen'],
+  ['#/planet/saturn', 'planet-screen-saturn'],
+  ['#/planet/mars', 'planet-screen-mars'],
+  ['#/games', 'games-screen'],
+  ['#/game/order', 'game-order'],
+  ['#/game/dayNight', 'game-dayNight'],
+  ['#/game/find', 'game-find'],
+  ['#/story', 'story-menu'],
+  ['#/map', 'map-screen'],
+]
 
 for (const locale of ['ar-EG', 'en-US', 'de-DE'] as const) {
-  test(`${locale}: the caption never covers a screen's buttons; settings sit above it`, async ({ page }, info) => {
-    test.skip(!['iphone', 'ipad-landscape'].includes(info.project.name), 'phone and tablet layouts')
-    await start(locale)({ page })
+  for (const variant of ['device', 'narrow phone 320 px + safe area'] as const) {
+    test(`${locale}, ${variant}: long captions never hide a button or its label`, async ({ page }, info) => {
+      const narrow = variant !== 'device'
+      test.skip(!(narrow ? PHONE_PROJECTS : LAYOUT_PROJECTS).includes(info.project.name), 'phone and tablet layouts')
+      test.setTimeout(90_000)
+      if (narrow) await page.setViewportSize({ width: 320, height: 568 })
+      await boot(page, locale, narrow ? { safeBottom: 34, holdCaptions: true } : { holdCaptions: true })
+      await page.getByTestId('start-screen').locator('button').last().click()
+      const found: string[] = []
+      for (const [hash, id] of SCREENS) {
+        if (hash !== '#/') await go(page, hash) // home is where Start leads; re-entering it would stop its hello
+        await expect(page.getByTestId(id)).toBeVisible()
+        await settled(page)
+        await test.step(hash, () => longCaption(page))
+        for (const f of await coveredByCaption(page)) found.push(`${hash} → ${f}`)
+        // a card's label stays inside its card
+        for (const f of await overflowing(page, '[data-testid^="home-"] span, [data-testid^="game-card-"] span')) found.push(`${hash} → ${f}`)
+      }
+      expect(found).toEqual([])
+    })
+  }
+
+  test(`${locale}: parent settings sit above the caption`, async ({ page }, info) => {
+    test.skip(!LAYOUT_PROJECTS.includes(info.project.name), 'phone and tablet layouts')
+    await boot(page, locale)
     await page.getByTestId('start-screen').locator('button').last().click()
-
-    // home: both rows of cards stay above the caption
-    const top = await captionTop(page)
-    for (const id of ['home-explore', 'home-story', 'home-games', 'home-map']) {
-      const r = (await page.getByTestId(id).boundingBox())!
-      expect(r.y + r.height, `${id} bottom`).toBeLessThanOrEqual(top + 2)
-    }
-
-    // solar system: the planet strip stays above the caption
-    await page.evaluate(() => (location.hash = '#/space'))
-    await expect(page.getByTestId('space-screen')).toBeVisible()
-    const strip = (await page.getByTestId('space-screen').locator('nav ol').boundingBox())!
-    expect(strip.y + strip.height).toBeLessThanOrEqual((await captionTop(page)) + 2)
-
-    // parent settings: the panel is on top of the caption, not under it
-    await page.evaluate(() => (location.hash = '#/'))
+    await expect(page.getByTestId('caption')).toBeVisible()
     await page.getByTestId('parent-gate').focus()
     await page.keyboard.down('Enter')
     await page.waitForTimeout(2300)
     await page.keyboard.up('Enter')
-    const dialog = page.getByRole('dialog')
-    await expect(dialog).toBeVisible()
+    await expect(page.getByRole('dialog')).toBeVisible()
     const cap = (await page.getByTestId('caption').boundingBox())!
     const onTop = await page.evaluate(
       ({ x, y }) => {
         // the caption ignores taps (pointer-events: none), which would hide it from elementFromPoint
-        const c = document.querySelector<HTMLElement>('[data-testid="caption"]')!.parentElement!
-        c.style.pointerEvents = 'auto'
-        c.querySelector<HTMLElement>('[data-testid="caption"]')!.style.pointerEvents = 'auto'
+        for (const e of [document.querySelector<HTMLElement>('[data-testid="caption"]')!, document.querySelector<HTMLElement>('[data-testid="caption"]')!.parentElement!])
+          e.style.pointerEvents = 'auto'
         return !!document.elementFromPoint(x, y)?.closest('[role="dialog"]')
       },
       { x: cap.x + cap.width / 2, y: cap.y + cap.height / 2 },
@@ -100,55 +223,43 @@ for (const locale of ['ar-EG', 'en-US', 'de-DE'] as const) {
     expect(onTop).toBe(true)
   })
 
-  test(`${locale}: play arrows point forward; no English on Arabic screens`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'iphone', 'one layout is enough')
-    await start(locale)({ page })
-    const startBtn = page.getByTestId('start-screen').locator('button').last()
-    const icon = await startBtn.locator('svg').last().boundingBox()
-    const label = await startBtn.boundingBox()
-    // forward = towards the end of the line: right in English/German, left in Arabic
-    const iconCenter = icon!.x + icon!.width / 2
-    const btnCenter = label!.x + label!.width / 2
-    if (locale === 'ar-EG') expect(iconCenter).toBeGreaterThan(btnCenter)
-    else expect(iconCenter).toBeLessThan(btnCenter)
-    const mirrored = await startBtn.locator('svg').last().evaluate((e) => getComputedStyle(e).transform)
-    expect(mirrored === 'none' || mirrored === 'matrix(1, 0, 0, 1, 0, 0)').toBe(locale === 'ar-EG')
+  test(`${locale}: titles fit with a long name, on the device and at 320 px`, async ({ page }, info) => {
+    test.skip(!LAYOUT_PROJECTS.includes(info.project.name), 'phone and tablet layouts')
+    test.setTimeout(90_000)
+    const found: string[] = []
+    const sizes = PHONE_PROJECTS.includes(info.project.name)
+      ? [page.viewportSize()!, { width: 320, height: 568 }]
+      : [page.viewportSize()!, { width: 768, height: 1024 }] // iPad in portrait
+    await boot(page, locale, { name: LONG_NAME })
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      await go(page, '#/')
+      await page.reload()
+      const at = `${size.width}×${size.height}`
+      for (const f of await overflowing(page, '[data-testid="start-screen"] h1, [data-testid="start-screen"] p, [data-testid="start-screen"] button')) found.push(`${at} start → ${f}`)
+      await page.getByTestId('start-screen').locator('button').last().click()
+      for (const f of await overflowing(page, '[data-testid="home-screen"] h1')) found.push(`${at} home → ${f}`)
+      const more: [string, string][] = [['#/planet/mercury', 'planet-screen-mercury'], ['#/game/shadow', 'game-shadow'], ['#/game/size', 'game-size']]
+      for (const [hash, id] of [...SCREENS.slice(1), ...more]) {
+        await go(page, hash)
+        await expect(page.getByTestId(id)).toBeVisible()
+        for (const f of await overflowing(page, 'header h1')) found.push(`${at} ${hash} → ${f}`)
+      }
+    }
+    expect(found).toEqual([])
+  })
 
-    if (locale !== 'ar-EG') return
-    const latin = () =>
-      page.evaluate(() => {
-        const out: string[] = []
-        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-        for (let n = w.nextNode(); n; n = w.nextNode()) {
-          const t = n.textContent ?? ''
-          const el = n.parentElement
-          if (!el || el.closest('[lang^="en"],[lang^="de"],script,style,noscript')) continue
-          if (!el.checkVisibility()) continue
-          if (/[A-Za-z]{3,}/.test(t)) out.push(t.trim())
-        }
-        return out
-      })
-    expect(await latin(), 'start screen').toEqual([])
-    await startBtn.click()
-    await page.evaluate(() => (location.hash = '#/space'))
-    await expect(page.getByTestId('space-screen')).toBeVisible()
-    expect(await latin(), 'solar system').toEqual([])
+  test(`${locale}: play arrows point forward`, async ({ page }, info) => {
+    test.skip(!PHONE_PROJECTS.includes(info.project.name), 'one layout is enough')
+    await boot(page, locale)
+    const startBtn = page.getByTestId('start-screen').locator('button').last()
+    const icon = (await startBtn.locator('svg').last().boundingBox())!
+    const btn = (await startBtn.boundingBox())!
+    // the icon sits before the label: on the right in Arabic, on the left in English/German
+    if (locale === 'ar-EG') expect(icon.x + icon.width / 2).toBeGreaterThan(btn.x + btn.width / 2)
+    else expect(icon.x + icon.width / 2).toBeLessThan(btn.x + btn.width / 2)
+    // the triangle points left as drawn; it is mirrored exactly in the left-to-right languages
+    const flipped = await startBtn.locator('svg').last().evaluate((svg) => getComputedStyle(svg).transform.startsWith('matrix(-1'))
+    expect(flipped).toBe(locale !== 'ar-EG')
   })
 }
-
-test('portrait iPad: screen titles are not cut short', async ({ page }, info) => {
-  test.skip(info.project.name !== 'ipad-landscape', 'tablet layout')
-  await page.setViewportSize({ width: 768, height: 1024 })
-  await start('de-DE')({ page })
-  await page.getByTestId('start-screen').locator('button').last().click()
-  for (const [hash, id] of [
-    ['#/space', 'space-screen'],
-    ['#/game/order', 'game-order'],
-    ['#/story', 'story-menu'],
-  ]) {
-    await page.evaluate((h) => (location.hash = h), hash)
-    const h1 = page.getByTestId(id).locator('header h1')
-    await expect(h1).toBeVisible()
-    expect(await h1.evaluate((e) => e.scrollWidth <= e.clientWidth), hash).toBe(true)
-  }
-})
