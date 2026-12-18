@@ -34,7 +34,7 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
         <HalaAvatar size={120} pose="wave" className="anim-float" />
         <Zizo size={110} className="anim-float" talking={false} />
       </div>
-      <h1 className="relative text-5xl leading-tight font-extrabold text-yellow-200 text-shadow sm:text-7xl">
+      <h1 className="relative text-[min(3rem,9.5vw)] leading-tight font-extrabold text-balance text-yellow-200 hyphens-auto text-shadow sm:text-7xl">
         {tf(text.app.title, { name: childName })}
       </h1>
       <p className="relative text-2xl font-bold text-white/90 sm:text-3xl">{ui.tagline.replace('{name}', childName)}</p>
