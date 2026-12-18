@@ -210,6 +210,9 @@ for (const locale of ['ar-EG', 'en-US', 'de-DE'] as const) {
     await page.waitForTimeout(2300)
     await page.keyboard.up('Enter')
     await expect(page.getByRole('dialog')).toBeVisible()
+    // opening the panel stops the voice; "Try it" speaks again, under the panel
+    await page.getByTestId('settings-try').click()
+    await expect(page.getByTestId('caption')).toBeVisible()
     const cap = (await page.getByTestId('caption').boundingBox())!
     const onTop = await page.evaluate(
       ({ x, y }) => {

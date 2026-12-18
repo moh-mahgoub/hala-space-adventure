@@ -259,6 +259,7 @@ test('parent sound check reports the audio state and gives advice', async ({ pag
   await gate.dispatchEvent('pointerdown', { pointerId: 1 })
   await page.waitForTimeout(2300)
   await gate.dispatchEvent('pointerup', { pointerId: 1 })
+  await page.getByTestId('settings-more-sound').locator('summary').click()
   await page.getByTestId('sound-check-run').click()
   await expect(page.getByTestId('sound-report')).toContainText('Sound effects: running')
   await expect(page.getByTestId('sound-report')).toContainText('recorded clips:')
