@@ -15,17 +15,20 @@ export function TopBar({
   onReplay,
   children,
   hideHome,
+  inlineTitle,
 }: {
   title?: ReactNode
   back?: Route
   onReplay?: () => void
   children?: ReactNode
   hideHome?: boolean
+  /** short titles (planet names): on phones the title sits between the buttons, in one row */
+  inlineTitle?: boolean
 }) {
   const { muted } = useSettings()
   const { ui } = usePack()
   return (
-    <header className="topbar relative z-20 flex shrink-0 items-center justify-between gap-x-2 gap-y-1">
+    <header className={`topbar ${inlineTitle ? 'topbar-inline' : ''} relative z-20 flex shrink-0 items-center justify-between gap-x-2 gap-y-1`}>
       <div className="flex items-center gap-2">
         {!hideHome && (
           <RoundButton label={ui.home} icon={<HomeIcon />} tone="violet" onClick={() => navigate({ name: 'home' })} />

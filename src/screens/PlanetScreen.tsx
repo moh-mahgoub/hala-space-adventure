@@ -14,6 +14,7 @@ import { BADGES, markVisited, useProgress } from '../state/progress'
 import { earn } from '../state/rewards'
 import { useSettings } from '../state/settings'
 import { react } from '../profile/reactions'
+import { PHONE_PORTRAIT, useMediaQuery } from '../hooks'
 
 /** Zizo's planet joke is a first-visit treat (per session), so it stays funny. */
 const zizoJoked = new Set<string>()
@@ -91,6 +92,11 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
   const { prev, next } = neighbours(id)
   const progress = useProgress()
   const { mode } = useSettings()
+  /**
+   * Upright phone from 360 px wide (facts are picture tiles there, see .facts-list): the kind
+   * badge moves between the prev/next buttons and the facts take only the room they need.
+   */
+  const badgeInNav = useMediaQuery(`${PHONE_PORTRAIT} and (min-width: 360px)`)
   const [heard, setHeard] = useState<number[]>([])
   const [done, setDone] = useState(false)
   const [round, setRound] = useState(0)
@@ -183,6 +189,17 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
     void narrator.say(lines)
   }
 
+  const badges = (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <KindBadge id={id} />
+      {activityDoneBefore && (
+        <span className="rounded-full bg-yellow-300/20 px-3 py-1 text-lg" aria-label={text.planet.doneBefore}>
+          ⭐
+        </span>
+      )}
+    </div>
+  )
+
   const goNextBySwipe = (dx: number) => {
     // RTL: "next" lives on the left, so dragging content to the right reveals it (mirrored in LTR)
     const target = (locale === 'ar-EG' ? dx > 0 : dx < 0) ? next : prev
@@ -196,6 +213,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
     <div className="screen" data-testid={`planet-screen-${id}`}>
       <TopBar
         back={{ name: 'space' }}
+        inlineTitle
         title={<span data-testid="planet-name">{bodyName(id)}</span>}
         onReplay={() => void intro(false, !done)}
       />
@@ -240,7 +258,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
 
         {/* Facts panel (also the swipe area) */}
         <aside
-          className="flex min-h-0 flex-[2] flex-col gap-2 overflow-y-auto landscape:max-w-md"
+          className={`flex min-h-0 flex-col gap-2 overflow-y-auto landscape:max-w-md ${badgeInNav ? 'flex-none' : 'flex-[2]'}`}
           onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
           onPointerUp={(e) => {
             const s = swipe.current
@@ -251,16 +269,9 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
             if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 1.5) goNextBySwipe(dx)
           }}
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <KindBadge id={id} />
-            {activityDoneBefore && (
-              <span className="rounded-full bg-yellow-300/20 px-3 py-1 text-lg" aria-label={text.planet.doneBefore}>
-                ⭐
-              </span>
-            )}
-          </div>
+          {!badgeInNav && badges}
           <h2 className="sr-only">{ui.facts}</h2>
-          <ul className="flex flex-col gap-2" data-testid="facts">
+          <ul className="facts-list flex flex-col gap-2" data-testid="facts">
             {content.facts.map((fact, i) => (
               <li key={i}>
                 <button
@@ -272,7 +283,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
                     setHeard((h) => (h.includes(i) ? h : [...h, i]))
                     void say(`planets.${id}.facts.${i}`)
                   }}
-                  className={`btn-pop relative flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-start transition-colors ${
+                  className={`fact-card btn-pop relative flex w-full items-center gap-3 rounded-3xl border-2 p-3 text-start transition-colors ${
                     heard.includes(i) ? 'border-emerald-300/60 bg-emerald-400/15' : 'border-white/15 bg-white/10'
                   }`}
                 >
@@ -282,13 +293,14 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 text-3xl" aria-hidden>
                     {content.factIcons[i]}
                   </span>
-                  <span className="text-lg leading-snug font-bold sm:text-xl">{fact}</span>
+                  <span className="fact-text text-lg leading-snug font-bold sm:text-xl">{fact}</span>
                 </button>
               </li>
             ))}
           </ul>
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
             <NavButton id={prev} dir="prev" tour={tour} />
+            {badgeInNav && badges}
             {next ? (
               <NavButton id={next} dir="next" tour={tour} pulse={guiding && done && allFactsHeard} />
             ) : (

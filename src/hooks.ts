@@ -64,3 +64,20 @@ export function useAlive() {
   }, [])
   return alive
 }
+
+/** Phones held upright: the planet page shows its facts as a row of picture tiles. */
+export const PHONE_PORTRAIT = '(max-width: 639px) and (orientation: portrait)'
+
+/** Whether a CSS media query matches now (updates when the screen turns or resizes). */
+export function useMediaQuery(query: string): boolean {
+  const get = () => globalThis.matchMedia?.(query).matches ?? false
+  const [matches, setMatches] = useState(get)
+  useEffect(() => {
+    const mq = globalThis.matchMedia?.(query)
+    const update = () => setMatches(mq?.matches ?? false)
+    update()
+    mq?.addEventListener?.('change', update)
+    return () => mq?.removeEventListener?.('change', update)
+  }, [query])
+  return matches
+}
