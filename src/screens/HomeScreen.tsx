@@ -88,7 +88,11 @@ export function HomeScreen() {
           <SpaceTranslator />
         </div>
         <div className="flex items-center gap-2">
-          {fullscreenSupported() && <RoundButton label={ui.fullscreen} icon={<FullscreenIcon />} onClick={toggleFullscreen} />}
+          {fullscreenSupported() && (
+            <span className="hidden sm:contents">
+              <RoundButton label={ui.fullscreen} icon={<FullscreenIcon />} onClick={toggleFullscreen} />
+            </span>
+          )}
           <RoundButton
             label={muted ? ui.soundOff : ui.soundOn}
             aria-pressed={!muted}

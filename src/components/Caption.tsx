@@ -24,6 +24,8 @@ export function Caption() {
   const { text: t, locale } = usePack()
   if (!captions || !text) return null
   const zizo = speaker === 'zizo'
+  /** German runs ~25% longer: long lines get a smaller size so they stay at 2 lines on an iPad */
+  const long = text.length > 100
   return (
     <div
       className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3"
@@ -34,12 +36,12 @@ export function Caption() {
         aria-live="polite"
         data-testid="caption"
         data-speaker={speaker ?? ''}
-        className={`anim-slide-up flex max-w-3xl items-center gap-3 rounded-[2rem] border-2 bg-night-900/90 px-4 py-2 shadow-2xl ${
+        className={`anim-slide-up flex ${long ? 'max-w-4xl' : 'max-w-3xl'} items-center gap-2 sm:gap-3 rounded-[2rem] border-2 bg-night-900/90 px-4 py-2 shadow-2xl ${
           zizo ? 'border-emerald-300/70' : 'border-amber-200/40'
         }`}
       >
         {zizo ? <Zizo size={44} talking className="shrink-0" /> : <StorytellerBadge />}
-        <p className="text-lg leading-snug font-bold sm:text-2xl" dir={LOCALE_META[locale].dir}>
+        <p className={`leading-snug font-bold ${long ? 'text-sm sm:text-xl' : 'text-base sm:text-2xl'}`} dir={LOCALE_META[locale].dir}>
           <span className="sr-only">{zizo ? t.app.zizo : t.app.storyteller}</span>
           {text}
         </p>

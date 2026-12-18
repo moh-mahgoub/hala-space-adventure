@@ -32,7 +32,8 @@ export function RoundButton({
   onClick,
   ...rest
 }: RoundButtonProps) {
-  const dim = size === 'lg' ? 'h-20 w-20 text-4xl' : 'h-16 w-16 text-3xl'
+  // phones: 48 px (still above the 44 px touch minimum) so a title fits beside them
+  const dim = size === 'lg' ? 'h-20 w-20 text-4xl' : 'h-12 w-12 text-2xl sm:h-16 sm:w-16 sm:text-3xl'
   return (
     <button
       type="button"

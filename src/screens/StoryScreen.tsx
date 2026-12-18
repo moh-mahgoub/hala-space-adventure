@@ -203,9 +203,10 @@ function StoryPlayer({ index }: { index: number }) {
       <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2rem]">
         {chapter.backdrop === 'room' && <Room />}
 
-        {/* main body */}
+        {/* main body. The scene is a picture, not text: planet on the left, ship on the right in
+            every language (following the reading direction put both on the right in LTR) */}
         {body && (
-          <div className="absolute inset-0 flex items-center justify-end pe-[8%]">
+          <div dir="ltr" className="absolute inset-0 flex items-center justify-start ps-[8%]">
             <div className="relative aspect-square h-[78%] max-w-[55%]">
               {waitingTap ? (
                 <button type="button" data-testid="story-target" aria-label={text.story.tapHere} onClick={onTarget} className="relative h-full w-full">
