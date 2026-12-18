@@ -62,7 +62,7 @@ export function MoonActivity({ onDone }: ActivityProps) {
           ref={svg}
           viewBox="-100 -100 200 200"
           className="aspect-square touch-none"
-          style={{ width: 'min(78%, 64vh)' }}
+          style={{ width: 'min(78%, 64vh, var(--art-cap, 100vh))' }}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId)
             dragging.current = true

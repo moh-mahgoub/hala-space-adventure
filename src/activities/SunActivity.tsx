@@ -48,7 +48,7 @@ export function SunActivity({ onDone }: ActivityProps) {
         aria-label={pack().text.activities.sunTap}
         onClick={tap}
         className="btn-pop relative aspect-square"
-        style={{ width: 'min(70%, 70vh)' }}
+        style={{ width: 'min(70%, 70vh, var(--art-cap, 100vh))' }}
       >
         {!finished && <TapHint />}
         <span

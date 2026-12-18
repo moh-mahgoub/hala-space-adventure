@@ -28,7 +28,7 @@ export function NeptuneActivity({ onDone }: ActivityProps) {
         aria-label={pack().text.activities.neptuneTap}
         onClick={blow}
         className="btn-pop relative aspect-square"
-        style={{ width: 'min(66%, 66vh)' }}
+        style={{ width: 'min(66%, 66vh, var(--art-cap, 100vh))' }}
       >
         {gusts === 0 && <TapHint />}
         <PlanetArt id="neptune" spin title={bodyName('neptune')} />

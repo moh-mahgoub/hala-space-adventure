@@ -53,7 +53,7 @@ export function PlutoActivity({ onDone }: ActivityProps) {
       <div className="flex h-full w-full items-center justify-center gap-[6%]">
         <div
           className="relative aspect-square"
-          style={{ width: found ? 'min(40%, 46vh)' : 'min(70%, 64vh)', transition: 'width .8s ease' }}
+          style={{ width: found ? 'min(40%, 46vh, var(--art-cap, 100vh))' : 'min(70%, 64vh, var(--art-cap, 100vh))', transition: 'width .8s ease' }}
         >
           {/* tapping Pluto anywhere but the heart = a gentle hint */}
           <button
@@ -103,7 +103,7 @@ export function PlutoActivity({ onDone }: ActivityProps) {
         {found && (
           <div
             className="anim-fade relative aspect-square"
-            style={{ width: `calc(min(40%, 46vh) / ${ratio})`, maxWidth: '48%' }}
+            style={{ width: `calc(min(40%, 46vh, var(--art-cap, 100vh)) / ${ratio})`, maxWidth: '48%' }}
             data-testid="pluto-moon-compare"
           >
             <PlanetArt id="moon" title={bodyName('moon')} />

@@ -34,7 +34,7 @@ export function JupiterActivity({ onDone }: ActivityProps) {
   return (
     <Stage>
       <div className="flex h-full w-full items-center justify-center gap-[4%]">
-        <div className="relative aspect-square" style={{ width: 'min(62%, 66vh)' }}>
+        <div className="relative aspect-square" style={{ width: 'min(62%, 66vh, var(--art-cap, 100vh))' }}>
           <PlanetArt id="jupiter" spin title={bodyName('jupiter')} />
           {spots.slice(0, count).map((s, i) => (
             <div
@@ -64,7 +64,7 @@ export function JupiterActivity({ onDone }: ActivityProps) {
         >
           {count === 0 && <TapHint className="rounded-3xl" />}
           {/* to scale with the Jupiter on screen */}
-          <div style={{ width: 'max(22px, calc(min(62vw, 66vh) * 0.089))' }}>
+          <div style={{ width: 'max(22px, calc(min(62vw, 66vh, var(--art-cap, 100vh)) * 0.089))' }}>
             <PlanetArt id="earth" spin />
           </div>
           <span className="text-xl font-bold">{bodyName('earth')}</span>
