@@ -1,0 +1,16 @@
+name: diag webkit try button
+on:
+  push:
+    branches: ['diag/**']
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - run: npm run build
+      - run: npx playwright test e2e/zz-diag.spec.ts --project=webkit-iphone --repeat-each=10 --workers=2 --trace off --reporter=line
+        env: { CI: '1' }

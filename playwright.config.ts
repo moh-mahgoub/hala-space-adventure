@@ -32,7 +32,7 @@ export default defineConfig({
     { name: 'webkit-ipad', testMatch: WEBKIT_SPECS, use: { ...devices['iPad (gen 7) landscape'], browserName: 'webkit' } },
     {
       name: 'webkit-iphone',
-      testMatch: ['i18n.spec.ts', 'audio-locales.spec.ts', 'layout.spec.ts', 'settings.spec.ts'],
+      testMatch: ['i18n.spec.ts', 'audio-locales.spec.ts', 'layout.spec.ts', 'settings.spec.ts', 'zz-diag.spec.ts'],
       use: { ...devices['iPhone 13'], browserName: 'webkit' },
     },
   ],
