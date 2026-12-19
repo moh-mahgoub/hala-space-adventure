@@ -176,12 +176,15 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
             </button>
           ))}
         </div>
+        {/* overflow-anchor: none: in Safari's engine, scroll anchoring could nudge this list
+            1px up and down every few hundred ms, forever (seen on an iPhone-sized panel after a
+            language switch), so the controls never held still */}
         {tab === 'astronaut' ? (
-          <div className="overflow-y-auto px-5 pb-6">
+          <div className="overflow-y-auto [overflow-anchor:none] px-5 pb-6">
             <PersonalizePanel />
           </div>
         ) : (
-        <div className="overflow-y-auto px-5 pb-6">
+        <div className="overflow-y-auto [overflow-anchor:none] px-5 pb-6">
           {s.muted && (
             <div
               role="status"
