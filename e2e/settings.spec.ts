@@ -227,8 +227,9 @@ test.describe('A006-01: picture-only fact tiles when the voice is silent', () =>
         const tile = page.getByTestId('fact-0')
         await expect(tile).toBeVisible()
         const words = (await tile.locator('.fact-text').textContent())!.trim()
-        // picture only: the words are visually hidden (1 px, for screen readers)
-        expect((await tile.locator('.fact-text').boundingBox())!.width).toBeLessThanOrEqual(1)
+        // picture only: the words are visually hidden (1 px, for screen readers). Layout width,
+        // not boundingBox: while the screen's entry animation scales it, the box can read 1.003 px
+        expect(await tile.locator('.fact-text').evaluate((el) => (el as HTMLElement).offsetWidth)).toBeLessThanOrEqual(1)
         await tile.click()
         await expect(page.getByTestId('caption')).toContainText(words.slice(0, 12))
       })
