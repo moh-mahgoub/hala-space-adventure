@@ -222,24 +222,28 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
   }
   /**
    * Finished: a status (not a button) and «play again». On an upright phone they are pictures only,
-   * in the box's top corners, which a round planet leaves empty: a pre-reader gets the tick and 🔁,
-   * the planet keeps all its room (the five gold stars already say "done"). Words stay for screen readers.
+   * in one small bar that takes the planet badge's place between back and next: a pre-reader gets
+   * the tick and 🔁 next to the glowing next button, as one row of choices; the gold stars already say
+   * "done". Words stay for screen readers. The badge comes back with «play again».
    */
   const doneRow = badgeInNav ? (
-    <div className="anim-pop pointer-events-none absolute inset-x-1 top-1 z-10 flex items-start justify-between">
-      <span data-testid="activity-done-label" className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-400 text-2xl text-night-900 shadow-lg select-none">
-        <CheckIcon />
-        <span className="sr-only">{ui.activityDone}</span>
-      </span>
-      <button
-        type="button"
-        data-testid="play-again"
-        aria-label={ui.playAgain}
-        className="btn-pop glass pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full text-2xl"
-        onClick={playAgain}
-      >
-        <span aria-hidden>🔁</span>
-      </button>
+    /* one control in the middle of the bottom row: back · done/again · next */
+    <div className="anim-pop flex min-w-0 justify-center">
+      <div data-testid="done-bar" className="glass flex h-16 items-center gap-1.5 rounded-full p-1.5">
+        <span data-testid="activity-done-label" className="flex h-13 w-13 items-center justify-center rounded-full bg-emerald-400 text-2xl text-night-900 select-none">
+          <CheckIcon />
+          <span className="sr-only">{ui.activityDone}</span>
+        </span>
+        <button
+          type="button"
+          data-testid="play-again"
+          aria-label={ui.playAgain}
+          className="btn-pop flex h-13 w-13 items-center justify-center rounded-full bg-white/15 text-2xl"
+          onClick={playAgain}
+        >
+          <span aria-hidden>🔁</span>
+        </button>
+      </div>
     </div>
   ) : (
     <div className="anim-pop absolute top-3 start-3 z-10 flex items-center gap-2">
@@ -288,7 +292,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
             <Activity onDone={onDone} />
           </div>
           {invite && <PlutoInvite tour={tour} onClose={() => setInvite(false)} />}
-          {done && doneRow}
+          {done && !badgeInNav && doneRow}
         </section>
 
         {/* Facts panel (also the swipe area) */}
@@ -335,7 +339,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
           </ul>
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
             <NavButton id={prev} dir="prev" tour={tour} />
-            {badgeInNav && badges}
+            {badgeInNav && (done ? doneRow : badges)}
             {next ? (
               <NavButton id={next} dir="next" tour={tour} pulse={guiding && done && allFactsHeard} />
             ) : (
