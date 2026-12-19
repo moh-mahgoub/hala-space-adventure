@@ -104,7 +104,7 @@ test('diag', async ({ page }) => {
       const d = document.querySelector('[role=dialog]')!
       const r = b.getBoundingClientRect(), dr = (d.firstElementChild as HTMLElement).getBoundingClientRect()
       const vv = window.visualViewport!
-      const s = `btn ${r.x.toFixed(2)},${r.y.toFixed(2)},${r.width.toFixed(2)}x${r.height.toFixed(2)} sc ${sc.scrollLeft},${sc.scrollTop} sw ${sc.scrollWidth}/${sc.clientWidth} sh ${sc.scrollHeight}/${sc.clientHeight} panel ${dr.y.toFixed(1)},${dr.height.toFixed(1)} win ${innerWidth}x${innerHeight} y${scrollY} vv ${vv.scale.toFixed(3)} ${vv.offsetTop.toFixed(1)} ${vv.height.toFixed(1)} cap ${document.documentElement.style.getPropertyValue('--caption-space')} capt ${!!document.querySelector('[data-testid=caption]')} anim ${document.getAnimations().filter(a=>a.playState==='running').map(a=>(a.effect as KeyframeEffect).target?.className?.toString().slice(0,30)+':'+(a as CSSAnimation).animationName).join('|').slice(0,300)}`
+      const s = `btn ${r.x.toFixed(2)},${r.y.toFixed(2)},${r.width.toFixed(2)}x${r.height.toFixed(2)} sc ${sc.scrollLeft},${sc.scrollTop} sw ${sc.scrollWidth}/${sc.clientWidth} sh ${sc.scrollHeight}/${sc.clientHeight} panel ${dr.y.toFixed(1)},${dr.height.toFixed(1)} win ${innerWidth}x${innerHeight} y${scrollY} vv ${vv.scale.toFixed(3)} ${vv.offsetTop.toFixed(1)} ${vv.height.toFixed(1)} cap ${document.documentElement.style.getPropertyValue('--caption-space')} capt ${!!document.querySelector('[data-testid=caption]')}`
       if (s !== last) { out.push(`${Math.round(performance.now() - t0)}ms ${s}`); last = s }
       if (performance.now() - t0 < 4000 && out.length < 60) requestAnimationFrame(tick); else res(out)
     }

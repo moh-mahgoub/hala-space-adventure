@@ -177,11 +177,11 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
           ))}
         </div>
         {tab === 'astronaut' ? (
-          <div className="overflow-y-auto px-5 pb-6">
+          <div className="overflow-y-auto [overflow-anchor:none] px-5 pb-6">
             <PersonalizePanel />
           </div>
         ) : (
-        <div className="overflow-y-auto px-5 pb-6">
+        <div className="overflow-y-auto [overflow-anchor:none] px-5 pb-6">
           {s.muted && (
             <div
               role="status"
