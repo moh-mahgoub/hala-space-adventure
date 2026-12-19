@@ -42,7 +42,7 @@ function KindBadge({ id, compact, doneBefore }: { id: BodyId; compact?: boolean;
           data-testid="done-before"
           role="img"
           aria-label={t.doneBefore}
-          className="absolute -top-4 -end-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-night-900 text-sm shadow-md ring-2 ring-yellow-300"
+          className="absolute -top-4 -end-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-night-900 text-sm shadow-md ring-1 ring-white/25"
         >
           ⭐
         </span>
@@ -213,8 +213,36 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
     </div>
   )
 
-  const doneRow = (
-    <div className={`anim-pop flex items-center gap-2 ${badgeInNav ? 'flex-none justify-center pt-1' : 'absolute top-3 start-3 z-10'}`}>
+  const playAgain = () => {
+    setDone(false)
+    setInvite(false)
+    invited.current = false
+    setRound((r) => r + 1)
+    void say(`planets.${id}.activity.prompt`)
+  }
+  /**
+   * Finished: a status (not a button) and «play again». On an upright phone they are pictures only,
+   * in the box's top corners, which a round planet leaves empty: a pre-reader gets the tick and 🔁,
+   * the planet keeps all its room (the five gold stars already say "done"). Words stay for screen readers.
+   */
+  const doneRow = badgeInNav ? (
+    <div className="anim-pop pointer-events-none absolute inset-x-1 top-1 z-10 flex items-start justify-between">
+      <span data-testid="activity-done-label" className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-400 text-2xl text-night-900 shadow-lg select-none">
+        <CheckIcon />
+        <span className="sr-only">{ui.activityDone}</span>
+      </span>
+      <button
+        type="button"
+        data-testid="play-again"
+        aria-label={ui.playAgain}
+        className="btn-pop glass pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full text-2xl"
+        onClick={playAgain}
+      >
+        <span aria-hidden>🔁</span>
+      </button>
+    </div>
+  ) : (
+    <div className="anim-pop absolute top-3 start-3 z-10 flex items-center gap-2">
       {/* a status label, deliberately NOT shaped like a button: plain text with a small ✓ */}
       <span
         data-testid="activity-done-label"
@@ -225,17 +253,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
         </span>
         {ui.activityDone}
       </span>
-      <button
-        type="button"
-        className="btn-pop rounded-full bg-white/15 px-4 py-2 text-xl font-bold"
-        onClick={() => {
-          setDone(false)
-          setInvite(false)
-          invited.current = false
-          setRound((r) => r + 1)
-          void say(`planets.${id}.activity.prompt`)
-        }}
-      >
+      <button type="button" data-testid="play-again" className="btn-pop rounded-full bg-white/15 px-4 py-2 text-xl font-bold" onClick={playAgain}>
         🔁 {ui.playAgain}
       </button>
     </div>
@@ -266,13 +284,11 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
           className="relative flex min-h-0 flex-[3] flex-col overflow-hidden rounded-[2rem]"
           key={round}
         >
-          {/* on an upright phone the "done" row takes its own line above the planet, so it never covers it */}
-          {done && badgeInNav && doneRow}
           <div className="stage-box relative min-h-0 flex-1">
             <Activity onDone={onDone} />
           </div>
           {invite && <PlutoInvite tour={tour} onClose={() => setInvite(false)} />}
-          {done && !badgeInNav && doneRow}
+          {done && doneRow}
         </section>
 
         {/* Facts panel (also the swipe area) */}
