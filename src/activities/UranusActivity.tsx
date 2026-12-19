@@ -27,7 +27,7 @@ export function UranusActivity({ onDone }: ActivityProps) {
         onClick={roll}
         className="relative aspect-square transition-transform duration-[1200ms] ease-in-out"
         style={{
-          width: 'min(48%, 56vh)',
+          width: 'min(48%, 56vh, var(--art-cap, 100vh))',
           transform: `translateX(${side ? '-45%' : '45%'}) rotate(${rolls * -360}deg)`,
         }}
       >

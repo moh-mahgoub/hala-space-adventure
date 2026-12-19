@@ -175,7 +175,7 @@ test('German: game feedback, interaction states and this screen size show no Eng
   await tapOrClick(page.getByTestId('fact-0'))
   await check('planet fact')
   for (let i = 0; i < 3; i++) await tapOrClick(page.getByTestId('activity-target'))
-  await expect(page.getByText('Geschafft!')).toBeVisible()
+  await expect(page.getByTestId('activity-done-label')).toContainText('Geschafft!')
   await check('planet activity finished')
 
   // game feedback: a wrong answer, then the right one

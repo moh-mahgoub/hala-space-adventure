@@ -590,3 +590,21 @@ html[data-motion='reduce'] *::after {
     zoom: 0.65;
   }
 }
+
+/* Planet activities: the art is sized by the screen (vw/vh). On an upright phone the planet's box
+   can be shorter than that (the "done" row sits above it), so there the art also fits the box's
+   height (--art-cap, used by every activity's width). */
+.stage-box {
+  container-type: size;
+}
+@media (max-width: 639px) and (orientation: portrait) {
+  .stage-box {
+    --art-cap: 84cqh;
+  }
+}
+
+/* iOS Home-Screen app: reach the real bottom edge of the screen when iOS lays the page out short
+   (--vgap, see viewportGap.ts). 0 everywhere else. */
+.fill-gap {
+  bottom: calc(-1 * var(--vgap, 0px));
+}

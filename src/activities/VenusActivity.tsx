@@ -51,7 +51,7 @@ export function VenusActivity({ onDone }: ActivityProps) {
   }
   return (
     <Stage>
-      <div className="relative aspect-square overflow-visible" style={{ width: 'min(78%, 74vh)' }}>
+      <div className="relative aspect-square overflow-visible" style={{ width: 'min(78%, 74vh, var(--art-cap, 100vh))' }}>
         <VenusSurface />
         {CLOUDS.map((c, i) => {
           const isGone = gone.includes(i)

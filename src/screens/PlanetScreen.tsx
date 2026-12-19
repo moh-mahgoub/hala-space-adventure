@@ -20,7 +20,7 @@ import { PHONE_PORTRAIT, useMediaQuery } from '../hooks'
 const zizoJoked = new Set<string>()
 let celebrateIdx = 0
 
-function KindBadge({ id }: { id: BodyId }) {
+function KindBadge({ id, compact, doneBefore }: { id: BodyId; compact?: boolean; doneBefore?: boolean }) {
   const b = BODIES[id]
   const t = usePack().text.planet
   const text =
@@ -29,10 +29,24 @@ function KindBadge({ id }: { id: BodyId }) {
   return (
     <span
       data-testid="kind-badge"
-      className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-lg font-bold"
+      className={`relative inline-flex items-center gap-1 rounded-full bg-white/15 font-bold ${
+        compact ? 'min-w-0 px-2.5 py-1 text-base leading-tight' : 'px-3 py-1 text-lg'
+      }`}
     >
       <span aria-hidden>{icon}</span>
-      {text}
+      {/* one line wherever it fits; on the narrowest phones a long name wraps, centred, instead of pushing the buttons off screen */}
+      <span className={compact ? 'text-center [text-wrap:balance]' : undefined}>{text}</span>
+      {/* finished this planet's game before: a gold star sticker on the badge (not a lone pill) */}
+      {doneBefore && (
+        <span
+          data-testid="done-before"
+          role="img"
+          aria-label={t.doneBefore}
+          className="absolute -top-4 -end-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-night-900 text-sm shadow-md ring-1 ring-white/25"
+        >
+          ⭐
+        </span>
+      )}
     </span>
   )
 }
@@ -50,13 +64,17 @@ function EndButton({ pulse }: { pulse?: boolean }) {
         sfx('whoosh')
         navigate({ name: 'space' })
       }}
-      className={`btn-pop glass relative flex h-16 items-center gap-2 rounded-full px-4 text-xl font-bold ${pulse ? 'ring-4 ring-yellow-300' : ''}`}
+      className={`btn-pop glass relative flex h-16 shrink-0 sm:shrink items-center gap-1.5 rounded-full px-3 text-base font-bold sm:gap-2 sm:px-4 sm:text-xl ${pulse ? 'ring-4 ring-yellow-300' : ''}`}
     >
-      {pulse && <span className="anim-pulse-glow absolute inset-[-6px] rounded-full border-4 border-yellow-300" aria-hidden />}
-      <span className="text-3xl" aria-hidden>
+      {pulse && <span className="anim-pulse-glow absolute inset-[-4px] rounded-full border-4 border-yellow-300" aria-hidden />}
+      <span className="text-2xl sm:text-3xl" aria-hidden>
         🌌
       </span>
-      <span>{t.solarSystem}</span>
+      {/* phones: the picture and an arrow, like the next-planet button (the name stays in aria-label) */}
+      <span className="hidden sm:inline">{t.solarSystem}</span>
+      <span className="flex sm:hidden">
+        <NextIcon className="text-3xl" />
+      </span>
     </button>
   )
 }
@@ -74,9 +92,9 @@ function NavButton({ id, dir, pulse, tour }: { id?: BodyId; dir: 'prev' | 'next'
         sfx('whoosh')
         navigate({ name: 'planet', id, tour }, { replace: true })
       }}
-      className={`btn-pop glass relative flex h-16 items-center gap-2 rounded-full px-3 ${pulse ? 'ring-4 ring-yellow-300' : ''}`}
+      className={`btn-pop glass relative flex h-16 shrink-0 sm:shrink items-center gap-1 rounded-full px-2 sm:gap-2 sm:px-3 ${pulse ? 'ring-4 ring-yellow-300' : ''}`}
     >
-      {pulse && <span className="anim-pulse-glow absolute inset-[-6px] rounded-full border-4 border-yellow-300" aria-hidden />}
+      {pulse && <span className="anim-pulse-glow absolute inset-[-4px] rounded-full border-4 border-yellow-300" aria-hidden />}
       {dir === 'prev' && <BackIcon className="text-3xl" />}
       <PlanetArt id={id} size={40} />
       <span className="hidden text-xl font-bold sm:inline">{bodyName(id)}</span>
@@ -190,13 +208,58 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
   }
 
   const badges = (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <KindBadge id={id} />
-      {activityDoneBefore && (
-        <span className="rounded-full bg-yellow-300/20 px-3 py-1 text-lg" aria-label={text.planet.doneBefore}>
-          ⭐
+    <div className="flex min-w-0 flex-wrap items-center justify-center gap-2">
+      <KindBadge id={id} compact={badgeInNav} doneBefore={activityDoneBefore} />
+    </div>
+  )
+
+  const playAgain = () => {
+    setDone(false)
+    setInvite(false)
+    invited.current = false
+    setRound((r) => r + 1)
+    void say(`planets.${id}.activity.prompt`)
+  }
+  /**
+   * Finished: a status (not a button) and «play again». On an upright phone they are pictures only,
+   * in one small bar that takes the planet badge's place between back and next: a pre-reader gets
+   * the tick and 🔁 next to the glowing next button, as one row of choices; the gold stars already say
+   * "done". Words stay for screen readers. The badge comes back with «play again».
+   */
+  const doneRow = badgeInNav ? (
+    /* one control in the middle of the bottom row: back · done/again · next */
+    <div className="anim-pop flex min-w-0 justify-center">
+      <div data-testid="done-bar" className="glass flex h-16 items-center gap-1.5 rounded-full p-1.5">
+        <span data-testid="activity-done-label" className="flex h-13 w-13 items-center justify-center rounded-full bg-emerald-400 text-2xl text-night-900 select-none">
+          <CheckIcon />
+          <span className="sr-only">{ui.activityDone}</span>
         </span>
-      )}
+        <button
+          type="button"
+          data-testid="play-again"
+          aria-label={ui.playAgain}
+          className="btn-pop flex h-13 w-13 items-center justify-center rounded-full bg-white/15 text-2xl"
+          onClick={playAgain}
+        >
+          <span aria-hidden>🔁</span>
+        </button>
+      </div>
+    </div>
+  ) : (
+    <div className="anim-pop absolute top-3 start-3 z-10 flex items-center gap-2">
+      {/* a status label, deliberately NOT shaped like a button: plain text with a small ✓ */}
+      <span
+        data-testid="activity-done-label"
+        className="pointer-events-none flex items-center gap-1.5 text-xl font-extrabold text-emerald-300 text-shadow select-none"
+      >
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-base text-night-900" aria-hidden>
+          <CheckIcon />
+        </span>
+        {ui.activityDone}
+      </span>
+      <button type="button" data-testid="play-again" className="btn-pop rounded-full bg-white/15 px-4 py-2 text-xl font-bold" onClick={playAgain}>
+        🔁 {ui.playAgain}
+      </button>
     </div>
   )
 
@@ -222,43 +285,19 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
         {/* Activity / big planet */}
         <section
           aria-label={tf(text.planet.activityOf, { planet: bodyName(id) })}
-          className="relative min-h-0 flex-[3] overflow-hidden rounded-[2rem]"
+          className="relative flex min-h-0 flex-[3] flex-col overflow-hidden rounded-[2rem]"
           key={round}
         >
-          <Activity onDone={onDone} />
+          <div className="stage-box relative min-h-0 flex-1">
+            <Activity onDone={onDone} />
+          </div>
           {invite && <PlutoInvite tour={tour} onClose={() => setInvite(false)} />}
-          {done && (
-            <div className="anim-pop absolute top-3 start-3 flex items-center gap-2">
-              {/* a status label, deliberately NOT shaped like a button: plain text with a small ✓ */}
-              <span
-                data-testid="activity-done-label"
-                className="pointer-events-none flex items-center gap-1.5 text-xl font-extrabold text-emerald-300 text-shadow select-none"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-base text-night-900" aria-hidden>
-                  <CheckIcon />
-                </span>
-                {ui.activityDone}
-              </span>
-              <button
-                type="button"
-                className="btn-pop rounded-full bg-white/15 px-4 py-2 text-xl font-bold"
-                onClick={() => {
-                  setDone(false)
-                  setInvite(false)
-                  invited.current = false
-                  setRound((r) => r + 1)
-                  void say(`planets.${id}.activity.prompt`)
-                }}
-              >
-                🔁 {ui.playAgain}
-              </button>
-            </div>
-          )}
+          {done && !badgeInNav && doneRow}
         </section>
 
         {/* Facts panel (also the swipe area) */}
         <aside
-          className={`flex min-h-0 flex-col gap-2 overflow-y-auto landscape:max-w-md ${badgeInNav ? 'flex-none' : 'flex-[2]'}`}
+          className={`flex min-h-0 flex-col gap-2 landscape:max-w-md ${badgeInNav ? 'flex-none overflow-visible' : 'flex-[2] overflow-y-auto'}`}
           onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
           onPointerUp={(e) => {
             const s = swipe.current
@@ -300,7 +339,7 @@ export function PlanetScreen({ id, tour }: { id: BodyId; tour: boolean }) {
           </ul>
           <div className="mt-auto flex items-center justify-between gap-2 pt-2">
             <NavButton id={prev} dir="prev" tour={tour} />
-            {badgeInNav && badges}
+            {badgeInNav && (done ? doneRow : badges)}
             {next ? (
               <NavButton id={next} dir="next" tour={tour} pulse={guiding && done && allFactsHeard} />
             ) : (

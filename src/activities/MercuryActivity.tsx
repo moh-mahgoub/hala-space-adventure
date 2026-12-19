@@ -26,7 +26,7 @@ export function MercuryActivity({ onDone }: ActivityProps) {
   }
   return (
     <Stage>
-      <div className="relative aspect-square" style={{ width: 'min(78%, 74vh)' }}>
+      <div className="relative aspect-square" style={{ width: 'min(78%, 74vh, var(--art-cap, 100vh))' }}>
         <PlanetArt id="mercury" title={bodyName('mercury')} />
         {SPOTS.map((s, i) => {
           const isFound = found.includes(i)

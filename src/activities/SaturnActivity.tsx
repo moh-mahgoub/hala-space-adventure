@@ -65,7 +65,7 @@ export function SaturnActivity({ onDone }: ActivityProps) {
         aria-valuemax={100}
         aria-valuenow={Math.round(tilt * 100)}
         className="relative aspect-square touch-none"
-        style={{ width: 'min(86%, 76vh)' }}
+        style={{ width: 'min(86%, 76vh, var(--art-cap, 100vh))' }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowUp') update(tilt + 0.2)
           if (e.key === 'ArrowDown') update(tilt - 0.2)

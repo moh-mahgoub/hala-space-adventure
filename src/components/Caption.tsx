@@ -36,7 +36,11 @@ export function Caption() {
       root.style.removeProperty('--caption-space')
       return
     }
-    const update = () => root.style.setProperty('--caption-space', `${Math.ceil(window.innerHeight - el.getBoundingClientRect().top)}px`)
+    // --vgap: the iOS Home-Screen app's layout reaches below the reported viewport (viewportGap.ts)
+    const update = () => {
+      const gap = parseFloat(getComputedStyle(root).getPropertyValue('--vgap')) || 0
+      root.style.setProperty('--caption-space', `${Math.ceil(window.innerHeight + gap - el.getBoundingClientRect().top)}px`)
+    }
     update()
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
     ro?.observe(el)
@@ -54,7 +58,7 @@ export function Caption() {
   return (
     <div
       className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3"
-      style={{ bottom: 'calc(var(--safe-bottom) + 0.6rem)' }}
+      style={{ bottom: 'calc(var(--safe-bottom) + 0.6rem - var(--vgap, 0px))' }}
     >
       <div
         ref={box}

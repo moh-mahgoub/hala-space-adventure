@@ -81,7 +81,7 @@ export function EarthActivity({ onDone }: ActivityProps) {
           aria-valuenow={Math.round((((rot % 1) + 1) % 1) * 100)}
           aria-valuetext={label.text}
           className="relative aspect-square touch-none cursor-grab"
-          style={{ width: 'min(70%, 60vh)' }}
+          style={{ width: 'min(70%, 60vh, var(--art-cap, 100vh))' }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft') nudge(1)
             if (e.key === 'ArrowRight') nudge(-1)
