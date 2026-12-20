@@ -265,4 +265,17 @@ for (const locale of ['ar-EG', 'en-US', 'de-DE'] as const) {
     const flipped = await startBtn.locator('svg').last().evaluate((svg) => getComputedStyle(svg).transform.startsWith('matrix(-1'))
     expect(flipped).toBe(locale !== 'ar-EG')
   })
+
+  test(`${locale}: story chapter cards are all the same size`, async ({ page }, info) => {
+    test.skip(!LAYOUT_PROJECTS.includes(info.project.name), 'phone and tablet layouts')
+    await boot(page, locale)
+    await page.getByTestId('start-screen').locator('button').last().click()
+    await go(page, '#/story')
+    await expect(page.getByTestId('story-menu')).toBeVisible()
+    await settled(page)
+    // "Der Anfang", "Erde und Mond", "The Beginning"… wrap to two lines on a phone
+    const heights = await page.locator('[data-testid^="chapter-"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+    expect(heights.length).toBeGreaterThan(1)
+    expect(new Set(heights).size).toBe(1)
+  })
 }

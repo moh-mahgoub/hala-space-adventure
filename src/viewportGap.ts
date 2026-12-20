@@ -3,7 +3,9 @@
  * lay the page out in a viewport that stops ~44pt short of the screen's bottom edge, leaving a
  * flat dark band under the starfield (seen on an iPhone 13 Pro, Dec 2026). Measure where
  * fixed-position content really ends, compare with the screen, and publish the difference as
- * --vgap so the background, the screens and the bottom bubbles reach the real bottom edge.
+ * --vgap. Nothing the page draws can reach into that band (a 19 Dec recording showed content
+ * pushed into it simply cut off), so instead index.css takes the gap off --safe-bottom: the page
+ * already stops above the home indicator, and the caption sits just above the band.
  * Anywhere else (browser tab, Android, desktop, a fixed iOS) the gap is 0 and nothing changes.
  */
 const MAX_GAP = 100

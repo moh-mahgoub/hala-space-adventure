@@ -76,7 +76,7 @@ export function Celebration({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="anim-fade fill-gap fixed inset-0 z-50 flex items-center justify-center bg-night-950/70 p-6"
+      className="anim-fade fixed inset-0 z-50 flex items-center justify-center bg-night-950/70 p-6"
       onClick={onClose}
     >
       <Confetti pieces={50} />

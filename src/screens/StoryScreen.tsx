@@ -379,19 +379,20 @@ function StoryMenu() {
           <PlayIcon /> {text.story.begin}
         </button>
         <h2 className="text-xl font-bold text-white/70">{ui.chapters}</h2>
-        <ol className="grid w-full max-w-5xl grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {/* every card as tall as the tallest, whichever titles wrap (two-line titles in all three languages on phones) */}
+        <ol className="grid w-full max-w-5xl auto-rows-fr grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {STORY.map((c, i) => (
             <li key={c.id}>
               <button
                 type="button"
                 data-testid={`chapter-${i}`}
                 onClick={() => navigate({ name: 'story', chapter: i })}
-                className="btn-pop glass relative flex w-full flex-col items-center gap-1 rounded-3xl p-3"
+                className="btn-pop glass relative flex h-full w-full flex-col items-center gap-1 rounded-3xl p-3"
               >
                 <div className="flex h-16 w-16 items-center justify-center">
                   {c.body ? <PlanetArt id={c.body} /> : <span className="text-5xl">{c.id === 'start' ? '🚀' : '🛏️'}</span>}
                 </div>
-                <span className="text-lg font-bold">{c.title}</span>
+                <span className="flex flex-1 items-center text-center text-lg leading-snug font-bold">{c.title}</span>
                 <span className="absolute top-1 start-2 text-sm text-white/60">{num(i + 1)}</span>
                 {progress.stars.includes(`story:${c.id}`) && (
                   <span className="absolute top-1 end-2" aria-label={text.story.finished}>

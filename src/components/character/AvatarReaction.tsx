@@ -48,7 +48,7 @@ export function AvatarReaction() {
   return (
     <div
       className="pointer-events-none fixed z-[45] flex items-end gap-2"
-      style={{ left: 'calc(var(--safe-left) + 0.75rem)', bottom: 'calc(var(--safe-bottom) + 5.5rem - var(--vgap, 0px))' }}
+      style={{ left: 'calc(var(--safe-left) + 0.75rem)', bottom: 'calc(var(--safe-bottom) + 5.5rem)' }}
       data-testid="avatar-reaction"
       data-kind={ev.kind}
       role="status"

@@ -137,7 +137,7 @@ export function SettingsPanel({ onClose, initialTab = 'settings' }: { onClose: (
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-title"
-      className="anim-fade fill-gap fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3"
+      className="anim-fade fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3"
     >
       <div className="flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-3xl border-2 border-white/15 bg-night-900 shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
