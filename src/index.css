@@ -22,7 +22,9 @@
 :root {
   color-scheme: dark;
   --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* iOS Home-Screen app laid out short (--vgap, viewportGap.ts): the page then stops above the
+     home indicator, so the part of the safe area that the gap already covers is not reserved again. */
+  --safe-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - var(--vgap, 0px)));
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 }
@@ -601,10 +603,4 @@ html[data-motion='reduce'] *::after {
   .stage-box {
     --art-cap: 84cqh;
   }
-}
-
-/* iOS Home-Screen app: reach the real bottom edge of the screen when iOS lays the page out short
-   (--vgap, see viewportGap.ts). 0 everywhere else. */
-.fill-gap {
-  bottom: calc(-1 * var(--vgap, 0px));
 }

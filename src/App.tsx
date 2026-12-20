@@ -92,7 +92,7 @@ export function App() {
   }, [progress, started])
 
   return (
-    <div className="app-bg fill-gap fixed inset-0 overflow-hidden" dir={LOCALE_META[locale].dir} lang={LOCALE_META[locale].lang}>
+    <div className="app-bg fixed inset-0 overflow-hidden" dir={LOCALE_META[locale].dir} lang={LOCALE_META[locale].lang}>
       <Starfield />
       {!started ? (
         <StartScreen onStart={() => setStarted(true)} />
